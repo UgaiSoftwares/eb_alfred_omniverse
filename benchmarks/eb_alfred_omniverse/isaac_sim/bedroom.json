@@ -1,0 +1,52 @@
+{
+  "version": "bedroom-1",
+  "floor_plans": ["FloorPlan302", "FloorPlan304", "FloorPlan313", "FloorPlan326", "FloorPlan329"],
+  "eye": [-1.55, 0.18, 1.45],
+  "look": [0.65, 0.12, 0.83],
+  "objects": [
+    {"object_id":"desk","category":"Desk","position":[0.69,-0.68,0.42],"size":[0.66,1.17,0.84],"color":[0.46,0.32,0.21],"receptacle":true},
+    {"object_id":"bed","category":"Bed","position":[0.68,1.27,0.34],"size":[1.04,1.77,0.68],"color":[0.65,0.76,0.80],"receptacle":true,"placement_z_offset":0.22},
+    {"object_id":"nightstand","category":"SideTable","position":[0.74,0.15,0.29],"size":[0.42,0.43,0.58],"color":[0.52,0.33,0.19],"receptacle":true}
+  ],
+  "floor_overrides": {
+    "FloorPlan302": {
+      "objects": [
+        {"object_id":"book","category":"Book","position":[0.61,1.50,0.579],"size":[0.23,0.16,0.038],"color":[0.64,0.30,0.19],"pickupable":true,"parent":"bed"},
+        {"object_id":"book_second","category":"Book","position":[0.72,0.14,0.599],"size":[0.23,0.16,0.038],"color":[0.64,0.30,0.19],"pickupable":true,"parent":"nightstand"},
+        {"object_id":"book_third","category":"Book","position":[0.73,1.14,0.579],"size":[0.23,0.16,0.038],"color":[0.64,0.30,0.19],"pickupable":true,"parent":"bed"}
+      ]
+    },
+    "FloorPlan304": {
+      "objects": [
+        {"object_id":"drawer_middle","category":"Drawer","position":[0.56,-0.94,0.43],"size":[0.35,0.33,0.145],"color":[0.46,0.32,0.23],"openable":true,"receptacle":true,"parent":"desk","slide_on_open":0.28,"placement_z_offset":-0.04},
+        {"object_id":"drawer_top","category":"Drawer","position":[0.56,-0.94,0.61],"size":[0.35,0.33,0.145],"color":[0.46,0.32,0.23],"openable":true,"receptacle":true,"parent":"desk","slide_on_open":0.28,"placement_z_offset":-0.04},
+        {"object_id":"drawer_bottom","category":"Drawer","position":[0.56,-0.94,0.25],"size":[0.35,0.33,0.145],"color":[0.46,0.32,0.23],"openable":true,"receptacle":true,"parent":"desk","slide_on_open":0.28,"placement_z_offset":-0.04},
+        {"object_id":"shelf","category":"Shelf","position":[0.78,-1.75,0.64],"size":[0.40,0.52,1.28],"color":[0.47,0.33,0.20],"receptacle":true},
+        {"object_id":"cd","category":"CD","position":[0.72,-1.74,1.288],"size":[0.12,0.12,0.017],"color":[0.67,0.73,0.79],"pickupable":true,"parent":"shelf"},
+        {"object_id":"cd_second","category":"CD","position":[0.75,-0.33,0.848],"size":[0.12,0.12,0.017],"color":[0.61,0.71,0.79],"pickupable":true,"parent":"desk"},
+        {"object_id":"cd_third","category":"CD","position":[0.69,-0.57,0.848],"size":[0.12,0.12,0.017],"color":[0.54,0.65,0.75],"pickupable":true,"parent":"desk"}
+      ]
+    },
+    "FloorPlan313": {
+      "objects": [
+        {"object_id":"book","category":"Book","position":[0.61,1.53,0.579],"size":[0.23,0.16,0.038],"color":[0.64,0.30,0.19],"pickupable":true,"parent":"bed"},
+        {"object_id":"book_second","category":"Book","position":[0.71,1.06,0.579],"size":[0.23,0.16,0.038],"color":[0.64,0.30,0.19],"pickupable":true,"parent":"bed"}
+      ]
+    },
+    "FloorPlan326": {
+      "objects": [
+        {"object_id":"shelf","category":"Shelf","position":[0.72,-1.76,0.62],"size":[0.43,0.64,1.24],"color":[0.45,0.35,0.24],"receptacle":true},
+        {"object_id":"watch","category":"Watch","position":[0.65,-1.72,1.251],"size":[0.16,0.042,0.021],"color":[0.21,0.22,0.25],"pickupable":true,"parent":"shelf"},
+        {"object_id":"watch_second","category":"Watch","position":[0.72,0.15,0.591],"size":[0.16,0.042,0.021],"color":[0.21,0.22,0.25],"pickupable":true,"parent":"nightstand"},
+        {"object_id":"bowl","category":"Bowl","position":[0.58,-0.30,0.888],"size":[0.16,0.17,0.096],"color":[0.67,0.55,0.38],"pickupable":true,"receptacle":true,"parent":"desk"}
+      ]
+    },
+    "FloorPlan329": {
+      "objects": [
+        {"object_id":"dining_table","category":"DiningTable","position":[0.62,-1.65,0.63],"size":[0.60,0.60,0.10],"color":[0.47,0.33,0.22],"receptacle":true},
+        {"object_id":"mug","category":"Mug","position":[0.59,-1.49,0.731],"size":[0.12,0.095,0.102],"color":[0.84,0.80,0.71],"pickupable":true,"parent":"dining_table"}
+      ]
+    }
+  },
+  "variants": {}
+}

@@ -1,0 +1,37 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Normalized EB-ALFRED TaskSpec",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "task_id", "source_task_id", "trajectory_id", "split", "source_split", "repeat_idx",
+    "instruction", "task_type", "object_target", "parent_target", "toggle_target",
+    "movable_target", "sliced", "floor_plan", "initial_conditions", "subgoals",
+    "expert_action_count"
+  ],
+  "properties": {
+    "task_id": {"type": "string", "minLength": 1},
+    "source_task_id": {"type": "string", "minLength": 1},
+    "split": {"enum": ["base", "common_sense", "complex_instruction", "spatial", "visual_appearance", "long_horizon"]},
+    "trajectory_id": {"type": "string", "minLength": 1},
+    "source_split": {"type": "string"},
+    "repeat_idx": {"type": "integer", "minimum": 0},
+    "instruction": {"type": "string", "minLength": 1},
+    "task_type": {
+      "enum": [
+        "pick_and_place_simple", "pick_two_obj_and_place", "look_at_obj_in_light",
+        "pick_heat_then_place_in_recep", "pick_cool_then_place_in_recep",
+        "pick_clean_then_place_in_recep", "pick_and_place_with_movable_recep"
+      ]
+    },
+    "object_target": {"type": "string", "minLength": 1},
+    "parent_target": {"type": "string"},
+    "toggle_target": {"type": "string"},
+    "movable_target": {"type": "string"},
+    "sliced": {"type": "boolean"},
+    "floor_plan": {"type": "string", "pattern": "^FloorPlan[0-9]+$"},
+    "initial_conditions": {"type": "object"},
+    "subgoals": {"type": "array", "items": {"type": "string"}},
+    "expert_action_count": {"type": "integer", "minimum": 0}
+  }
+}

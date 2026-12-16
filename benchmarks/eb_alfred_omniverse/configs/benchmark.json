@@ -1,0 +1,11 @@
+{
+  "benchmark": "EB-ALFRED-Omniverse",
+  "upstream_commit": "9be4e980e9cd6bcb38373cd4aab7c32724bdd401",
+  "dataset_version": "json_2.1.0",
+  "dataset_revision": "af55cc721725ed058830fd7a8aee66c1f69efbaa",
+  "isaac_sim": "5.1.0",
+  "isaac_lab": null,
+  "max_steps": 30,
+  "max_invalid_actions": 10,
+  "resolution": 500
+}

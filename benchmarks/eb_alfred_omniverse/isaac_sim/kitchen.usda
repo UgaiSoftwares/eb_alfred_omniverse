@@ -1,0 +1,94 @@
+#usda 1.0
+(
+    defaultPrim = "World"
+    metersPerUnit = 1
+    upAxis = "Z"
+    subLayers = [@room_materials.usda@]
+)
+
+def Xform "World"
+{
+    def PhysicsScene "Physics"
+    {
+        vector3f physics:gravityDirection = (0, 0, -1)
+        float physics:gravityMagnitude = 9.81
+    }
+    def DomeLight "Ambient"
+    {
+        float inputs:intensity = 650
+    }
+    def DistantLight "Sun"
+    {
+        float inputs:intensity = 1300
+        float3 xformOp:rotateXYZ = (25, -30, 0)
+        uniform token[] xformOpOrder = ["xformOp:rotateXYZ"]
+    }
+    def Cube "Floor" (
+        prepend apiSchemas = ["PhysicsCollisionAPI"]
+    )
+    {
+        double size = 1
+        float3[] primvars:displayColor = [(0.58, 0.55, 0.48)]
+        double3 xformOp:translate = (0, 0, -0.06)
+        double3 xformOp:scale = (5, 5, 0.12)
+        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+    }
+    def Cube "BackWall"
+    {
+        double size = 1
+        float3[] primvars:displayColor = [(0.70, 0.78, 0.78)]
+        double3 xformOp:translate = (1.33, 0, 1.25)
+        double3 xformOp:scale = (0.1, 5, 2.5)
+        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+    }
+    def Cube "SideWall"
+    {
+        double size = 1
+        float3[] primvars:displayColor = [(0.67, 0.73, 0.74)]
+        double3 xformOp:translate = (-0.5, 2.4, 1.25)
+        double3 xformOp:scale = (4, 0.1, 2.5)
+        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+    }
+
+    def Mesh "FloorSurface" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        int[] faceVertexCounts = [4]
+        int[] faceVertexIndices = [0, 1, 2, 3]
+        point3f[] points = [(-2.5, -2.5, 0.002), (2.5, -2.5, 0.002), (2.5, 2.5, 0.002), (-2.5, 2.5, 0.002)]
+        texCoord2f[] primvars:st = [(0, 0), (2.941176, 0), (2.941176, 2.941176), (0, 2.941176)] (
+            interpolation = "vertex"
+        )
+        rel material:binding = </World/RoomMaterials/KitchenFloor>
+        uniform token subdivisionScheme = "none"
+    }
+
+    def Mesh "BackWallSurface" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        int[] faceVertexCounts = [4]
+        int[] faceVertexIndices = [0, 1, 2, 3]
+        point3f[] points = [(1.278, 2.5, 0), (1.278, -2.5, 0), (1.278, -2.5, 2.5), (1.278, 2.5, 2.5)]
+        texCoord2f[] primvars:st = [(0, 0), (2.500000, 0), (2.500000, 1.250000), (0, 1.250000)] (
+            interpolation = "vertex"
+        )
+        rel material:binding = </World/RoomMaterials/KitchenWall>
+        uniform token subdivisionScheme = "none"
+    }
+
+    def Mesh "SideWallSurface" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        int[] faceVertexCounts = [4]
+        int[] faceVertexIndices = [0, 1, 2, 3]
+        point3f[] points = [(-2.5, 2.348, 0), (1.5, 2.348, 0), (1.5, 2.348, 2.5), (-2.5, 2.348, 2.5)]
+        texCoord2f[] primvars:st = [(0, 0), (2.000000, 0), (2.000000, 1.250000), (0, 1.250000)] (
+            interpolation = "vertex"
+        )
+        rel material:binding = </World/RoomMaterials/KitchenWall>
+        uniform token subdivisionScheme = "none"
+    }
+}
