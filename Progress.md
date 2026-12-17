@@ -95,3 +95,140 @@
 - FloorPlan207 では `find a Shelf_2` で2つ目の棚を明示した。FloorPlan213 には参照環境で確認した3台のリモコンと配置先を追加した。アームチェア、棚、鍵、本、ベッド、ランプなどは既存のアセットを再利用し、収納家具には Furniture & Misc のキャビネット USD を流用した。
 - Isaac Sim 5.1.0、GPU 2、シード 0 で37試行を2回実行した。実行時間を除くログは反復間で一致し、全37試行で公式 AI2-THOR と初期 GC、行動応答、途中採点、終了理由が一致した。新規5試行は SR / GC が 1 / 1。全体は SR 97.30%、GC 98.65%。ユニットテスト15件が通過した。
 - FloorPlan207 の棚とソファの間に隙間を設け、FloorPlan229 はソファ座面の実測高さに本を合わせた。768×768 の RGB 画像4枚、比較結果、実行時間、アセット出典を [results/living-bedroom-expansion/](benchmarks/eb_alfred_omniverse/results/living-bedroom-expansion/) に保存した。
+
+## 2026-12-16 固形石けんの浴室タスク
+
+- FloorPlan401 と FloorPlan412 を追加した。公式 `base[19]` は棚からワゴンへの石けん移動、`base[12]` は別々の洗面ボウルから同じ便器への石けん2個の配置。初期の親容器を公式 AI2-THOR のログで確認し、固定セットを39試行に拡張した。
+- 固形石けんとトレー付きワゴンには SimReady Central の既存 USD を使った。配置面はワゴンのトレーと、タンクのない便器モデルのふたの高さに合わせた。石けん2個の回帰テストで GC が 0.5 から 1 に進むことを確認した。
+- Isaac Sim 5.1.0、GPU 2、シード 0 で39試行を2回再生した。全試行で公式 AI2-THOR と初期 GC、行動応答、途中採点、終了理由が一致した。新規2試行の SR / GC は 1 / 1、全体は SR 97.44%、GC 98.72%。ユニットテスト16件が通過した。RGB 画像2枚と比較 JSON は [results/bathroom-soap/](benchmarks/eb_alfred_omniverse/results/bathroom-soap/) に保存した。
+
+## 2026-12-16 洗浄と可搬容器タスクの追加
+
+- FloorPlan20 と公式 `base[21]`、`base[26]`、`base[28]`、`base[32]` を追加し、固定セットを43試行へ拡張した。皿とレタスの洗浄、洗ったトマトの切片の電子レンジへの配置、腕時計を入れたボウルの移動を公式環境で再生した。
+- 試行ごとの初期物体の除外を追加した。レタス洗浄では冷蔵庫にレタスがない状態を再現し、同じフロアの別試行での初期配置をテストで確認した。食器用スポンジには NVIDIA SimReady Central の既存 USD を使用した。
+- Isaac Sim 5.1.0、GPU 2、シード 0 で43試行を2回実行した。全43試行で公式 AI2-THOR と初期 GC・行動応答・途中採点・終了理由が一致した。新規4試行は SR / GC が 1 / 1、全体は SR 97.67%、GC 98.84%。ユニットテスト17件が通過した。FloorPlan20 の RGB 画像と比較 JSON は [results/cleaning-and-placement/](benchmarks/eb_alfred_omniverse/results/cleaning-and-placement/) に保存した。
+
+## 2026-12-17 可搬容器と複数物体の追加試行
+
+- FloorPlan23 のキッチンと FloorPlan311 の寝室を追加した。ナイフ入りカップの食卓への移動、鉛筆入りボウルの収納家具への移動、カード2枚の配置を追加し、既存フロアの本と鍵の別指示も含めて固定セットを49試行に拡張した。
+- FloorPlan311 の初期配置は公式 AI2-THOR の親容器に合わせた。鉛筆は SimReady Central の USD、収納家具は Furniture & Misc のキャビネット USD を流用し、カードは薄い簡易形状で表した。鉛筆入りのボウルを移動しても同じボウルに鉛筆が残ることを回帰テストで確認した。
+- Isaac Sim 5.1.0、GPU 2、シード 0 で49試行を2回完走し、出力した行動・採点ログは実行時間を除いて一致した。公式 AI2-THOR との比較も全49試行で一致し、新規6試行の SR / GC は 1 / 1 だった。全体は SR 97.96%、GC 98.98%。ユニットテスト18件が通過した。
+- シーン切り替え直後の RGB で食卓が表示されないフレームがあったため、FloorPlan23 の画像は描画が揃ったフレームを取得した。RGB 画像と比較 JSON は [results/nested-receptacles/](benchmarks/eb_alfred_omniverse/results/nested-receptacles/) に保存した。
+
+## 2026-12-17 シーン切り替え直後の RGB 取得
+
+- 切り替え直後に解像度だけが有効な RGB を返し、家具や材質の描画が追いつかない場合があった。室内シェルの切り替え時にレンダラーの累積状態をリセットし、物体構成が変わった直後はストリーミング停止後の有効フレームを3回確認する。通常の姿勢更新は最初の有効なフレームを返す。
+- GPU 2、500×500 で6つの観測について、最初の RGB と同じ状態を8回追加撮影した後の RGB を比較した。画素の平均絶対差は全6観測で減少し、最大値は 5.88 から 1.62（8ビット RGB）になった。画像と測定値は [results/rgb-scene-transitions/](benchmarks/eb_alfred_omniverse/results/rgb-scene-transitions/) に保存した。
+- GPU 2、シード 0 で固定セット49試行を再生した。全49試行で公式 AI2-THOR と初期 GC、行動応答、途中採点、終了理由が一致した。ストリーミング中の RGB の待機、通常の取得、タイムアウトを含むユニットテスト21件が通過した。
+
+## 2026-12-17 FloorPlan8・27 の洗浄試行
+
+- キッチンの FloorPlan8・27 と公式 `base[22]`、`base[42]`、`base[49]` を追加した。NVIDIA の既存 USD と現在のキッチンシーンを再利用し、固定セットを公式300試行のうち52試行に拡張した。
+- 公式ログでは FloorPlan8 のおたまに親容器が設定されていないため、初期 GC が 0 になるようにした。FloorPlan27 では食卓からスライスを始め、流しで洗ったリンゴの切片を同じ食卓へ戻す。洗った切片を戻す前の GC が 0.75 であることをユニットテストで確認した。
+- Isaac Sim 5.1.0、GPU 2、シード 0 で52試行を再生した。全試行で公式 AI2-THOR と初期 GC・行動応答・途中採点・終了理由が一致し、全体は SR 98.08%、GC 99.04% だった。ユニットテスト22件が通過した。比較 JSON と FloorPlan8 の RGB は [results/kitchen-cleaning-expansion/](benchmarks/eb_alfred_omniverse/results/kitchen-cleaning-expansion/) に保存した。
+
+## 2026-12-17 浴室の洗浄タスクとタオル配置
+
+- FloorPlan405・427 を追加し、FloorPlan408 にタオルと浴槽を追加した。布巾を洗って戸棚に入れる1試行、スポンジを洗って浴槽へ移す2試行、タオルを浴槽へ移す1試行を固定セットに加えた。
+- 布巾は SimReady Central の既存 USD を使用した。布巾を直接探す行動では公式環境の探索に時間がかかったため、公式環境でも成功した浴槽からの回収手順を採用した。スポンジの試行では洗浄前から浴槽内にある個体と、洗って戻す個体を区別し、途中 GC が 2/3 になることをテストした。
+- Isaac Sim 5.1.0、GPU 2、シード 0 で固定セット56試行を再生した。全試行で公式 AI2-THOR と初期 GC・行動応答・途中採点・終了理由が一致した。全体は SR 98.21%、GC 99.11%。ユニットテスト23件が通過した。比較 JSON と FloorPlan408 の RGB は [results/bathroom-cleaning-expansion/](benchmarks/eb_alfred_omniverse/results/bathroom-cleaning-expansion/) に保存した。
+
+## 2026-12-17 携帯電話・カップ・鍵の配置試行
+
+- FloorPlan6・202・324 と公式 `base[35]`、`base[43]`、`base[48]` を追加した。固定セットは公式300試行のうち59試行になった。
+- カップ、スプーン、鍵、家具には既存の USD を再利用した。携帯電話には Grab3D の CC0 スマートフォン USDZ を採用した。元ファイルと4枚の材質テクスチャを使い、USD ラッパーで Z-up のシーンに合わせた。[出典とライセンス](benchmarks/eb_alfred_omniverse/isaac_sim/props/grab3d_smartphone/README.md)再生列では収納家具の上にある `CellPhone_2` を選ぶ。鍵の試行ではテレビ台側の `KeyChain_4` を指定し、ソファに置いた鍵の再把持を避ける。
+- FloorPlan6 では初期状態でスプーンがカップに入り、カップは採点対象のシンクボウル外にある。シンク脇のカウンターを初期の置き面に使った。
+- Isaac Sim 5.1.0、GPU 2、シード 0 で最終アセットを含む59試行を再生し、全試行で公式 AI2-THOR と初期 GC・行動応答・途中採点・終了理由が一致した。新規3試行は SR / GC が 1 / 1、全体は SR 98.31%、GC 99.15%。ユニットテスト24件が通過した。RGB と比較 JSON は [results/placement-expansion/](benchmarks/eb_alfred_omniverse/results/placement-expansion/) に保存した。
+
+## 2026-12-17 調理器具の配置試行
+
+- FloorPlan3・24 と、既存 FloorPlan17 の別試行を追加した。公式 `base[34]` はリンゴの切片入りの鍋を冷蔵庫に入れる、`base[38]` はへら入りの片手鍋をカウンターへ運ぶ、`base[46]` は包丁を電子レンジ用のサイドテーブルに置く。固定セットを公式300試行のうち62試行へ拡張した。
+- 銅鍋、片手鍋、卓上コンロには SimReady Central の既存 USD を使った。FloorPlan24 の再生列では、電子レンジの中のリンゴに向かうと公式環境で視認に失敗するため、カウンター上の `Apple_3` を選ぶ。切片を入れた鍋とコンロに残る別の鍋をユニットテストで区別した。
+- Isaac Sim 5.1.0、GPU 2、シード 0 で62試行を実行した。全62試行で公式 AI2-THOR と初期 GC、行動応答、途中採点、終了理由が一致した。全体の SR は 98.39%、GC は 99.19%。ユニットテスト25件が通過した。RGB 画像3枚、比較結果、アセット出典は [results/cookware-placement/](benchmarks/eb_alfred_omniverse/results/cookware-placement/) に保存した。
+
+## 2026-12-17 固定セットへの10試行追加
+
+- 公式300試行のうち72試行、37フロアに対応した。追加分は `base[44]`、`base[47]`、`common_sense[0]`・`[22]`、`complex_instruction[2]`・`[19]`・`[34]`、`spatial[46]`、`visual_appearance[46]`、`long_horizon[17]`。既存の8軌跡は各試行の公式 repeat index で再生する。
+- FloorPlan212 に既存の棚と照明を配置し、Grab3D の CC0 じょうろ USDZ を採用した。[出典とライセンス](benchmarks/eb_alfred_omniverse/isaac_sim/props/grab3d_watering_can/README.md)
+- FloorPlan224 の新聞2部には既存の新聞・収納家具・引き出しを再利用した。公式環境で新聞を収容できる `Drawer_2` を再生列で指定し、引き出しを閉めて1部目を再把持せずに2部目を収納できることを回帰テストで確認した。
+- Isaac Sim 5.1.0、GPU 2、シード 0、384×384 で72試行を実行した。スタブと Isaac Sim の両方で全72試行の初期 GC・行動応答・途中採点・終了理由が公式 AI2-THOR と一致した。追加10試行の SR / GC は 100% / 100%、全体は 98.61% / 99.31%。ユニットテスト26件が通過した。比較結果と RGB は [results/ten-trial-expansion/](benchmarks/eb_alfred_omniverse/results/ten-trial-expansion/) に保存した。
+
+## 2026-12-17 寝室・浴室を中心に10試行追加
+
+- 固定セットを公式300試行のうち82試行に拡張した。追加分は `spatial[26]`・`[32]`・`[45]`、`visual_appearance[32]`・`[36]`、`common_sense[8]`・`[36]`、`complex_instruction[38]`・`[47]`、`long_horizon[27]`。既存の37フロア上で、5軌跡の配置を追加し、別の5試行では検証済みの行動列を再利用した。
+- マグ、本、クッション、卓上ランプ、布巾、浴槽、家具には既存 USD を使用した。各軌跡の配置はリセット時に読み込む。FloorPlan405 の配置試行では2番目の戸棚から布巾1枚を回収する。従来の洗浄試行に戻すと元の布巾2枚の配置に復元されることを回帰テストで確認した。
+- Isaac Sim 5.1.0 を GPU 2、シード 0、384×384 で実行した。スタブと Isaac Sim の全82試行で、初期 GC・行動応答・途中採点・終了理由が公式 AI2-THOR と一致した。追加10試行は SR / GC が 100% / 100%、全体は 98.78% / 99.39%。ユニットテスト27件が通過した。比較結果と RGB は [results/bedroom-bathroom-expansion/](benchmarks/eb_alfred_omniverse/results/bedroom-bathroom-expansion/) に保存した。
+
+## 2026-12-17 キッチンの調理器具を中心に10試行追加
+
+- 固定セットを公式300試行のうち92試行に拡張した。追加分は `spatial[0]`・`[10]`・`[11]`、`visual_appearance[29]`・`[31]`・`[33]`、`common_sense[29]`・`[35]`、`complex_instruction[11]`・`[44]`。既存の37フロア上で4軌跡に配置を追加し、別の6試行は既存の配置と行動列を再利用した。
+- FloorPlan16・27 では、おたま、バターナイフ、包丁、マグ、引き出しに既存の USD を再利用した。バターナイフの試行は公式環境で視認できる `ButterKnife_4` を指定した。包丁の試行は、別個体が元の引き出しに残り、選んだ包丁がマグの中に入ったまま運ばれることを回帰テストで確認した。
+- Isaac Sim 5.1.0 を GPU 2、シード 0、384×384 で実行した。スタブと Isaac Sim の全92試行で、初期 GC・行動応答・途中採点・終了理由が公式 AI2-THOR と一致した。追加10試行は SR / GC が 100% / 100%、全体は 98.91% / 99.46%。ユニットテスト28件が通過した。比較結果と RGB は [results/kitchen-utensil-expansion/](benchmarks/eb_alfred_omniverse/results/kitchen-utensil-expansion/) に保存した。
+
+## 2026-12-17 容器の運搬・加熱・照明を中心に10試行追加
+
+- 固定セットを公式300試行のうち102試行に拡張した。追加分は `spatial[9]`・`[22]`・`[33]`、`visual_appearance[5]`・`[15]`・`[38]`、`long_horizon[40]`、`common_sense[37]`、`complex_instruction[36]`・`[39]`。既存の37フロアに4軌跡の配置を追加し、別の6試行は既存の配置と行動列を使用した。
+- 既存の家電、調理器具、家具、照明を再利用した。フォークには NVIDIA SimReady の既存 USD を割り当て、カードには寝室試行と同じ簡易形状を使用した。FloorPlan8 では切片を入れたフライパンがコンロにある間の GC が 0.5 で、指定したカウンターへ置くと完了することを回帰テストで確認した。[NVIDIA SimReady Assets](https://huggingface.co/datasets/nvidia/simready-assets)
+- Isaac Sim 5.1.0 を GPU 2、シード 0、384×384 で実行した。スタブと Isaac Sim の全102試行で公式 AI2-THOR と初期 GC・行動応答・途中採点・終了理由が一致した。追加10試行は SR / GC が 100% / 100%、全体は 99.02% / 99.51%。ユニットテスト29件が通過した。比較結果と RGB は [results/container-heating-expansion/](benchmarks/eb_alfred_omniverse/results/container-heating-expansion/) に保存した。
+
+## 2026-12-17 箱・スプレーボトル・おたまの運搬を中心に10試行追加
+
+- 固定セットを公式300試行のうち112試行、38フロアに拡張した。追加分は `spatial[18]`・`[40]`・`[47]`・`[49]`、`common_sense[11]`・`[17]`・`[40]`、`complex_instruction[24]`・`[43]`、`visual_appearance[35]`。4軌跡の配置を追加し、別の6試行で既存の配置と行動列を再利用した。
+- 浴室の FloorPlan415 を追加した。箱は NVIDIA SimReady の既存モデルを割り当て、スプレーボトル、家具、調理器具は従来の USD を再利用した。FloorPlan16 は軌跡の設定で `Cabinet_20` を保持し、皿とおたまが一緒に収まることを回帰テストで確認した。[NVIDIA SimReady Assets](https://huggingface.co/datasets/nvidia/simready-assets)
+- Isaac Sim 5.1.0 を GPU 2、シード 0、384×384 で実行した。スタブと Isaac Sim の全112試行で公式 AI2-THOR と初期 GC・行動応答・途中採点・終了理由が一致した。追加10試行は SR / GC が 100% / 100%、全体は 99.11% / 99.55%。ユニットテスト30件が通過した。比較結果と RGB は [results/household-placement-expansion/](benchmarks/eb_alfred_omniverse/results/household-placement-expansion/) に保存した。
+
+## 2026-12-17 浴室の収納・洗浄を中心に20試行追加
+
+- 固定セットを公式300試行のうち132試行、43フロアに拡張した。FloorPlan409・410・413・417・428 を追加した。新しい6軌跡は `spatial[3]`・`[5]`・`[8]`・`[27]`・`[38]`・`[43]`。
+- 別の14試行は検証済みのシーンと行動列を再利用した。対象は `common_sense[3]`・`[7]`・`[15]`・`[19]`・`[20]`・`[25]`・`[42]`、`complex_instruction[9]`・`[18]`・`[32]`・`[35]`・`[48]`、`visual_appearance[23]`・`[44]`。
+- 石けん、スプレーボトル、洗面台、トイレ、収納家具、引き出しには既存 USD を再利用した。FloorPlan428 では、選択した石けんだけが2番目の洗面台で洗浄され、洗浄前にトイレ上にある石けんは未洗浄のままであることを回帰テストで確認した。
+- Isaac Sim 5.1.0 を GPU 2、シード 0、384×384 で実行した。スタブと Isaac Sim の全132試行で公式 AI2-THOR と初期 GC・行動応答・途中採点・終了理由が一致した。追加20試行は SR / GC が 100% / 100%、全体は 99.24% / 99.62%。ユニットテスト31件が通過した。比較結果と RGB は [results/bathroom-storage-expansion/](benchmarks/eb_alfred_omniverse/results/bathroom-storage-expansion/) に保存した。
+
+## 2026-12-17 浴室の収納・洗浄とキッチンの加熱を含む20試行追加
+
+- 固定セットを公式300試行のうち152試行、48フロアに拡張した。FloorPlan14・402・403・407・429 を追加した。新しい5軌跡は `spatial[1]`・`[13]`・`[20]`・`[41]`、`long_horizon[21]`。
+- 別の15試行は既存の配置と行動列を使用した。対象は `common_sense[1]`・`[2]`・`[10]`・`[13]`・`[16]`・`[31]`・`[34]`・`[44]`、`complex_instruction[12]`・`[14]`・`[25]`・`[33]`、`spatial[6]`・`[48]`、`visual_appearance[24]`。
+- 調理器具、洗面台、収納家具、清掃用品、電子レンジは既存 USD を再利用した。FloorPlan407 では、戸棚を閉めて1本目を再把持せずに2本目を同じ戸棚へ運べることを回帰テストで確認した。
+- Isaac Sim 5.1.0 を GPU 2、シード 0、384×384 で実行した。スタブと Isaac Sim の全152試行で公式 AI2-THOR と初期 GC・行動応答・途中採点・終了理由が一致した。追加20試行は SR / GC が 100% / 100%、全体は 99.34% / 99.67%。ユニットテスト32件が通過した。比較結果と RGB は [results/cleaning-heating-expansion/](benchmarks/eb_alfred_omniverse/results/cleaning-heating-expansion/) に保存した。
+
+## 2026-12-17 加熱・冷却・卓上照明を含む20試行追加
+
+- 固定セットを公式300試行のうち172試行、52フロアに拡張した。FloorPlan11・12・25・316 と、`long_horizon[0]`・`[2]`・`[14]`、`visual_appearance[10]` の4軌跡を追加した。
+- 別の16試行は既存の配置と行動列を使用した。対象は `common_sense[4]`・`[6]`・`[9]`・`[21]`・`[24]`・`[26]`・`[28]`・`[45]`、`complex_instruction[3]`・`[13]`・`[16]`・`[20]`・`[31]`・`[45]`、`spatial[44]`、`visual_appearance[13]`。
+- 電子レンジ、冷蔵庫、ゴミ箱、卓上ランプ、机、ボウル、食材には既存 USD を再利用した。FloorPlan25 では、冷却した切片だけをゴミ箱に運び、残りの切片が流しに残ることを回帰テストで確認した。
+- Isaac Sim 5.1.0 を GPU 2、シード 0、384×384 で実行した。スタブと Isaac Sim の全172試行で公式 AI2-THOR と初期 GC・行動応答・途中採点・終了理由が一致した。追加20試行は SR / GC が 100% / 100%、全体は 99.42% / 99.71%。ユニットテスト33件が通過した。比較結果と RGB は [results/temperature-and-light-expansion/](benchmarks/eb_alfred_omniverse/results/temperature-and-light-expansion/) に保存した。
+
+## 2026-12-17 冷却と二個体の運搬を含む20試行追加
+
+- 固定セットを公式300試行のうち192試行に拡張した。既存の52フロアに4軌跡の配置を追加した。新しい軌跡は `long_horizon[7]`・`[16]`、`visual_appearance[4]`・`[34]`。
+- 別の16試行は既存の配置と行動列を再利用した。対象は `long_horizon[18]`・`[24]`、`visual_appearance[0]`・`[45]`、`spatial[14]`・`[21]`、`common_sense[12]`・`[18]`・`[27]`・`[32]`・`[49]`、`complex_instruction[4]`・`[5]`・`[10]`・`[21]`・`[29]`。
+- 冷蔵庫、電子レンジ、パン、トマト、コンロ、フライパン、収納家具、スプレーボトルには既存 USD を使用した。FloorPlan14 では、1個目のフライパンで途中 GC が 0.5 となり、2個目を同じカウンターに置くと完了することを回帰テストで確認した。
+- Isaac Sim 5.1.0 を GPU 2、シード 0、384×384 で実行した。スタブと Isaac Sim の全192試行で公式 AI2-THOR と初期 GC・行動応答・途中採点・終了理由が一致した。追加20試行は SR / GC が 100% / 100%、全体は 99.48% / 99.74%。ユニットテスト34件が通過した。比較結果と RGB は [results/cooling-and-pair-placement-expansion/](benchmarks/eb_alfred_omniverse/results/cooling-and-pair-placement-expansion/) に保存した。
+
+## 2026-12-17 ペン・ろうそく・花瓶・ジャガイモを含む20試行追加
+
+- 固定セットを公式300試行のうち212試行に拡張した。既存の52フロアに4軌跡の配置を追加した。新しい軌跡は `common_sense[43]`、`spatial[30]`、`visual_appearance[16]`、`long_horizon[33]`。
+- 別の16試行は検証済みのシーンと行動列を再利用した。対象は `long_horizon[19]`・`[46]`、`common_sense[14]`・`[33]`・`[38]`・`[41]`・`[46]`、`complex_instruction[0]`・`[1]`・`[7]`・`[17]`・`[22]`・`[28]`・`[49]`、`spatial[15]`、`visual_appearance[1]`。
+- NVIDIA SimReady の既存モデル4件を取得し、固定リビジョンとライセンスを既存の取得手順で管理した。FloorPlan311 ではペンを入れたマグだけが収納家具へ移り、食卓にあった別のマグがその場に残ることを回帰テストで確認した。[NVIDIA SimReady Assets](https://huggingface.co/datasets/nvidia/simready-assets)
+- Isaac Sim 5.1.0 を GPU 2、シード 0、384×384 で実行した。スタブと Isaac Sim の全212試行で公式 AI2-THOR と初期 GC・行動応答・途中採点・終了理由が一致した。追加20試行は SR / GC が 100% / 100%、全体は 99.53% / 99.76%。ユニットテスト35件が通過した。比較結果と RGB は [results/household-assets-expansion/](benchmarks/eb_alfred_omniverse/results/household-assets-expansion/) に保存した。
+
+## 2026-12-17 冷却・加熱・収納を含む20試行追加
+
+- 固定セットを公式300試行のうち232試行、56フロアに拡張した。FloorPlan2・26・303・309 を追加し、既存の FloorPlan415 にはソープボトル収納用の配置を追加した。新しい5軌跡は `long_horizon[6]`・`[26]`、`spatial[4]`、`visual_appearance[2]`・`[43]`。
+- 別の15試行は検証済みの配置と行動列を再利用した。対象は `common_sense[30]`・`[39]`、`complex_instruction[8]`・`[15]`・`[23]`・`[27]`・`[30]`・`[40]`・`[41]`・`[42]`、`long_horizon[36]`・`[48]`、`spatial[16]`・`[28]`、`visual_appearance[17]`。
+- NVIDIA SimReady の既存ソープディスペンサーを採用した。ペン、マグ、布巾、卓上ランプ、食材、家電にも既存 USD を再利用した。FloorPlan415 では、1本目の収納後に引き出しを閉め、2本目を同じ引き出しに入れることを回帰テストで確認した。[NVIDIA SimReady Assets](https://huggingface.co/datasets/nvidia/simready-assets)
+- Isaac Sim 5.1.0 を GPU 2、シード 0、384×384 で実行した。スタブと Isaac Sim の全232試行で公式 AI2-THOR と初期 GC・行動応答・途中採点・終了理由が一致した。追加20試行は SR / GC が 100% / 100%、全体は 99.57% / 99.78%。ユニットテスト36件が通過した。比較結果と RGB は [results/storage-and-kitchen-expansion/](benchmarks/eb_alfred_omniverse/results/storage-and-kitchen-expansion/) に保存した。
+
+## 2026-12-17 収納・照明・加熱冷却を含む20試行追加
+
+- 固定セットを公式300試行のうち252試行、62フロアに拡張した。FloorPlan18・21・310・327・414・418 を追加し、既存 FloorPlan2・26・303 の別軌跡にも対応した。追加した9軌跡は `common_sense[48]`、`spatial[35]`、`visual_appearance[6]`・`[20]`・`[30]`・`[49]`、`long_horizon[11]`・`[12]`・`[42]`。
+- 別の7試行では今回追加した軌跡の行動列を使用した。対象は `spatial[12]`・`[36]`、`visual_appearance[7]`・`[8]`・`[21]`、`long_horizon[41]`・`[45]`。従来のシーンと行動列も `complex_instruction[37]`・`[46]`、`long_horizon[37]`・`[43]` の4試行に再利用した。
+- 食器、家具、家電、花瓶、鍵、ソープボトル、食材には既存 USD を再利用した。FloorPlan2 は公式環境で把持できるカウンター上の `Tomato_2` を切る。既存の流しのトマトを残し、切片1個を加熱して食卓用のカウンターに戻すことを回帰テストで確認した。
+- Isaac Sim 5.1.0 を GPU 2、シード 0、384×384 で実行した。スタブと Isaac Sim の全252試行で公式 AI2-THOR と初期 GC・行動応答・途中採点・終了理由が一致した。追加20試行は SR / GC が 100% / 100%、全体は 99.60% / 99.80%。ユニットテスト37件が通過した。比較結果と RGB は [results/multi-room-expansion/](benchmarks/eb_alfred_omniverse/results/multi-room-expansion/) に保存した。
+
+## 2026-12-17 食材の温度操作・引き出し収納・照明の20試行追加
+
+- 固定セットを公式300試行のうち272試行、65フロアに拡張した。FloorPlan30・206・423 を追加し、FloorPlan18 の別軌跡に対応した。新しい7軌跡は `long_horizon[1]`・`[13]`・`[23]`・`[25]`、`spatial[23]`・`[29]`、`visual_appearance[37]`。
+- 今回追加した再生列は `long_horizon[4]`・`[20]`・`[29]`・`[32]`・`[35]`・`[38]`・`[39]`、`spatial[24]`・`[25]`、`visual_appearance[27]`・`[28]` にも使用した。`visual_appearance[12]`・`[18]` は従来の配置と行動列を再利用した。
+- 食材、家電、包丁、トイレットペーパー、照明、家具は既存 USD を再利用し、カードには従来と同じ簡易形状を用いた。FloorPlan423 では参照と同じ `Drawer_5` に収納する。FloorPlan18 では収納済みの包丁を再把持せず、2本目を同じ引き出しへ運ぶことを回帰テストで確認した。
+- Isaac Sim 5.1.0 を GPU 2、シード 0、384×384 で実行した。スタブと Isaac Sim の全272試行で公式 AI2-THOR と初期 GC・行動応答・途中採点・終了理由が一致した。追加20試行は SR / GC が 100% / 100%、全体は 99.63% / 99.82%。ユニットテスト38件が通過した。比較結果と RGB は [results/temperature-drawer-expansion/](benchmarks/eb_alfred_omniverse/results/temperature-drawer-expansion/) に保存した。

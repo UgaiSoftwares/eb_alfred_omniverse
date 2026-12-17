@@ -1,6 +1,6 @@
 {
   "version": "living-room-1",
-  "floor_plans": ["FloorPlan201", "FloorPlan204", "FloorPlan207", "FloorPlan213", "FloorPlan218", "FloorPlan223", "FloorPlan224", "FloorPlan229"],
+  "floor_plans": ["FloorPlan201", "FloorPlan202", "FloorPlan204", "FloorPlan206", "FloorPlan207", "FloorPlan212", "FloorPlan213", "FloorPlan218", "FloorPlan223", "FloorPlan224", "FloorPlan229"],
   "eye": [-1.50, 0.15, 1.45],
   "look": [0.45, 0.10, 0.9],
   "objects": [
@@ -16,10 +16,30 @@
         {"object_id":"bowl","category":"Bowl","position":[0.62,-1.79,0.82],"size":[0.18,0.18,0.10],"color":[0.75,0.78,0.81],"pickupable":true,"receptacle":true,"parent":"dining_table"}
       ]
     },
+    "FloorPlan202": {
+      "objects": [
+        {"object_id":"tv_stand","category":"TVStand","position":[0.76,1.82,0.54],"size":[0.43,0.75,0.19],"color":[0.32,0.27,0.24],"receptacle":true},
+        {"object_id":"keys_floor","category":"KeyChain","position":[0.66,-1.10,0.022],"size":[0.09,0.061,0.044],"color":[0.59,0.62,0.72],"pickupable":true},
+        {"object_id":"keys_table","category":"KeyChain","position":[0.58,-1.09,0.582],"size":[0.09,0.061,0.044],"color":[0.59,0.62,0.72],"pickupable":true,"parent":"side_table"},
+        {"object_id":"keys_floor_second","category":"KeyChain","position":[0.74,-1.43,0.022],"size":[0.09,0.061,0.044],"color":[0.59,0.62,0.72],"pickupable":true},
+        {"object_id":"keys_stand","category":"KeyChain","position":[0.72,1.83,0.657],"size":[0.09,0.061,0.044],"color":[0.59,0.62,0.72],"pickupable":true,"parent":"tv_stand"}
+      ],
+      "placements": {
+        "sofa": {"placement_z_offset":0.052},
+        "floor_lamp": {"position":[0.96,-1.82,0.77]}
+      }
+    },
     "FloorPlan204": {
       "objects": [
         {"object_id":"tv_stand","category":"TVStand","position":[0.76,-0.78,0.55],"size":[0.44,0.79,0.13],"color":[0.32,0.27,0.24],"receptacle":true},
         {"object_id":"keys","category":"KeyChain","position":[0.69,-0.77,0.638],"size":[0.09,0.061,0.044],"color":[0.59,0.62,0.72],"pickupable":true,"parent":"tv_stand"}
+      ]
+    },
+    "FloorPlan206": {
+      "objects": [
+        {"object_id":"tv_stand","category":"TVStand","position":[0.74,-1.82,0.32],"size":[0.48,0.69,0.64],"color":[0.32,0.27,0.24],"receptacle":true},
+        {"object_id":"credit_card","category":"CreditCard","position":[0.69,-1.81,0.641],"size":[0.086,0.054,0.002],"color":[0.24,0.39,0.59],"pickupable":true,"parent":"tv_stand"},
+        {"object_id":"credit_card_coffee_table","category":"CreditCard","position":[-0.30,0.41,0.501],"size":[0.086,0.054,0.002],"color":[0.24,0.39,0.59],"pickupable":true,"parent":"coffee_table"}
       ]
     },
     "FloorPlan207": {
@@ -35,6 +55,12 @@
         "floor_lamp": {"position":[-0.72,-1.75,0.77]},
         "sofa": {"position":[0.83,0.03,0.49]}
       }
+    },
+    "FloorPlan212": {
+      "objects": [
+        {"object_id":"shelf","category":"Shelf","position":[0.78,-1.82,0.58],"size":[0.50,0.55,1.16],"color":[0.45,0.35,0.24],"receptacle":true},
+        {"object_id":"watering_can","category":"WateringCan","position":[0.76,-1.82,0.16],"size":[0.28,0.11,0.20],"color":[0.31,0.42,0.62],"pickupable":true,"parent":"shelf"}
+      ]
     },
     "FloorPlan213": {
       "objects": [
@@ -73,5 +99,53 @@
       }
     }
   },
-  "variants": {}
+  "variants": {
+    "trial_T20190906_181531_703961": {
+      "objects": [
+        {"object_id":"desk","category":"Desk","position":[0.71,-1.84,0.40],"size":[0.62,0.86,0.80],"color":[0.46,0.32,0.21],"receptacle":true},
+        {"object_id":"shelf","category":"Shelf","position":[0.84,1.74,0.42],"size":[0.43,0.61,0.84],"color":[0.45,0.35,0.24],"receptacle":true},
+        {"object_id":"dining_table","category":"DiningTable","position":[-0.80,-0.70,0.65],"size":[0.63,0.75,0.10],"color":[0.48,0.36,0.23],"receptacle":true},
+        {"object_id":"vase","category":"Vase","position":[0.72,-0.72,0.715],"size":[0.13,0.13,0.20],"color":[0.72,0.77,0.78],"pickupable":true,"parent":"tv_stand"}
+      ],
+      "additional_instances": [
+        {"source":"vase","object_id":"vase_shelf","position":[0.81,1.59,0.94],"parent":"shelf"},
+        {"source":"vase","object_id":"vase_table","position":[-0.78,-0.71,0.80],"parent":"dining_table"},
+        {"source":"vase","object_id":"vase_shelf_second","position":[0.82,1.90,0.94],"parent":"shelf"}
+      ],
+      "placements": {
+        "tv_stand": {"position":[0.76,-0.78,0.3075],"size":[0.44,0.79,0.615]}
+      },
+      "removed_instances": ["keys"]
+    },
+    "trial_T20190907_164104_229696": {
+      "objects": [
+        {"object_id":"dresser","category":"Dresser","position":[0.75,-1.86,0.43],"size":[0.45,0.70,0.86],"color":[0.50,0.33,0.21],"receptacle":true},
+        {"object_id":"box_floor","category":"Box","position":[0.54,-0.80,0.095],"size":[0.23,0.19,0.19],"color":[0.66,0.50,0.31],"pickupable":true},
+        {"object_id":"box_sofa","category":"Box","position":[0.73,0.70,0.64],"size":[0.32,0.22,0.20],"color":[0.66,0.50,0.31],"pickupable":true,"parent":"sofa"},
+        {"object_id":"box_side_table","category":"Box","position":[0.70,-1.08,0.64],"size":[0.22,0.20,0.16],"color":[0.66,0.50,0.31],"pickupable":true,"parent":"side_table"}
+      ]
+    },
+    "trial_T20190907_031918_448619": {
+      "objects": [
+        {"object_id":"tv_stand","category":"TVStand","position":[0.82,-0.88,0.50],"size":[0.43,0.62,0.18],"color":[0.32,0.27,0.24],"receptacle":true},
+        {"object_id":"credit_card","category":"CreditCard","position":[0.84,1.70,1.623],"size":[0.086,0.054,0.002],"color":[0.24,0.39,0.59],"pickupable":true,"parent":"shelf"}
+      ],
+      "additional_instances": [
+        {"source":"credit_card","object_id":"credit_card_coffee_table","position":[-0.25,0.43,0.502],"parent":"coffee_table"},
+        {"source":"credit_card","object_id":"credit_card_coffee_table_second","position":[-0.30,0.24,0.502],"parent":"coffee_table"},
+        {"source":"credit_card","object_id":"credit_card_tv_stand","position":[0.78,-0.89,0.592],"parent":"tv_stand"}
+      ]
+    },
+    "trial_T20190911_101248_326533": {
+      "additional_instances": [
+        {"source":"newspaper","object_id":"newspaper_second","position":[0.73,-1.84,0.877],"parent":"dresser"},
+        {"source":"side_table","object_id":"dresser","category":"Dresser","position":[0.75,-1.86,0.43],"size":[0.45,0.70,0.86]},
+        {"source":"dresser","object_id":"drawer_upper","category":"Drawer","position":[0.52,-1.86,0.60],"size":[0.34,0.51,0.14],"openable":true,"parent":"dresser","slide_on_open":0.26,"placement_z_offset":-0.035},
+        {"source":"drawer_upper","object_id":"drawer_lower","position":[0.52,-1.86,0.23]}
+      ],
+      "placements": {
+        "newspaper": {"position":[0.66,0.25,0.558],"parent":"sofa"}
+      }
+    }
+  }
 }

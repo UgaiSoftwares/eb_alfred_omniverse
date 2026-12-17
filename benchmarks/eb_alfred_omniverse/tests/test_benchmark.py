@@ -3,11 +3,12 @@ from dataclasses import replace
 from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
-from unittest.mock import patch
+from unittest.mock import Mock, patch
 
 from ..env.environment import EBAlfredEnv
 from ..evaluator.metrics import aggregate
 from ..evaluator.runner import evaluate
+from ..isaac_sim.backend import IsaacBackend
 from ..isaac_sim.scene import load_scene
 from ..scripts.compare_replays import compare
 from ..scripts.evaluate import SMOKE_ACTIONS, load_compatibility_suite, replay, smoke_task
@@ -16,6 +17,49 @@ from ..tasks.state import ObjectState
 
 
 class BenchmarkTests(unittest.TestCase):
+    def test_isaac_rgb_waits_for_streaming_after_object_changes(self):
+        backend = IsaacBackend.__new__(IsaacBackend)
+        backend.resolution = 500
+        backend.capture = Mock()
+        backend.context = Mock()
+        backend.camera = Mock()
+        backend.context.get_stage_streaming_status.side_effect = [False, True, False, False, False]
+        frames = [Mock(shape=(500, 500, 3)) for _ in range(5)]
+        backend.camera.get_rgb.side_effect = frames
+
+        self.assertIs(backend.capture_rgb(settle=True), frames[-1].copy.return_value)
+        self.assertEqual(backend.capture.step.call_count, 5)
+        frames[0].copy.assert_not_called()
+
+    def test_isaac_rgb_reuses_fast_path_for_pose_changes(self):
+        backend = IsaacBackend.__new__(IsaacBackend)
+        backend.resolution = 500
+        backend.capture = Mock()
+        backend.context = Mock()
+        backend.camera = Mock()
+        frame = Mock(shape=(500, 500, 3))
+        backend.camera.get_rgb.side_effect = [None, frame]
+
+        self.assertIs(backend.capture_rgb(settle=False), frame.copy.return_value)
+        self.assertEqual(backend.capture.step.call_count, 2)
+        backend.context.get_stage_streaming_status.assert_not_called()
+
+    def test_isaac_rgb_reports_timeout_when_streaming_does_not_finish(self):
+        backend = IsaacBackend.__new__(IsaacBackend)
+        backend.resolution = 500
+        backend.scene_asset = "kitchen.usda"
+        backend.capture = Mock()
+        backend.context = Mock()
+        backend.context.get_stage_streaming_status.return_value = True
+        frame = Mock(shape=(500, 500, 3))
+        backend.camera = Mock()
+        backend.camera.get_rgb.return_value = frame
+
+        with patch("benchmarks.eb_alfred_omniverse.isaac_sim.backend.monotonic", side_effect=[0, 31]):
+            with self.assertRaisesRegex(RuntimeError, r"kitchen\.usda.*0/3 settled frames"):
+                backend.capture_rgb(settle=True)
+        frame.copy.assert_not_called()
+
     def test_compatibility_suite_preserves_order_and_checks_task_identity(self):
         manifest = [
             {"split": "spatial", "index": 7, "task": "spray", "repeat_idx": 0,
@@ -94,6 +138,210 @@ class BenchmarkTests(unittest.TestCase):
         self.assertEqual(env.invalid_count, 0)
         self.assertEqual(env.score()["gc"], 1)
 
+    def test_floorplan18_stores_two_table_knives_in_one_drawer(self):
+        task = replace(
+            smoke_task(), floor_plan="FloorPlan18", trajectory_id="trial_T20190907_065232_689984",
+            task_type="pick_two_obj_and_place", object_target="Knife", parent_target="Drawer",
+        )
+        env = EBAlfredEnv([task])
+        self.addCleanup(env.close)
+        env.reset(task.task_id)
+        actions = json.loads((Path(__file__).parents[1] / "configs/knives_drawer_replay.json")
+                             .read_text(encoding="utf-8"))
+        for action in actions[:6]:
+            _, _, _, info = env.step(action)
+            self.assertTrue(info["last_action_success"], info)
+        self.assertEqual(env.score()["gc"], 0.5)
+        self.assertFalse(env._state.visible(env._state.objects["knife"]))
+        for action in actions[6:]:
+            _, _, _, info = env.step(action)
+            self.assertTrue(info["last_action_success"], info)
+        objects = env._state.objects
+        self.assertEqual(objects["knife"].parent, "drawer")
+        self.assertEqual(objects["knife_table_second"].parent, "drawer")
+        self.assertEqual(env.termination_reason, "success")
+
+    def test_floorplan2_heats_the_counter_tomato_and_returns_a_slice(self):
+        task = replace(
+            smoke_task(), floor_plan="FloorPlan2", trajectory_id="trial_T20190910_180358_375701",
+            task_type="pick_heat_then_place_in_recep", object_target="Tomato", sliced=True,
+            parent_target="CounterTop",
+        )
+        env = EBAlfredEnv([task])
+        self.addCleanup(env.close)
+        env.reset(task.task_id)
+        actions = json.loads((Path(__file__).parents[1] / "configs/tomato_slice_heat_counter_2_replay.json")
+                             .read_text(encoding="utf-8"))
+        for action in actions[:2]:
+            _, _, _, info = env.step(action)
+            self.assertTrue(info["last_action_success"], info)
+        self.assertEqual(env.score()["gc"], 0.5)
+        self.assertFalse(env._state.objects["tomato"].sliced)
+        for action in actions[2:]:
+            _, _, _, info = env.step(action)
+            self.assertTrue(info["last_action_success"], info)
+        heated = [obj for obj in env._state.objects.values() if "heated" in obj.processes]
+        self.assertEqual(len(heated), 1)
+        self.assertTrue(heated[0].sliced)
+        self.assertEqual(heated[0].parent, "counter")
+        self.assertEqual(env.termination_reason, "success")
+
+    def test_floorplan14_moves_both_pans_from_the_stove_to_the_same_counter(self):
+        task = replace(
+            smoke_task(), floor_plan="FloorPlan14", trajectory_id="trial_T20190907_012519_974044",
+            task_type="pick_two_obj_and_place", object_target="Pan", parent_target="CounterTop",
+        )
+        env = EBAlfredEnv([task])
+        self.addCleanup(env.close)
+        env.reset(task.task_id)
+        actions = json.loads((Path(__file__).parents[1] / "configs/pans_counter_replay.json")
+                             .read_text(encoding="utf-8"))
+        self.assertEqual(env.score()["gc"], 0)
+        for action in actions[:4]:
+            _, _, _, info = env.step(action)
+            self.assertTrue(info["last_action_success"], info)
+        self.assertEqual(env.score()["gc"], 0.5)
+        self.assertEqual(env._state.objects["pan_second"].parent, "stove")
+        for action in actions[4:]:
+            _, _, _, info = env.step(action)
+            self.assertTrue(info["last_action_success"], info)
+        self.assertEqual(env._state.objects["pan"].parent, "counter")
+        self.assertEqual(env._state.objects["pan_second"].parent, "counter")
+        self.assertEqual(env.termination_reason, "success")
+
+    def test_floorplan25_discards_a_chilled_slice_and_keeps_the_other_portions(self):
+        task = replace(
+            smoke_task(), floor_plan="FloorPlan25", trajectory_id="trial_T20190908_193525_796595",
+            task_type="pick_cool_then_place_in_recep", object_target="Apple", sliced=True,
+            parent_target="GarbageCan",
+        )
+        env = EBAlfredEnv([task])
+        self.addCleanup(env.close)
+        env.reset(task.task_id)
+        actions = json.loads((Path(__file__).parents[1] / "configs/apple_slice_cool_garbage_replay.json")
+                             .read_text(encoding="utf-8"))
+        for action in actions[:7]:
+            _, _, _, info = env.step(action)
+            self.assertTrue(info["last_action_success"], info)
+        self.assertEqual(env.score()["gc"], 0.5)
+
+        for action in actions[7:]:
+            _, _, _, info = env.step(action)
+            self.assertTrue(info["last_action_success"], info)
+        objects = env._state.objects.values()
+        self.assertEqual(sum(obj.sliced and obj.parent == "sink" for obj in objects), 2)
+        self.assertEqual(sum(obj.sliced and obj.parent == "bin" and "cooled" in obj.processes
+                             for obj in objects), 1)
+        self.assertEqual(env.termination_reason, "success")
+
+    def test_floorplan16_uses_the_reference_cabinet_number(self):
+        task = replace(
+            smoke_task(), floor_plan="FloorPlan16", trajectory_id="trial_T20190907_070152_814652",
+            task_type="pick_and_place_with_movable_recep", object_target="Ladle",
+            movable_target="Plate", parent_target="Cabinet",
+        )
+        env = EBAlfredEnv([task])
+        self.addCleanup(env.close)
+        env.reset(task.task_id)
+        self.assertIn("open the Cabinet_20", env.language_skill_set)
+        self.assertNotIn("open the Cabinet_2", env.language_skill_set)
+        actions = json.loads((Path(__file__).parents[1] / "configs/ladle_plate_cabinet_replay.json")
+                             .read_text(encoding="utf-8"))
+        for action in actions:
+            _, _, _, info = env.step(action)
+            self.assertTrue(info["last_action_success"], info)
+        self.assertEqual(env._state.objects["plate"].parent, "plate_cabinet")
+        self.assertEqual(env._state.objects["ladle_table"].parent, "plate")
+        self.assertEqual(env.termination_reason, "success")
+
+    def test_floorplan8_scores_the_pan_on_the_counter_only_after_moving_it(self):
+        task = replace(
+            smoke_task(), floor_plan="FloorPlan8", trajectory_id="trial_T20190909_002950_338362",
+            task_type="pick_and_place_with_movable_recep", object_target="Apple", sliced=True,
+            movable_target="Pan", parent_target="CounterTop",
+        )
+        env = EBAlfredEnv([task])
+        self.addCleanup(env.close)
+        env.reset(task.task_id)
+        actions = json.loads((Path(__file__).parents[1] / "configs/apple_slice_pan_counter_replay.json")
+                             .read_text(encoding="utf-8"))
+        for action in actions[:5]:
+            _, _, _, info = env.step(action)
+            self.assertTrue(info["last_action_success"], info)
+        self.assertEqual(env.score()["gc"], 0.5)
+        self.assertEqual(env._state.objects["pan"].parent, "stove")
+
+        for action in actions[5:]:
+            _, _, _, info = env.step(action)
+            self.assertTrue(info["last_action_success"], info)
+        self.assertEqual(env._state.objects["pan"].parent, "counter_target")
+        self.assertTrue(any(obj.sliced and obj.parent == "pan" for obj in env._state.objects.values()))
+        self.assertEqual(env.termination_reason, "success")
+
+    def test_floorplan27_moves_only_the_selected_knife_inside_the_mug(self):
+        task = replace(
+            smoke_task(), floor_plan="FloorPlan27",
+            trajectory_id="trial_T20190913_113749_095745",
+            task_type="pick_and_place_with_movable_recep", object_target="Knife",
+            movable_target="Mug", parent_target="DiningTable",
+        )
+        env = EBAlfredEnv([task])
+        self.addCleanup(env.close)
+        env.reset(task.task_id)
+        actions = json.loads((Path(__file__).parents[1] / "configs/knife_mug_table_replay.json")
+                             .read_text(encoding="utf-8"))
+        self.assertEqual(env.score()["gc"], 0)
+        for action in actions[:4]:
+            _, _, _, info = env.step(action)
+            self.assertTrue(info["last_action_success"], info)
+        self.assertAlmostEqual(env.score()["gc"], 1 / 3)
+        self.assertEqual(env._state.objects["knife"].parent, "mug")
+
+        for action in actions[4:]:
+            _, _, _, info = env.step(action)
+            self.assertTrue(info["last_action_success"], info)
+        objects = env._state.objects
+        self.assertEqual(objects["knife"].parent, "mug")
+        self.assertEqual(objects["mug"].parent, "table")
+        self.assertEqual(objects["knife_in_drawer"].parent, "counter_drawer")
+        self.assertEqual(env.termination_reason, "success")
+
+    def test_floorplan27_places_the_washed_slice_on_the_table(self):
+        task = replace(smoke_task(), floor_plan="FloorPlan27", object_target="Apple",
+                       parent_target="DiningTable", sliced=True)
+        env = EBAlfredEnv([task])
+        self.addCleanup(env.close)
+        env.reset(task.task_id)
+        actions = json.loads((Path(__file__).parents[1] / "configs/apple_slice_clean_table_replay.json")
+                             .read_text(encoding="utf-8"))
+        for action in actions[:-1]:
+            env.step(action)
+
+        self.assertEqual(env.invalid_count, 0)
+        self.assertEqual(env.score()["gc"], 0.75)
+        held = env._state.objects[env._state.holding]
+        self.assertTrue(held.sliced)
+        self.assertIn("cleaned", held.processes)
+        env.step(actions[-1])
+        self.assertEqual(env._state.objects[held.object_id].parent, "table")
+        self.assertEqual(env.score()["sr"], 1)
+
+    def test_floorplan19_lettuce_variant_uses_only_its_reference_objects(self):
+        task = replace(smoke_task(), floor_plan="FloorPlan19", object_target="Lettuce",
+                       parent_target="Fridge", trajectory_id="trial_T20190908_100138_446072")
+        self.assertEqual([obj.parent for obj in load_scene(task).targets("lettuce")], ["counter"])
+        other_task = replace(task, trajectory_id="another-floorplan19-trial")
+        self.assertEqual([obj.parent for obj in load_scene(other_task).targets("lettuce")],
+                         ["counter", "fridge"])
+        actions = json.loads((Path(__file__).parents[1] / "configs/lettuce_clean_fridge_replay.json")
+                             .read_text(encoding="utf-8"))
+        env = self.run_episode(task, actions)
+        self.addCleanup(env.close)
+        lettuce = env._state.objects["lettuce"]
+        self.assertEqual(lettuce.parent, "fridge")
+        self.assertEqual(lettuce.processes, {"cleaned"})
+        self.assertEqual(env.score()["gc"], 1)
+
     def test_heated_and_placed(self):
         task = replace(smoke_task(), task_type="pick_heat_then_place_in_recep")
         env = self.run_episode(task, [
@@ -168,8 +416,10 @@ class BenchmarkTests(unittest.TestCase):
 
     def test_bathroom_simple_placements(self):
         cases = (
+            ("FloorPlan408", "HandTowel", "BathtubBasin", "Bathtub", "hand_towel", "bathtub"),
             ("FloorPlan419", "HandTowel", "BathtubBasin", "Bathtub", "hand_towel", "bathtub"),
             ("FloorPlan422", "SprayBottle", "Toilet", "Toilet", "spray_bottle", "toilet"),
+            ("FloorPlan401", "SoapBar", "Cart", "Cart", "soap", "cart"),
         )
         for floor, category, goal, nav_name, object_id, receptacle_id in cases:
             with self.subTest(floor=floor):
@@ -182,9 +432,219 @@ class BenchmarkTests(unittest.TestCase):
                 self.assertEqual(env.invalid_count, 0)
                 self.assertEqual(env.score()["sr"], 1)
                 self.assertEqual(env._state.objects[object_id].parent, receptacle_id)
-                if floor == "FloorPlan419":
+                if goal == "BathtubBasin":
                     basin = env._state.objects[receptacle_id]
                     self.assertLess(env._state.objects[object_id].position[2], basin.position[2])
+
+    def test_floorplan415_stores_two_soap_bottles_in_the_same_drawer(self):
+        task = replace(
+            smoke_task(), floor_plan="FloorPlan415", trajectory_id="trial_T20190907_161729_798002",
+            task_type="pick_two_obj_and_place", object_target="SoapBottle", parent_target="Drawer",
+        )
+        env = EBAlfredEnv([task])
+        self.addCleanup(env.close)
+        env.reset(task.task_id)
+        actions = json.loads((Path(__file__).parents[1] / "configs/soap_bottles_drawer_replay.json")
+                             .read_text(encoding="utf-8"))
+        for action in actions[:6]:
+            _, _, _, info = env.step(action)
+            self.assertTrue(info["last_action_success"], info)
+        self.assertEqual(env.score()["gc"], 0.5)
+        self.assertFalse(env._state.visible(env._state.objects["soap_bottle"]))
+        for action in actions[6:]:
+            _, _, _, info = env.step(action)
+            self.assertTrue(info["last_action_success"], info)
+        objects = env._state.objects
+        self.assertEqual(objects["soap_bottle"].parent, "dresser_drawer")
+        self.assertEqual(objects["soap_bottle_second"].parent, "dresser_drawer")
+        self.assertEqual(objects["soap_bottle_counter"].parent, "counter")
+        self.assertEqual(env.termination_reason, "success")
+
+    def test_floorplan407_stores_two_spray_bottles_in_the_same_cabinet(self):
+        task = replace(
+            smoke_task(), floor_plan="FloorPlan407", trajectory_id="trial_T20190907_144556_144188",
+            task_type="pick_two_obj_and_place", object_target="SprayBottle", parent_target="Cabinet",
+        )
+        env = EBAlfredEnv([task])
+        self.addCleanup(env.close)
+        env.reset(task.task_id)
+        actions = json.loads((Path(__file__).parents[1] / "configs/spray_bottles_cabinet_replay.json")
+                             .read_text(encoding="utf-8"))
+        for action in actions[:6]:
+            _, _, _, info = env.step(action)
+            self.assertTrue(info["last_action_success"], info)
+        self.assertEqual(env.score()["gc"], 0.5)
+        self.assertEqual(env._state.objects["spray_bottle"].parent, "cabinet")
+        self.assertFalse(env._state.visible(env._state.objects["spray_bottle"]))
+
+        for action in actions[6:]:
+            _, _, _, info = env.step(action)
+            self.assertTrue(info["last_action_success"], info)
+        self.assertEqual(env._state.objects["spray_bottle_second"].parent, "cabinet")
+        self.assertEqual(env.termination_reason, "success")
+
+    def test_floorplan428_washes_the_counter_soap_in_the_second_sink(self):
+        task = replace(
+            smoke_task(), floor_plan="FloorPlan428", trajectory_id="trial_T20190907_041436_588106",
+            task_type="pick_clean_then_place_in_recep", object_target="SoapBar",
+            parent_target="Toilet",
+        )
+        env = EBAlfredEnv([task])
+        self.addCleanup(env.close)
+        env.reset(task.task_id)
+        actions = json.loads((Path(__file__).parents[1] / "configs/soap_clean_second_sink_toilet_replay.json")
+                             .read_text(encoding="utf-8"))
+        self.assertAlmostEqual(env.score()["gc"], 1 / 3)
+        for action in actions[:6]:
+            _, _, _, info = env.step(action)
+            self.assertTrue(info["last_action_success"], info)
+        self.assertEqual(env._state.objects["soap_counter"].parent, "sink_second")
+        self.assertAlmostEqual(env.score()["gc"], 2 / 3)
+        for action in actions[6:]:
+            _, _, _, info = env.step(action)
+            self.assertTrue(info["last_action_success"], info)
+        objects = env._state.objects
+        self.assertEqual(objects["soap_counter"].parent, "toilet")
+        self.assertFalse(objects["soap_toilet"].processes)
+        self.assertEqual(env.termination_reason, "success")
+
+    def test_floorplan405_keeps_the_cloth_placement_scoped_to_its_trajectory(self):
+        placement = replace(
+            smoke_task(), task_id="cloth-placement", floor_plan="FloorPlan405",
+            trajectory_id="trial_T20190906_162502_940304", task_type="pick_and_place_simple",
+            object_target="Cloth", parent_target="BathtubBasin",
+        )
+        cleaning = replace(
+            smoke_task(), task_id="cloth-cleaning", floor_plan="FloorPlan405",
+            object_target="Cloth", parent_target="Cabinet",
+        )
+        env = EBAlfredEnv([placement, cleaning])
+        self.addCleanup(env.close)
+        env.reset(placement.task_id)
+        self.assertEqual(env.score()["gc"], 0)
+        self.assertEqual(env._state.objects["cloth"].parent, "cabinet_second")
+        self.assertNotIn("cloth_in_basin", env._state.objects)
+        actions = json.loads((Path(__file__).parents[1] / "configs/cloth_bathtub_replay.json")
+                             .read_text(encoding="utf-8"))
+        for action in actions:
+            _, _, _, info = env.step(action)
+            self.assertTrue(info["last_action_success"], info)
+        self.assertEqual(env.termination_reason, "success")
+        self.assertEqual(env._state.objects["cloth"].parent, "bathtub")
+
+        env.reset(cleaning.task_id)
+        self.assertNotIn("cabinet_second", env._state.objects)
+        self.assertEqual(env._state.objects["cloth"].parent, "cabinet")
+        self.assertEqual(env._state.objects["cloth_in_basin"].parent, "bathtub")
+
+    def test_bathroom_sponge_must_be_washed_and_returned_to_basin(self):
+        task = replace(smoke_task(), floor_plan="FloorPlan427", object_target="DishSponge",
+                       parent_target="BathtubBasin")
+        env = EBAlfredEnv([task])
+        self.addCleanup(env.close)
+        env.reset(task.task_id)
+        self.assertAlmostEqual(env.score()["gc"], 1 / 3)
+        actions = json.loads((Path(__file__).parents[1] / "configs/sponge_clean_bathtub_replay.json")
+                             .read_text(encoding="utf-8"))
+        for action in actions[:-1]:
+            env.step(action)
+        self.assertEqual(env.invalid_count, 0)
+        self.assertAlmostEqual(env.score()["gc"], 2 / 3)
+        self.assertEqual(env._state.holding, "sponge")
+        self.assertIn("cleaned", env._state.objects["sponge"].processes)
+        self.assertFalse(env._state.objects["sponge_in_basin"].processes)
+        env.step(actions[-1])
+        self.assertEqual(env._state.objects["sponge"].parent, "bathtub")
+        self.assertEqual(env.score()["sr"], 1)
+
+    def test_two_soap_bars_from_separate_sinks_score_individually(self):
+        task = replace(smoke_task(), floor_plan="FloorPlan412", task_type="pick_two_obj_and_place",
+                       object_target="SoapBar", parent_target="Toilet")
+        env = EBAlfredEnv([task])
+        self.addCleanup(env.close)
+        env.reset(task.task_id)
+        self.assertEqual(env._state.objects["soap"].parent, "sink")
+        self.assertEqual(env._state.objects["soap_second"].parent, "sink_second")
+        for action in ("find a SoapBar", "pick up the SoapBar", "find a Toilet",
+                       "put down the object in hand"):
+            env.step(action)
+        self.assertEqual(env.score()["gc"], 0.5)
+        for action in ("find a SoapBar_2", "pick up the SoapBar", "find a Toilet",
+                       "put down the object in hand"):
+            env.step(action)
+        self.assertEqual(env.invalid_count, 0)
+        self.assertEqual(env.score()["sr"], 1)
+        for object_id in ("soap", "soap_second"):
+            self.assertEqual(env._state.objects[object_id].parent, "toilet")
+
+    def test_floorplan24_carries_sliced_apple_in_the_pot_into_the_fridge(self):
+        task = replace(smoke_task(), floor_plan="FloorPlan24",
+                       task_type="pick_and_place_with_movable_recep", sliced=True,
+                       object_target="Apple", movable_target="Pot", parent_target="Fridge")
+        actions = json.loads((Path(__file__).parents[1] / "configs/apple_slice_pot_fridge_replay.json")
+                             .read_text(encoding="utf-8"))
+        env = self.run_episode(task, actions)
+        self.addCleanup(env.close)
+        objects = env._state.objects
+        self.assertEqual(env.invalid_count, 0)
+        self.assertEqual(objects["pot"].parent, "fridge")
+        self.assertEqual(objects["pot_second"].parent, "stove")
+        self.assertTrue(any(o.sliced and o.parent == "pot" for o in objects.values()))
+        self.assertFalse(objects["apple"].sliced)
+        self.assertEqual(env.score()["sr"], 1)
+
+    def test_floorplan324_picks_the_phone_on_the_dresser(self):
+        task = replace(smoke_task(), floor_plan="FloorPlan324", task_type="pick_and_place_simple",
+                       object_target="CellPhone", parent_target="Bed")
+        actions = json.loads((Path(__file__).parents[1] / "configs/phone_bed_replay.json")
+                             .read_text(encoding="utf-8"))
+        env = self.run_episode(task, actions)
+        self.addCleanup(env.close)
+        self.assertEqual(env.invalid_count, 0)
+        self.assertEqual(env._state.objects["phone"].parent, "bed")
+        self.assertEqual(env._state.objects["phone_drawer"].parent, "dresser_drawer")
+        self.assertEqual(env.score()["sr"], 1)
+
+    def test_floorplan311_moves_the_pen_with_its_mug_to_the_dresser(self):
+        task = replace(
+            smoke_task(), floor_plan="FloorPlan311", trajectory_id="trial_T20190909_154212_097094",
+            task_type="pick_and_place_with_movable_recep", object_target="Pen",
+            movable_target="Mug", parent_target="Dresser",
+        )
+        env = EBAlfredEnv([task])
+        self.addCleanup(env.close)
+        env.reset(task.task_id)
+        actions = json.loads((Path(__file__).parents[1] / "configs/pen_mug_dresser_replay.json")
+                             .read_text(encoding="utf-8"))
+        for action in actions[:4]:
+            _, _, _, info = env.step(action)
+            self.assertTrue(info["last_action_success"], info)
+        self.assertAlmostEqual(env.score()["gc"], 1 / 3)
+        for action in actions[4:]:
+            _, _, _, info = env.step(action)
+            self.assertTrue(info["last_action_success"], info)
+        objects = env._state.objects
+        self.assertEqual(objects["pen"].parent, "mug")
+        self.assertEqual(objects["mug"].parent, "dresser")
+        self.assertEqual(objects["mug_table"].parent, "dining_table")
+        self.assertEqual(env.termination_reason, "success")
+
+    def test_floorplan311_moves_pencil_inside_the_same_bowl(self):
+        task = replace(smoke_task(), floor_plan="FloorPlan311",
+                       trajectory_id="trial_T20190909_002301_857761",
+                       task_type="pick_and_place_with_movable_recep",
+                       object_target="Pencil", movable_target="Bowl", parent_target="Dresser")
+        actions = json.loads((Path(__file__).parents[1] / "configs/pencil_bowl_dresser_replay.json")
+                             .read_text(encoding="utf-8"))
+        env = self.run_episode(task, actions)
+        self.addCleanup(env.close)
+        objects = env._state.objects
+        bowl = objects["bowl"]
+        pencils = [obj for obj in objects.values() if obj.category == "Pencil" and obj.parent == "bowl"]
+        self.assertEqual(len(pencils), 1)
+        self.assertEqual(bowl.parent, "dresser")
+        self.assertLess(pencils[0].position[2], bowl.position[2])
+        self.assertEqual(env.score()["sr"], 1)
 
     def test_living_room_light_goal_requires_current_visibility(self):
         task = replace(
@@ -238,6 +698,30 @@ class BenchmarkTests(unittest.TestCase):
             self.assertTrue(info["last_action_success"], info)
         self.assertEqual(env.termination_reason, "success")
         self.assertEqual(sum(obj.parent == "drawer_bottom" for obj in env._state.objects.values()), 2)
+
+    def test_floorplan224_places_both_newspapers_in_the_second_drawer(self):
+        task = replace(
+            smoke_task(), floor_plan="FloorPlan224", task_type="pick_two_obj_and_place",
+            trajectory_id="trial_T20190911_101248_326533",
+            object_target="Newspaper", parent_target="Drawer",
+        )
+        env = EBAlfredEnv([task])
+        env.reset(task.task_id)
+        actions = json.loads(
+            (Path(__file__).parents[1] / "configs/newspapers_drawer_replay.json").read_text()
+        )
+        for action in actions[:6]:
+            _, _, _, info = env.step(action)
+            self.assertTrue(info["last_action_success"], info)
+        self.assertEqual(env.score()["gc"], 0.5)
+        self.assertEqual(env._state.objects["newspaper"].parent, "drawer_lower")
+        self.assertFalse(env._state.visible(env._state.objects["newspaper"]))
+        self.assertEqual(env._state.objects["newspaper_second"].parent, "dresser")
+        for action in actions[6:]:
+            _, _, _, info = env.step(action)
+            self.assertTrue(info["last_action_success"], info)
+        self.assertEqual(env._state.objects["newspaper_second"].parent, "drawer_lower")
+        self.assertEqual(env.termination_reason, "success")
 
     def test_slicing_keeps_other_portions_in_source_receptacle(self):
         task = replace(smoke_task(), floor_plan="FloorPlan19", task_type="pick_clean_then_place_in_recep",

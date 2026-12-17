@@ -1,6 +1,6 @@
 # EB-ALFRED on NVIDIA Isaac Sim
 
-EmbodiedBench の家庭内タスク評価 EB-ALFRED を NVIDIA Isaac Sim 5.1 に移植するプロジェクトです。キッチン、浴室、リビング、寝室の公式22フロアと、スモークテスト用のキッチンに対応します。高位行動とタスク状態を管理し、一人称 RGB、各行動の成否、タスク成功率（SR）、ゴール条件達成率（GC）を出力します。
+EmbodiedBench の家庭内タスク評価 EB-ALFRED を NVIDIA Isaac Sim 5.1 に移植するプロジェクトです。キッチン、浴室、リビング、寝室の公式65フロアと、スモークテスト用のキッチンに対応します。高位行動とタスク状態を管理し、一人称 RGB、各行動の成否、タスク成功率（SR）、ゴール条件達成率（GC）を出力します。
 
 ![Isaac Sim で描画したキッチンの一人称 RGB](kitchen_rgb.png)
 
@@ -21,11 +21,23 @@ env -u CUDA_VISIBLE_DEVICES PYTHONPATH="$PWD" "$ISAAC_SIM_ROOT/python.sh" \
   --backend isaac --gpu 2 --save-rgb --output /tmp/eb-alfred-isaac
 ```
 
-公式データの準備、NVIDIA アセットの取得、評価の実行方法は [ベンチマークの詳細手順](benchmarks/eb_alfred_omniverse/README.md) を参照してください。
+評価では、行動ごとの応答を `episodes.jsonl` に、全体とサブセット別の集計を `summary.json` に保存します。既存の NVIDIA USD アセットを使う場合は、取得したアセットの保存先を評価 CLI に渡します。[ベンチマークの詳細手順とアセットの入手方法](benchmarks/eb_alfred_omniverse/README.md)
+
+## 公式タスクの再生
+
+公式の split ファイルと軌跡データを準備し、それぞれ `EB_SPLITS_FILE` と `EB_DATASET` に指定します。次のコマンドは、固定した行動列で272試行をスタブ環境上で再生します。Isaac Sim での再生と AI2-THOR との比較には詳細手順を参照してください。[データの取得元と再現手順](benchmarks/eb_alfred_omniverse/README.md#固定互換性セット)
+
+```bash
+python3 -m benchmarks.eb_alfred_omniverse.scripts.evaluate \
+  --compatibility-suite --splits-file "$EB_SPLITS_FILE" \
+  --data-root "$EB_DATASET" --output /tmp/eb-alfred-suite-stub
+```
 
 ## 検証状況
 
-公式6サブセットから選んだ37試行を、GPU 2 とシード 0 で2回再生しました。全37試行の初期 GC、行動応答、途中採点、終了理由が公式 AI2-THOR と一致しました。この再生セットでの SR は 97.30%、GC は 98.65% です。シーンの配置、視認判定、接触物理には近似があります。[固定セットの再現手順](benchmarks/eb_alfred_omniverse/README.md#固定互換性セット) · [互換性仕様と既知の差異](benchmarks/eb_alfred_omniverse/docs/benchmark_compatibility.md)
+公式6サブセットから選んだ272試行を、GPU 2 とシード 0 で再生しました。全272試行の初期 GC、行動応答、途中採点、終了理由が公式 AI2-THOR と一致しました。この再生セットでの SR は 99.63%、GC は 99.82% です。シーンの配置、視認判定、接触物理には近似があります。[固定セットの再現手順](benchmarks/eb_alfred_omniverse/README.md#固定互換性セット) · [互換性仕様と既知の差異](benchmarks/eb_alfred_omniverse/docs/benchmark_compatibility.md)
+
+GitHub Actions はプッシュとプルリクエストで、Python 3.10 と 3.11 のユニットテストを実行します。[CI ワークフロー](.github/workflows/unit-tests.yml)
 
 ## リポジトリの構成
 

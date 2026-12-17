@@ -1,6 +1,6 @@
 {
   "version": "bedroom-1",
-  "floor_plans": ["FloorPlan302", "FloorPlan304", "FloorPlan313", "FloorPlan326", "FloorPlan329"],
+  "floor_plans": ["FloorPlan302", "FloorPlan303", "FloorPlan304", "FloorPlan309", "FloorPlan310", "FloorPlan311", "FloorPlan313", "FloorPlan316", "FloorPlan324", "FloorPlan326", "FloorPlan327", "FloorPlan329"],
   "eye": [-1.55, 0.18, 1.45],
   "look": [0.65, 0.12, 0.83],
   "objects": [
@@ -16,6 +16,12 @@
         {"object_id":"book_third","category":"Book","position":[0.73,1.14,0.579],"size":[0.23,0.16,0.038],"color":[0.64,0.30,0.19],"pickupable":true,"parent":"bed"}
       ]
     },
+    "FloorPlan303": {
+      "objects": [
+        {"object_id":"cloth","category":"Cloth","position":[-0.75,-0.98,0.034],"size":[0.16,0.15,0.068],"color":[0.64,0.70,0.79],"pickupable":true},
+        {"object_id":"desk_lamp","category":"DeskLamp","position":[0.73,-0.60,1.05],"size":[0.21,0.21,0.42],"color":[0.35,0.39,0.41],"toggleable":true,"parent":"desk"}
+      ]
+    },
     "FloorPlan304": {
       "objects": [
         {"object_id":"drawer_middle","category":"Drawer","position":[0.56,-0.94,0.43],"size":[0.35,0.33,0.145],"color":[0.46,0.32,0.23],"openable":true,"receptacle":true,"parent":"desk","slide_on_open":0.28,"placement_z_offset":-0.04},
@@ -27,10 +33,58 @@
         {"object_id":"cd_third","category":"CD","position":[0.69,-0.57,0.848],"size":[0.12,0.12,0.017],"color":[0.54,0.65,0.75],"pickupable":true,"parent":"desk"}
       ]
     },
+    "FloorPlan309": {
+      "objects": [
+        {"object_id":"pen","category":"Pen","position":[0.56,-0.75,0.846],"size":[0.145,0.012,0.012],"color":[0.22,0.29,0.43],"pickupable":true,"parent":"desk"},
+        {"object_id":"pen_second","category":"Pen","position":[0.68,0.08,0.586],"size":[0.145,0.012,0.012],"color":[0.22,0.29,0.43],"pickupable":true,"parent":"nightstand"},
+        {"object_id":"pen_third","category":"Pen","position":[0.70,0.18,0.586],"size":[0.145,0.012,0.012],"color":[0.22,0.29,0.43],"pickupable":true,"parent":"nightstand"},
+        {"object_id":"mug","category":"Mug","position":[0.77,0.24,0.631],"size":[0.12,0.095,0.102],"color":[0.84,0.80,0.71],"pickupable":true,"receptacle":true,"parent":"nightstand","placement_z_offset":-0.05},
+        {"object_id":"desk_lamp","category":"DeskLamp","position":[0.84,0.02,0.79],"size":[0.15,0.15,0.42],"color":[0.35,0.39,0.41],"toggleable":true,"parent":"nightstand"}
+      ]
+    },
+    "FloorPlan310": {
+      "objects": [
+        {"object_id":"shelf","category":"Shelf","position":[0.79,-1.86,0.67],"size":[0.44,0.52,1.34],"color":[0.44,0.36,0.28],"receptacle":true},
+        {"object_id":"drawer","category":"Drawer","position":[0.53,-0.86,0.44],"size":[0.34,0.42,0.16],"color":[0.46,0.32,0.23],"openable":true,"receptacle":true,"parent":"desk","slide_on_open":0.24},
+        {"object_id":"bin","category":"GarbageCan","position":[-0.81,-1.64,0.21],"size":[0.28,0.28,0.42],"color":[0.52,0.50,0.45],"receptacle":true},
+        {"object_id":"pencil","category":"Pencil","position":[0.75,-1.86,1.345],"size":[0.145,0.009,0.009],"color":[0.89,0.72,0.26],"pickupable":true,"parent":"shelf"},
+        {"object_id":"pencil_drawer","category":"Pencil","position":[0.52,-0.86,0.418],"size":[0.145,0.009,0.009],"color":[0.89,0.72,0.26],"pickupable":true,"parent":"drawer"},
+        {"object_id":"pencil_bin","category":"Pencil","position":[-0.81,-1.64,0.10],"size":[0.145,0.009,0.009],"color":[0.89,0.72,0.26],"pickupable":true,"parent":"bin"}
+      ]
+    },
+    "FloorPlan311": {
+      "objects": [
+        {"object_id":"dresser","category":"Dresser","position":[0.73,-1.76,0.42],"size":[0.48,0.68,0.84],"color":[0.44,0.34,0.26],"receptacle":true},
+        {"object_id":"dining_table","category":"DiningTable","position":[-0.76,0.89,0.69],"size":[0.64,0.72,0.10],"color":[0.46,0.32,0.21],"receptacle":true},
+        {"object_id":"counter","category":"CounterTop","position":[-0.84,-1.68,0.76],"size":[0.49,0.54,0.09],"color":[0.47,0.39,0.32],"receptacle":true},
+        {"object_id":"bowl","category":"Bowl","position":[0.77,0.21,0.628],"size":[0.19,0.19,0.096],"color":[0.66,0.49,0.33],"pickupable":true,"receptacle":true,"parent":"nightstand","placement_z_offset":-0.03},
+        {"object_id":"bowl_second","category":"Bowl","position":[-0.85,-1.68,0.853],"size":[0.19,0.19,0.096],"color":[0.66,0.49,0.33],"pickupable":true,"receptacle":true,"parent":"counter","placement_z_offset":-0.03},
+        {"object_id":"pencil","category":"Pencil","position":[0.68,0.07,0.585],"size":[0.145,0.009,0.009],"color":[0.89,0.72,0.26],"pickupable":true,"parent":"nightstand"},
+        {"object_id":"pencil_second","category":"Pencil","position":[0.71,0.13,0.585],"size":[0.145,0.009,0.009],"color":[0.89,0.72,0.26],"pickupable":true,"parent":"nightstand"},
+        {"object_id":"pencil_third","category":"Pencil","position":[-0.73,0.80,0.745],"size":[0.145,0.009,0.009],"color":[0.89,0.72,0.26],"pickupable":true,"parent":"dining_table"},
+        {"object_id":"credit_card","category":"CreditCard","position":[0.74,0.09,0.581],"size":[0.086,0.054,0.002],"color":[0.24,0.39,0.59],"pickupable":true,"parent":"nightstand"},
+        {"object_id":"credit_card_second","category":"CreditCard","position":[0.73,0.22,0.581],"size":[0.086,0.054,0.002],"color":[0.61,0.48,0.25],"pickupable":true,"parent":"nightstand"},
+        {"object_id":"credit_card_third","category":"CreditCard","position":[-0.79,-1.81,0.806],"size":[0.086,0.054,0.002],"color":[0.32,0.42,0.44],"pickupable":true,"parent":"counter"}
+      ]
+    },
     "FloorPlan313": {
       "objects": [
         {"object_id":"book","category":"Book","position":[0.61,1.53,0.579],"size":[0.23,0.16,0.038],"color":[0.64,0.30,0.19],"pickupable":true,"parent":"bed"},
         {"object_id":"book_second","category":"Book","position":[0.71,1.06,0.579],"size":[0.23,0.16,0.038],"color":[0.64,0.30,0.19],"pickupable":true,"parent":"bed"}
+      ]
+    },
+    "FloorPlan316": {
+      "objects": [
+        {"object_id":"bowl","category":"Bowl","position":[0.58,-0.98,0.888],"size":[0.19,0.19,0.096],"color":[0.66,0.49,0.33],"pickupable":true,"receptacle":true,"parent":"desk","placement_z_offset":-0.03},
+        {"object_id":"desk_lamp","category":"DeskLamp","position":[0.74,-0.43,1.05],"size":[0.21,0.21,0.42],"color":[0.35,0.39,0.41],"toggleable":true,"parent":"desk"}
+      ]
+    },
+    "FloorPlan324": {
+      "objects": [
+        {"object_id":"dresser","category":"Dresser","position":[0.73,-1.75,0.42],"size":[0.48,0.68,0.84],"color":[0.44,0.34,0.26],"receptacle":true},
+        {"object_id":"dresser_drawer","category":"Drawer","position":[0.49,-1.75,0.19],"size":[0.34,0.50,0.14],"color":[0.53,0.36,0.23],"openable":true,"receptacle":true,"parent":"dresser","slide_on_open":0.26,"placement_z_offset":-0.04},
+        {"object_id":"phone_drawer","category":"CellPhone","position":[0.55,-1.75,0.155],"size":[0.15,0.073,0.010],"color":[0.15,0.17,0.19],"pickupable":true,"parent":"dresser_drawer"},
+        {"object_id":"phone","category":"CellPhone","position":[0.67,-1.72,0.845],"size":[0.15,0.073,0.010],"color":[0.15,0.17,0.19],"pickupable":true,"parent":"dresser"}
       ]
     },
     "FloorPlan326": {
@@ -41,6 +95,18 @@
         {"object_id":"bowl","category":"Bowl","position":[0.58,-0.30,0.888],"size":[0.16,0.17,0.096],"color":[0.67,0.55,0.38],"pickupable":true,"receptacle":true,"parent":"desk"}
       ]
     },
+    "FloorPlan327": {
+      "objects": [
+        {"object_id":"shelf","category":"Shelf","position":[-0.78,1.33,0.71],"size":[0.47,0.61,1.42],"color":[0.44,0.36,0.28],"receptacle":true},
+        {"object_id":"dresser","category":"Dresser","position":[0.74,-1.87,0.39],"size":[0.48,0.62,0.78],"color":[0.44,0.34,0.26],"receptacle":true},
+        {"object_id":"drawer","category":"Drawer","position":[0.52,-1.87,0.45],"size":[0.35,0.48,0.16],"color":[0.46,0.32,0.23],"openable":true,"receptacle":true,"parent":"dresser","slide_on_open":0.23},
+        {"object_id":"keys","category":"KeyChain","position":[-0.76,1.23,0.368],"size":[0.09,0.061,0.044],"color":[0.59,0.62,0.72],"pickupable":true,"parent":"shelf"},
+        {"object_id":"keys_upper_shelf","category":"KeyChain","position":[-0.76,1.41,1.442],"size":[0.09,0.061,0.044],"color":[0.59,0.62,0.72],"pickupable":true,"parent":"shelf"},
+        {"object_id":"keys_drawer","category":"KeyChain","position":[0.53,-1.86,0.435],"size":[0.09,0.061,0.044],"color":[0.59,0.62,0.72],"pickupable":true,"parent":"drawer"},
+        {"object_id":"keys_dresser","category":"KeyChain","position":[0.68,-1.78,0.802],"size":[0.09,0.061,0.044],"color":[0.59,0.62,0.72],"pickupable":true,"parent":"dresser"},
+        {"object_id":"desk_lamp","category":"DeskLamp","position":[0.79,-2.02,0.99],"size":[0.21,0.21,0.42],"color":[0.35,0.39,0.41],"toggleable":true,"parent":"dresser"}
+      ]
+    },
     "FloorPlan329": {
       "objects": [
         {"object_id":"dining_table","category":"DiningTable","position":[0.62,-1.65,0.63],"size":[0.60,0.60,0.10],"color":[0.47,0.33,0.22],"receptacle":true},
@@ -48,5 +114,83 @@
       ]
     }
   },
-  "variants": {}
+  "variants": {
+    "trial_T20190907_150418_457594": {
+      "objects": [
+        {"object_id":"dresser","category":"Dresser","position":[-0.77,-1.15,0.38],"size":[0.46,0.66,0.76],"color":[0.44,0.34,0.26],"receptacle":true},
+        {"object_id":"shelf","category":"Shelf","position":[-0.76,1.42,0.58],"size":[0.45,0.59,1.16],"color":[0.44,0.36,0.28],"receptacle":true},
+        {"object_id":"vase","category":"Vase","position":[-0.77,-1.15,0.86],"size":[0.13,0.13,0.20],"color":[0.72,0.77,0.78],"pickupable":true,"parent":"dresser"}
+      ],
+      "additional_instances": [
+        {"source":"vase","object_id":"vase_desk","position":[0.64,-0.33,0.94],"parent":"desk"},
+        {"source":"vase","object_id":"vase_shelf","position":[-0.76,1.28,1.26],"parent":"shelf"},
+        {"source":"vase","object_id":"vase_shelf_second","position":[-0.76,1.56,1.26],"parent":"shelf"}
+      ],
+      "removed_instances": ["cloth"]
+    },
+    "trial_T20190909_154212_097094": {
+      "objects": [
+        {"object_id":"pen","category":"Pen","position":[-0.75,0.68,0.746],"size":[0.145,0.012,0.012],"color":[0.22,0.29,0.43],"pickupable":true,"parent":"dining_table"},
+        {"object_id":"mug","category":"Mug","position":[0.72,0.28,0.631],"size":[0.12,0.095,0.102],"color":[0.84,0.80,0.71],"pickupable":true,"receptacle":true,"placement_z_offset":-0.05,"parent":"nightstand"}
+      ],
+      "additional_instances": [
+        {"source":"pen","object_id":"pen_counter","position":[-0.83,-1.67,0.811],"parent":"counter"},
+        {"source":"pen","object_id":"pen_table_second","position":[-0.85,1.06,0.746]},
+        {"source":"mug","object_id":"mug_table","position":[-0.64,0.85,0.791],"parent":"dining_table"}
+      ],
+      "removed_instances": ["bowl", "bowl_second", "pencil", "pencil_second", "pencil_third", "credit_card", "credit_card_second", "credit_card_third"]
+    },
+    "trial_T20190908_050633_745514": {
+      "objects": [
+        {"object_id":"book","category":"Book","position":[0.66,1.17,0.579],"size":[0.23,0.16,0.038],"color":[0.64,0.30,0.19],"pickupable":true,"parent":"bed"}
+      ],
+      "additional_instances": [
+        {"source":"book","object_id":"book_on_table","position":[0.60,-1.74,0.699],"parent":"dining_table"},
+        {"source":"book","object_id":"book_second_on_bed","position":[0.75,1.47,0.579]}
+      ]
+    },
+    "trial_T20190909_152837_739016": {
+      "objects": [
+        {"object_id":"mug","category":"Mug","position":[-0.77,0.89,0.791],"size":[0.12,0.095,0.102],"color":[0.84,0.80,0.71],"pickupable":true,"receptacle":true,"parent":"dining_table"}
+      ]
+    },
+    "trial_T20190909_150916_682139": {
+      "objects": [
+        {"object_id":"pillow","category":"Pillow","position":[0.70,1.65,0.64],"size":[0.31,0.38,0.16],"color":[0.80,0.46,0.27],"pickupable":true,"parent":"bed"},
+        {"object_id":"desk_lamp","category":"DeskLamp","position":[-0.84,1.45,0.79],"size":[0.21,0.21,0.42],"color":[0.35,0.39,0.41],"toggleable":true,"parent":"lamp_table"}
+      ],
+      "additional_instances": [
+        {"source":"nightstand","object_id":"lamp_table","position":[-0.84,1.45,0.29]}
+      ]
+    },
+    "trial_T20190909_032340_274147": {
+      "additional_instances": [
+        {"source":"mug","object_id":"mug_second","position":[0.62,-1.82,0.731]},
+        {"source":"mug","object_id":"mug_third","position":[0.76,-1.65,0.731]}
+      ]
+    },
+    "trial_T20190909_002301_857761": {
+      "removed_instances": ["credit_card", "credit_card_second"]
+    },
+    "trial_T20190907_201917_045715": {
+      "removed_instances": ["pencil_second", "pencil_third"],
+      "placements": {
+        "bowl": {"position":[-0.67,0.86,0.788],"parent":"dining_table"},
+        "bowl_second": {"position":[-0.86,0.87,0.788],"parent":"dining_table"},
+        "pencil": {"position":[-0.78,-1.57,0.81],"parent":"counter"}
+      }
+    },
+    "trial_T20190907_183137_838565": {
+      "additional_instances": [
+        {"source":"shelf","object_id":"shelf_second","position":[-0.86,1.38,0.62]},
+        {"source":"desk","object_id":"dining_table","category":"DiningTable","position":[-0.95,-1.58,0.72],"size":[0.60,0.64,0.10]},
+        {"source":"watch","object_id":"watch_table","parent":"dining_table","position":[-0.95,-1.58,0.781]},
+        {"source":"watch","object_id":"watch_shelf_second","parent":"shelf_second","position":[-0.86,1.38,1.251]},
+        {"source":"bowl","object_id":"bowl_second","parent":"dining_table","position":[-0.77,-1.39,0.818]}
+      ],
+      "placements": {
+        "bowl": {"position":[-0.85,-1.57,0.818],"parent":"dining_table"}
+      }
+    }
+  }
 }

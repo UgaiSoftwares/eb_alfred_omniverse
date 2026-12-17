@@ -1,9 +1,157 @@
 {
   "version": "bathroom-4",
-  "floor_plans": ["FloorPlan408", "FloorPlan419", "FloorPlan422"],
+  "floor_plans": ["FloorPlan401", "FloorPlan402", "FloorPlan403", "FloorPlan405", "FloorPlan407", "FloorPlan408", "FloorPlan409", "FloorPlan410", "FloorPlan412", "FloorPlan413", "FloorPlan414", "FloorPlan415", "FloorPlan417", "FloorPlan418", "FloorPlan419", "FloorPlan422", "FloorPlan423", "FloorPlan427", "FloorPlan428", "FloorPlan429"],
   "eye": [-1.2, -0.5, 1.45],
   "look": [0.3, -0.5, 0.9],
   "floor_overrides": {
+    "FloorPlan401": {
+      "objects": [
+        {"object_id":"shelf","category":"Shelf","position":[0.82,-1.90,0.65],"size":[0.40,0.49,1.30],"color":[0.53,0.54,0.51],"receptacle":true},
+        {"object_id":"cart","category":"Cart","position":[0.72,-0.01,0.42],"size":[0.49,0.57,0.84],"color":[0.66,0.68,0.69],"receptacle":true,"placement_z_offset":0.390},
+        {"object_id":"soap","category":"SoapBar","position":[0.80,-1.91,1.306],"size":[0.078,0.061,0.028],"color":[0.92,0.87,0.73],"pickupable":true,"parent":"shelf"}
+      ],
+      "placements": {
+        "hanger": {"position":[0.64,1.25,0.91]},
+        "toilet_paper": {"position":[0.60,1.25,1.023]}
+      }
+    },
+    "FloorPlan402": {
+      "objects": [
+        {"object_id":"bathtub","category":"BathtubBasin","position":[-0.81,1.42,0.28],"size":[0.70,1.45,0.56],"color":[0.91,0.92,0.90],"receptacle":true,"placement_z_offset":-0.19},
+        {"object_id":"shelf","category":"Shelf","position":[-0.79,-0.96,0.44],"size":[0.41,0.54,0.88],"color":[0.53,0.54,0.51],"receptacle":true},
+        {"object_id":"soap","category":"SoapBar","position":[-0.78,-1.03,0.894],"size":[0.078,0.061,0.028],"color":[0.92,0.87,0.73],"pickupable":true,"parent":"shelf"},
+        {"object_id":"soap_bin","category":"SoapBar","position":[0.59,-1.30,0.08],"size":[0.078,0.061,0.028],"color":[0.92,0.87,0.73],"pickupable":true,"parent":"bin"},
+        {"object_id":"soap_bath","category":"SoapBar","position":[-0.81,1.42,0.11],"size":[0.078,0.061,0.028],"color":[0.92,0.87,0.73],"pickupable":true,"parent":"bathtub"},
+        {"object_id":"soap_shelf","category":"SoapBar","position":[-0.78,-0.80,0.894],"size":[0.078,0.061,0.028],"color":[0.92,0.87,0.73],"pickupable":true,"parent":"shelf"},
+        {"object_id":"faucet","category":"Faucet","position":[0.97,1.65,1.03],"size":[0.10,0.08,0.34],"color":[0.65,0.73,0.79],"toggleable":true,"linked_receptacle":"sink"}
+      ]
+    },
+    "FloorPlan403": {
+      "objects": [
+        {"object_id":"bathtub","category":"BathtubBasin","position":[-0.81,1.38,0.28],"size":[0.70,1.44,0.56],"color":[0.91,0.92,0.90],"receptacle":true,"placement_z_offset":-0.19},
+        {"object_id":"shelf","category":"Shelf","position":[-0.84,-1.19,0.31],"size":[0.42,0.51,0.62],"color":[0.53,0.54,0.51],"receptacle":true},
+        {"object_id":"counter","category":"CounterTop","position":[0.75,1.81,0.91],"size":[0.52,0.51,0.09],"color":[0.62,0.59,0.51],"receptacle":true},
+        {"object_id":"sponge","category":"DishSponge","position":[-0.80,1.37,0.12],"size":[0.08,0.045,0.04],"color":[0.82,0.70,0.19],"pickupable":true,"parent":"bathtub"},
+        {"object_id":"sponge_toilet","category":"DishSponge","position":[0.77,0.73,0.51],"size":[0.08,0.045,0.04],"color":[0.82,0.70,0.19],"pickupable":true,"parent":"toilet"},
+        {"object_id":"sponge_shelf","category":"DishSponge","position":[-0.84,-1.18,0.64],"size":[0.08,0.045,0.04],"color":[0.82,0.70,0.19],"pickupable":true,"parent":"shelf"},
+        {"object_id":"faucet","category":"Faucet","position":[0.97,1.34,1.03],"size":[0.10,0.08,0.34],"color":[0.65,0.73,0.79],"toggleable":true,"linked_receptacle":"sink"}
+      ],
+      "placements": {
+        "sink": {"position":[0.74,1.34,0.83]},
+        "cabinet": {"position":[0.75,1.81,0.43],"size":[0.52,0.51,0.86]},
+        "toilet_paper_second": {"position":[0.66,1.80,0.54]},
+        "toilet_paper_third": {"position":[0.66,1.88,0.36]}
+      }
+    },
+    "FloorPlan405": {
+      "objects": [
+        {"object_id":"bathtub","category":"BathtubBasin","placement_z_offset":-0.19,"position":[-0.75,1.23,0.28],"size":[0.70,1.45,0.56],"color":[0.91,0.92,0.90],"receptacle":true},
+        {"object_id":"cloth","category":"Cloth","position":[0.64,-0.63,0.34],"size":[0.16,0.15,0.068],"color":[0.64,0.70,0.79],"pickupable":true,"parent":"cabinet"},
+        {"object_id":"cloth_in_basin","category":"Cloth","position":[-0.75,1.23,0.124],"size":[0.16,0.15,0.068],"color":[0.64,0.70,0.79],"pickupable":true,"parent":"bathtub"},
+        {"object_id":"faucet","category":"Faucet","position":[0.97,1.65,1.03],"size":[0.10,0.08,0.34],"color":[0.65,0.73,0.79],"toggleable":true,"linked_receptacle":"sink"}
+      ]
+    },
+    "FloorPlan407": {
+      "objects": [
+        {"object_id":"counter","category":"CounterTop","position":[0.72,-0.64,0.98],"size":[0.44,0.54,0.08],"color":[0.62,0.59,0.51],"receptacle":true},
+        {"object_id":"spray_bottle","category":"SprayBottle","position":[0.70,-0.68,1.115],"size":[0.10,0.09,0.19],"color":[0.24,0.54,0.70],"pickupable":true,"parent":"counter"},
+        {"object_id":"spray_bottle_second","category":"SprayBottle","position":[0.76,0.69,0.585],"size":[0.10,0.09,0.19],"color":[0.24,0.54,0.70],"pickupable":true,"parent":"toilet"}
+      ],
+      "placements": {
+        "cabinet": {"placement_z_offset":-0.16}
+      }
+    },
+    "FloorPlan408": {
+      "objects": [
+        {"object_id":"bathtub","category":"BathtubBasin","placement_z_offset":-0.19,"position":[-0.76,1.32,0.28],"size":[0.70,1.45,0.56],"color":[0.91,0.92,0.90],"receptacle":true},
+        {"object_id":"towel_rack","category":"HandTowelHolder","position":[0.84,-1.93,1.49],"size":[0.11,0.42,0.07],"color":[0.62,0.66,0.68],"receptacle":true},
+        {"object_id":"hand_towel","category":"HandTowel","position":[0.75,-1.93,1.43],"size":[0.08,0.22,0.28],"color":[0.57,0.70,0.80],"pickupable":true,"parent":"towel_rack"}
+      ]
+    },
+    "FloorPlan409": {
+      "objects": [
+        {"object_id":"vanity_drawer","category":"Drawer","reference_index":3,"position":[0.49,-0.72,0.59],"size":[0.35,0.40,0.14],"color":[0.52,0.42,0.29],"openable":true,"receptacle":true,"slide_on_open":0.26,"placement_z_offset":-0.04},
+        {"object_id":"soap","category":"SoapBar","position":[0.74,1.66,0.81],"size":[0.078,0.061,0.028],"color":[0.92,0.87,0.73],"pickupable":true,"parent":"sink"}
+      ]
+    },
+    "FloorPlan410": {
+      "objects": [
+        {"object_id":"drawer","category":"Drawer","position":[0.49,-0.72,0.59],"size":[0.35,0.40,0.14],"color":[0.52,0.42,0.29],"openable":true,"receptacle":true,"parent":"cabinet","slide_on_open":0.26,"placement_z_offset":-0.04},
+        {"object_id":"counter","category":"CounterTop","position":[0.72,-0.64,0.98],"size":[0.44,0.54,0.08],"color":[0.62,0.59,0.51],"receptacle":true},
+        {"object_id":"soap_drawer","category":"SoapBar","position":[0.53,-0.72,0.574],"size":[0.078,0.061,0.028],"color":[0.92,0.87,0.73],"pickupable":true,"parent":"drawer"},
+        {"object_id":"soap_bin","category":"SoapBar","position":[0.60,-1.30,0.09],"size":[0.078,0.061,0.028],"color":[0.92,0.87,0.73],"pickupable":true,"parent":"bin"},
+        {"object_id":"soap_counter","category":"SoapBar","position":[0.73,-0.66,1.034],"size":[0.078,0.061,0.028],"color":[0.92,0.87,0.73],"pickupable":true,"parent":"counter"},
+        {"object_id":"faucet","category":"Faucet","position":[0.97,1.65,1.03],"size":[0.10,0.08,0.34],"color":[0.65,0.73,0.79],"toggleable":true,"linked_receptacle":"sink"}
+      ],
+      "placements": {
+        "toilet": {"placement_z_offset":0.11}
+      }
+    },
+    "FloorPlan412": {
+      "objects": [
+        {"object_id":"sink_second","category":"SinkBasin","position":[0.76,-1.91,0.87],"size":[0.48,0.55,0.12],"color":[0.84,0.90,0.92],"receptacle":true},
+        {"object_id":"soap","category":"SoapBar","position":[0.75,1.66,0.81],"size":[0.078,0.061,0.028],"color":[0.92,0.87,0.73],"pickupable":true,"parent":"sink"},
+        {"object_id":"soap_second","category":"SoapBar","position":[0.73,-1.92,0.86],"size":[0.078,0.061,0.028],"color":[0.92,0.87,0.73],"pickupable":true,"parent":"sink_second"}
+      ],
+      "placements": {
+        "toilet": {"placement_z_offset":0.110}
+      }
+    },
+    "FloorPlan413": {
+      "objects": [
+        {"object_id":"dresser","category":"Dresser","position":[-0.81,-0.71,0.46],"size":[0.52,0.66,0.92],"color":[0.51,0.43,0.32],"receptacle":true},
+        {"object_id":"spray_bottle","category":"SprayBottle","position":[-0.80,-0.81,1.015],"size":[0.10,0.09,0.19],"color":[0.24,0.54,0.70],"pickupable":true,"parent":"dresser"}
+      ],
+      "placements": {
+        "sink": {"position":[0.72,-0.64,1.00]}
+      }
+    },
+    "FloorPlan414": {
+      "objects": [
+        {"object_id":"counter","category":"CounterTop","position":[0.72,-0.64,0.98],"size":[0.44,0.54,0.08],"color":[0.62,0.59,0.51],"receptacle":true},
+        {"object_id":"soap_bottle","category":"SoapBottle","position":[0.67,-0.76,1.09],"size":[0.07,0.07,0.14],"color":[0.46,0.66,0.73],"pickupable":true,"parent":"counter"}
+      ]
+    },
+    "FloorPlan415": {
+      "objects": [
+        {"object_id":"shelf","category":"Shelf","position":[0.79,1.48,0.66],"size":[0.43,0.53,1.32],"color":[0.48,0.45,0.41],"receptacle":true},
+        {"object_id":"counter","category":"CounterTop","position":[0.75,-1.80,0.88],"size":[0.53,0.59,0.12],"color":[0.61,0.58,0.53],"receptacle":true},
+        {"object_id":"dresser","category":"Dresser","position":[-0.80,-1.38,0.46],"size":[0.49,0.62,0.92],"color":[0.52,0.42,0.32],"receptacle":true},
+        {"object_id":"spray_bottle","category":"SprayBottle","position":[0.75,1.49,0.365],"size":[0.10,0.09,0.19],"color":[0.24,0.54,0.70],"pickupable":true,"parent":"shelf"},
+        {"object_id":"spray_bottle_counter","category":"SprayBottle","position":[0.74,-1.80,1.035],"size":[0.10,0.09,0.19],"color":[0.24,0.54,0.70],"pickupable":true,"parent":"counter"},
+        {"object_id":"spray_bottle_dresser","category":"SprayBottle","position":[-0.79,-1.38,1.015],"size":[0.10,0.09,0.19],"color":[0.24,0.54,0.70],"pickupable":true,"parent":"dresser"},
+        {"object_id":"spray_bottle_bin","category":"SprayBottle","position":[0.60,-1.30,0.13],"size":[0.10,0.09,0.19],"color":[0.24,0.54,0.70],"pickupable":true,"parent":"bin"}
+      ],
+      "placements": {
+        "sink": {"position":[-0.76,0.66,0.83]}
+      }
+    },
+    "FloorPlan417": {
+      "objects": [
+        {"object_id":"vanity_cabinet","category":"Cabinet","position":[0.76,1.63,0.41],"size":[0.48,0.54,0.82],"color":[0.52,0.42,0.29],"openable":true,"receptacle":true},
+        {"object_id":"soap","category":"SoapBar","position":[0.72,1.63,0.81],"size":[0.078,0.061,0.028],"color":[0.92,0.87,0.73],"pickupable":true,"parent":"sink"},
+        {"object_id":"soap_second","category":"SoapBar","position":[0.66,1.57,0.15],"size":[0.078,0.061,0.028],"color":[0.92,0.87,0.73],"pickupable":true,"parent":"vanity_cabinet"}
+      ],
+      "placements": {
+        "toilet": {"placement_z_offset":0.11}
+      }
+    },
+    "FloorPlan418": {
+      "objects": [
+        {"object_id":"counter","category":"CounterTop","position":[0.74,1.65,0.91],"size":[0.57,1.02,0.09],"color":[0.62,0.59,0.51],"receptacle":true},
+        {"object_id":"soap","category":"SoapBar","position":[0.68,1.32,0.969],"size":[0.078,0.061,0.028],"color":[0.92,0.87,0.73],"pickupable":true,"parent":"counter"},
+        {"object_id":"soap_second","category":"SoapBar","position":[0.73,1.61,0.873],"size":[0.078,0.061,0.028],"color":[0.92,0.87,0.73],"pickupable":true,"parent":"sink"},
+        {"object_id":"soap_third","category":"SoapBar","position":[0.73,1.71,0.873],"size":[0.078,0.061,0.028],"color":[0.92,0.87,0.73],"pickupable":true,"parent":"sink"},
+        {"object_id":"soap_fourth","category":"SoapBar","position":[0.68,1.99,0.969],"size":[0.078,0.061,0.028],"color":[0.92,0.87,0.73],"pickupable":true,"parent":"counter"}
+      ],
+      "placements": {
+        "cabinet": {"position":[0.74,1.65,0.43],"size":[0.56,1.01,0.86]},
+        "sink": {"position":[0.74,1.65,0.965]},
+        "bin": {"placement_z_offset":-0.11},
+        "toilet_paper_second": {"position":[0.65,1.34,0.54]},
+        "toilet_paper_third": {"position":[0.65,1.43,0.36]}
+      }
+    },
     "FloorPlan419": {
       "objects": [
         {"object_id":"bathtub","category":"BathtubBasin","placement_z_offset":-0.19,"position":[0.75,1.43,0.28],"size":[0.70,1.45,0.56],"color":[0.91,0.92,0.90],"receptacle":true},
@@ -20,9 +168,130 @@
         {"object_id":"counter","category":"CounterTop","position":[0.74,1.19,0.91],"size":[0.58,0.42,0.10],"color":[0.62,0.59,0.51],"receptacle":true},
         {"object_id":"spray_bottle","category":"SprayBottle","position":[0.63,1.14,1.055],"size":[0.10,0.09,0.19],"color":[0.24,0.54,0.70],"pickupable":true,"parent":"counter"}
       ]
+    },
+    "FloorPlan423": {
+      "objects": [
+        {"object_id":"vanity","category":"Dresser","position":[-0.78,-1.39,0.42],"size":[0.47,0.67,0.84],"color":[0.52,0.42,0.32],"receptacle":true},
+        {"object_id":"drawer","category":"Drawer","reference_index":5,"position":[-0.99,-1.39,0.34],"size":[0.33,0.55,0.18],"color":[0.52,0.42,0.32],"openable":true,"receptacle":true,"parent":"vanity","slide_on_open":0.24,"placement_z_offset":-0.065},
+        {"object_id":"counter","category":"CounterTop","position":[0.75,1.65,0.89],"size":[0.50,0.54,0.10],"color":[0.62,0.59,0.51],"receptacle":true}
+      ],
+      "placements": {
+        "toilet_paper": {"position":[0.74,0.57,0.543],"parent":"toilet"},
+        "toilet_paper_second": {"position":[0.74,0.73,0.543],"parent":"toilet"},
+        "toilet_paper_third": {"position":[0.66,1.76,0.993],"parent":"counter"},
+        "sink": {"position":[0.78,1.63,0.96]}
+      }
+    },
+    "FloorPlan428": {
+      "objects": [
+        {"object_id":"counter","category":"CounterTop","position":[0.72,-0.64,0.98],"size":[0.44,0.54,0.08],"color":[0.62,0.59,0.51],"receptacle":true},
+        {"object_id":"sink_second","category":"SinkBasin","position":[0.76,-1.84,0.83],"size":[0.48,0.55,0.12],"color":[0.84,0.90,0.92],"receptacle":true},
+        {"object_id":"soap_toilet","category":"SoapBar","position":[0.76,0.62,0.504],"size":[0.078,0.061,0.028],"color":[0.92,0.87,0.73],"pickupable":true,"parent":"toilet"},
+        {"object_id":"soap_counter","category":"SoapBar","position":[0.73,-0.66,1.034],"size":[0.078,0.061,0.028],"color":[0.92,0.87,0.73],"pickupable":true,"parent":"counter"},
+        {"object_id":"soap_toilet_second","category":"SoapBar","position":[0.76,0.78,0.504],"size":[0.078,0.061,0.028],"color":[0.92,0.87,0.73],"pickupable":true,"parent":"toilet"},
+        {"object_id":"faucet","category":"Faucet","position":[0.97,-1.84,1.03],"size":[0.10,0.08,0.34],"color":[0.65,0.73,0.79],"toggleable":true,"linked_receptacle":"sink_second"}
+      ],
+      "placements": {
+        "toilet": {"placement_z_offset":0.11}
+      }
+    },
+    "FloorPlan429": {
+      "objects": [
+        {"object_id":"shelf","category":"Shelf","position":[0.78,-0.02,0.41],"size":[0.42,0.48,0.82],"color":[0.49,0.45,0.40],"receptacle":true},
+        {"object_id":"shelf_second","category":"Shelf","position":[-0.77,-0.68,0.41],"size":[0.42,0.48,0.82],"color":[0.49,0.45,0.40],"receptacle":true},
+        {"object_id":"shelf_third","category":"Shelf","position":[0.78,-1.96,0.41],"size":[0.42,0.48,0.82],"color":[0.49,0.45,0.40],"receptacle":true},
+        {"object_id":"spray_bottle","category":"SprayBottle","position":[0.77,0.01,0.915],"size":[0.10,0.09,0.19],"color":[0.24,0.54,0.70],"pickupable":true,"parent":"shelf"},
+        {"object_id":"spray_bottle_second","category":"SprayBottle","position":[-0.77,-0.73,0.915],"size":[0.10,0.09,0.19],"color":[0.24,0.54,0.70],"pickupable":true,"parent":"shelf_second"},
+        {"object_id":"spray_bottle_third","category":"SprayBottle","position":[0.78,-1.96,0.915],"size":[0.10,0.09,0.19],"color":[0.24,0.54,0.70],"pickupable":true,"parent":"shelf_third"},
+        {"object_id":"spray_bottle_fourth","category":"SprayBottle","position":[-0.77,-0.52,0.915],"size":[0.10,0.09,0.19],"color":[0.24,0.54,0.70],"pickupable":true,"parent":"shelf_second"}
+      ],
+      "placements": {
+        "toilet": {"placement_z_offset":0.11}
+      }
+    },
+    "FloorPlan427": {
+      "objects": [
+        {"object_id":"bathtub","category":"BathtubBasin","placement_z_offset":-0.19,"position":[0.75,1.43,0.28],"size":[0.70,1.45,0.56],"color":[0.91,0.92,0.90],"receptacle":true},
+        {"object_id":"sponge","category":"DishSponge","position":[0.75,2.115,0.58],"size":[0.08,0.045,0.04],"color":[0.82,0.70,0.19],"pickupable":true},
+        {"object_id":"sponge_in_basin","category":"DishSponge","position":[0.71,1.46,0.11],"size":[0.08,0.045,0.04],"color":[0.82,0.70,0.19],"pickupable":true,"parent":"bathtub"},
+        {"object_id":"counter","category":"CounterTop","position":[-0.73,0.28,0.76],"size":[0.49,0.54,0.09],"color":[0.62,0.59,0.51],"receptacle":true},
+        {"object_id":"sponge_counter","category":"DishSponge","position":[-0.73,0.28,0.825],"size":[0.08,0.045,0.04],"color":[0.82,0.70,0.19],"pickupable":true,"parent":"counter"},
+        {"object_id":"faucet","category":"Faucet","position":[0.91,-1.88,1.04],"size":[0.10,0.08,0.34],"color":[0.65,0.73,0.79],"toggleable":true,"linked_receptacle":"sink"}
+      ],
+      "placements": {
+        "sink": {"position":[0.68,-1.88,0.83]},
+        "toilet": {"position":[0.64,0.03,0.38]}
+      }
     }
   },
-  "variants": {},
+  "variants": {
+    "trial_T20190907_111251_461099": {
+      "removed_instances": ["toilet_paper_fourth"]
+    },
+    "trial_T20190907_161729_798002": {
+      "objects": [
+        {"object_id":"dresser_drawer","category":"Drawer","position":[-0.99,-1.38,0.24],"size":[0.30,0.49,0.19],"color":[0.52,0.42,0.32],"openable":true,"receptacle":true,"parent":"dresser","slide_on_open":0.24,"placement_z_offset":-0.07},
+        {"object_id":"soap_bottle","category":"SoapBottle","position":[-0.79,-1.53,0.99],"size":[0.07,0.07,0.14],"color":[0.46,0.66,0.73],"pickupable":true,"parent":"dresser"}
+      ],
+      "additional_instances": [
+        {"source":"soap_bottle","object_id":"soap_bottle_second","position":[-0.79,-1.24,0.99]},
+        {"source":"soap_bottle","object_id":"soap_bottle_counter","position":[0.74,-1.82,1.01],"parent":"counter"}
+      ],
+      "removed_instances": ["spray_bottle", "spray_bottle_counter", "spray_bottle_dresser", "spray_bottle_bin"]
+    },
+    "trial_T20190908_052232_887934": {
+      "objects": [
+        {"object_id":"candle","category":"Candle","position":[-0.76,-0.63,0.873],"size":[0.074,0.074,0.106],"color":[0.88,0.81,0.62],"pickupable":true,"parent":"shelf_second"}
+      ],
+      "additional_instances": [
+        {"source":"candle","object_id":"candle_second","position":[0.76,-1.91,0.873],"parent":"shelf_third"}
+      ],
+      "removed_instances": ["spray_bottle", "spray_bottle_second", "spray_bottle_third", "spray_bottle_fourth"]
+    },
+    "trial_T20190910_222914_814642": {
+      "objects": [
+        {"object_id":"spray_bottle","category":"SprayBottle","position":[0.57,-1.30,0.13],"size":[0.10,0.09,0.19],"color":[0.24,0.54,0.70],"pickupable":true,"parent":"bin"}
+      ],
+      "additional_instances": [
+        {"source":"cabinet","object_id":"cabinet_second","reference_index":3,"position":[0.74,-0.05,0.56]},
+        {"source":"spray_bottle","object_id":"spray_bottle_second","position":[0.64,-0.06,0.27],"parent":"cabinet_second"}
+      ],
+      "placements": {
+        "toilet": {"placement_z_offset":0.11}
+      }
+    },
+    "trial_T20190907_114931_692464": {
+      "additional_instances": [
+        {"source":"spray_bottle","object_id":"spray_bottle_second","position":[-0.80,-0.79,1.015],"parent":"dresser"},
+        {"source":"spray_bottle","object_id":"spray_bottle_third","position":[-0.80,-0.59,1.015],"parent":"dresser"},
+        {"source":"cabinet","object_id":"cabinet_vanity","reference_index":4,"position":[0.74,-0.02,0.56]}
+      ],
+      "placements": {
+        "spray_bottle": {"position":[0.76,0.69,0.595],"parent":"toilet"}
+      }
+    },
+    "trial_T20190908_164236_518264": {
+      "objects": [
+        {"object_id":"side_table","category":"SideTable","position":[-0.76,-0.84,0.30],"size":[0.45,0.49,0.60],"color":[0.52,0.42,0.32],"receptacle":true},
+        {"object_id":"spray_bottle","category":"SprayBottle","position":[-0.75,-0.77,0.695],"size":[0.10,0.09,0.19],"color":[0.24,0.54,0.70],"pickupable":true,"parent":"side_table"}
+      ],
+      "additional_instances": [
+        {"source":"spray_bottle","object_id":"spray_bottle_second","position":[-0.75,-0.94,0.695]}
+      ],
+      "placements": {
+        "bin": {"position":[0.60,-1.3,0.25],"size":[0.33,0.32,0.50],"placement_z_offset":-0.16}
+      }
+    },
+    "trial_T20190906_162502_940304": {
+      "additional_instances": [
+        {"source":"cabinet","object_id":"cabinet_second","position":[0.72,0.04,0.56]}
+      ],
+      "placements": {
+        "cloth": {"position":[0.64,0.05,0.34],"parent":"cabinet_second"}
+      },
+      "removed_instances": ["cloth_in_basin"]
+    }
+  },
   "objects": [
     {"object_id":"toilet","category":"Toilet","position":[0.64,0.7,0.38],"size":[0.55,0.48,0.76],"color":[0.93,0.94,0.91],"receptacle":true},
     {"object_id":"hanger","category":"ToiletPaperHanger","position":[0.64,0.30,0.91],"size":[0.20,0.15,0.12],"color":[0.62,0.66,0.68],"receptacle":true},

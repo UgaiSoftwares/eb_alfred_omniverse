@@ -31,6 +31,7 @@ class ObjectState:
     blocked_placement_categories: tuple[str, ...] = ()
     placement_z_offset: float | None = None
     slide_on_open: float = 0.0
+    reference_index: int | None = None
 
     @property
     def score_category(self):
@@ -70,12 +71,13 @@ class SceneState:
         for obj in self.objects.values():
             if obj.receptacle or obj.pickupable:
                 groups.setdefault((obj.category, obj.receptacle), []).append(obj)
-        return {
-            f"{category}_{index}".lower(): obj
-            for (category, receptacle), group in groups.items()
-            for index, obj in enumerate(group, 1)
-            if index > 1
-        }
+        aliases = {}
+        for group in groups.values():
+            for local_index, obj in enumerate(group, 1):
+                index = obj.reference_index or local_index
+                if index > 1:
+                    aliases[f"{obj.category}_{index}".lower()] = obj
+        return aliases
 
     def vocabulary(self):
         aliases = self.aliases()

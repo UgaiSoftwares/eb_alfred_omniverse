@@ -1,14 +1,78 @@
 {
   "version": "kitchen-4",
-  "floor_plans": ["FloorPlan4", "FloorPlan7", "FloorPlan15", "FloorPlan16", "FloorPlan17", "FloorPlan19", "SyntheticKitchen"],
+  "floor_plans": ["FloorPlan2", "FloorPlan3", "FloorPlan4", "FloorPlan6", "FloorPlan7", "FloorPlan8", "FloorPlan11", "FloorPlan12", "FloorPlan14", "FloorPlan15", "FloorPlan16", "FloorPlan17", "FloorPlan18", "FloorPlan19", "FloorPlan20", "FloorPlan21", "FloorPlan23", "FloorPlan24", "FloorPlan25", "FloorPlan26", "FloorPlan27", "FloorPlan30", "SyntheticKitchen"],
   "eye": [-1.5, -0.65, 1.45],
   "look": [0.55, -0.65, 0.85],
   "floor_overrides": {
+    "FloorPlan2": {
+      "objects": [
+        {"object_id":"lettuce","category":"Lettuce","position":[0.56,-0.62,0.935],"size":[0.19,0.19,0.17],"color":[0.35,0.57,0.20],"pickupable":true,"sliceable":true,"parent":"counter"},
+        {"object_id":"lettuce_second","category":"Lettuce","position":[0.68,-0.93,0.935],"size":[0.19,0.19,0.17],"color":[0.35,0.57,0.20],"pickupable":true,"sliceable":true,"parent":"counter"}
+      ]
+    },
+    "FloorPlan3": {
+      "objects": [
+        {"object_id":"side_table","category":"SideTable","position":[0.73,-1.89,0.39],"size":[0.61,0.82,0.78],"color":[0.46,0.33,0.24],"receptacle":true},
+        {"object_id":"knife_sink_first","category":"Knife","position":[0.64,0.04,0.836],"size":[0.21,0.035,0.03],"color":[0.62,0.64,0.68],"pickupable":true,"parent":"sink"},
+        {"object_id":"knife_sink_second","category":"Knife","position":[0.72,0.19,0.836],"size":[0.21,0.035,0.03],"color":[0.62,0.64,0.68],"pickupable":true,"parent":"sink"},
+        {"object_id":"knife_counter_second","category":"Knife","position":[0.77,-0.91,0.865],"size":[0.21,0.035,0.03],"color":[0.62,0.64,0.68],"pickupable":true,"parent":"counter"}
+      ],
+      "placements": {
+        "microwave": {"position":[0.73,-2.13,0.94],"parent":"side_table"},
+        "cabinet": {"position":[-0.86,-1.75,0.52]},
+        "bowl": {"position":[-0.86,-1.75,0.56]}
+      }
+    },
+    "FloorPlan6": {
+      "objects": [
+        {"object_id":"cup","category":"Cup","position":[0.58,-0.31,0.92],"size":[0.10,0.10,0.14],"color":[0.37,0.64,0.75],"pickupable":true,"receptacle":true,"parent":"counter"},
+        {"object_id":"spoon_second","category":"Spoon","position":[0.65,-0.79,0.863],"size":[0.18,0.04,0.025],"color":[0.65,0.70,0.74],"pickupable":true,"parent":"counter"}
+      ],
+      "placements": {
+        "spoon": {"position":[0.58,-0.31,1.003],"parent":"cup"}
+      }
+    },
     "FloorPlan7": {
       "objects": [
         {"object_id":"butter_knife","category":"ButterKnife","position":[0.56,-0.62,0.87],"size":[0.16,0.024,0.028],"color":[0.67,0.71,0.77],"pickupable":true,"parent":"counter"},
         {"object_id":"cup","category":"Cup","position":[0.54,1.1,0.84],"size":[0.10,0.10,0.14],"color":[0.37,0.64,0.75],"pickupable":true,"receptacle":true,"parent":"table"}
       ]
+    },
+    "FloorPlan8": {
+      "placements": {
+        "ladle": {"position":[0.50,-0.58,0.868],"parent":null}
+      }
+    },
+    "FloorPlan11": {
+      "objects": [
+        {"object_id":"bin","category":"GarbageCan","position":[-0.74,-0.87,0.22],"size":[0.31,0.30,0.44],"color":[0.52,0.50,0.45],"receptacle":true,"placement_z_offset":-0.12},
+        {"object_id":"apple_fridge_upper","category":"Apple","position":[0.71,1.62,1.31],"size":[0.09,0.09,0.09],"color":[0.85,0.13,0.07],"pickupable":true,"sliceable":true,"parent":"fridge"},
+        {"object_id":"apple_bin","category":"Apple","position":[-0.74,-0.87,0.145],"size":[0.09,0.09,0.09],"color":[0.85,0.13,0.07],"pickupable":true,"sliceable":true,"parent":"bin"}
+      ],
+      "placements": {
+        "apple": {"position":[0.71,1.65,0.84],"parent":"fridge"}
+      }
+    },
+    "FloorPlan12": {
+      "objects": [
+        {"object_id":"tomato_fridge","category":"Tomato","position":[0.70,1.66,0.71],"size":[0.08,0.08,0.08],"color":[0.76,0.09,0.08],"pickupable":true,"sliceable":true,"parent":"fridge"},
+        {"object_id":"counter_second","category":"CounterTop","position":[-0.79,-1.65,0.41],"size":[0.53,0.69,0.82],"color":[0.42,0.37,0.32],"receptacle":true}
+      ],
+      "placements": {
+        "tomato": {"position":[-0.79,-1.60,0.86],"parent":"counter_second"}
+      }
+    },
+    "FloorPlan14": {
+      "objects": [
+        {"object_id":"bin","category":"GarbageCan","position":[-0.79,-1.72,0.22],"size":[0.31,0.30,0.44],"color":[0.52,0.50,0.45],"receptacle":true},
+        {"object_id":"apple_fridge","category":"Apple","position":[0.71,1.66,0.81],"size":[0.09,0.09,0.09],"color":[0.85,0.13,0.07],"pickupable":true,"sliceable":true,"parent":"fridge"},
+        {"object_id":"apple_sink","category":"Apple","position":[0.71,0.15,0.83],"size":[0.09,0.09,0.09],"color":[0.85,0.13,0.07],"pickupable":true,"sliceable":true,"parent":"sink"},
+        {"object_id":"counter_second","category":"CounterTop","position":[0.73,0.13,0.37],"size":[0.54,0.63,0.74],"color":[0.42,0.37,0.32],"receptacle":true}
+      ],
+      "placements": {
+        "apple": {"position":[-0.79,-1.72,0.14],"parent":"bin"},
+        "knife": {"position":[0.65,0.06,0.825],"parent":"sink"}
+      }
     },
     "FloorPlan15": {
       "objects": [
@@ -27,10 +91,24 @@
       ]
     },
     "FloorPlan17": {
+      "objects": [
+        {"object_id":"pan","category":"Pan","position":[0.59,0.89,0.809],"size":[0.30,0.18,0.078],"color":[0.24,0.25,0.24],"pickupable":true,"receptacle":true,"parent":"table","placement_z_offset":-0.025}
+      ],
       "placements": {
         "apple": {"position":[0.48,0.94,0.815],"parent":"table"},
         "bowl": {"position":[0.60,-0.96,0.89],"parent":"counter"}
       }
+    },
+    "FloorPlan18": {
+      "objects": [
+        {"object_id":"drawer","category":"Drawer","position":[0.49,-0.73,0.70],"size":[0.35,0.41,0.15],"color":[0.47,0.32,0.19],"openable":true,"receptacle":true,"slide_on_open":0.23,"placement_z_offset":-0.04},
+        {"object_id":"fork_drawer","category":"Fork","position":[0.50,-0.74,0.68],"size":[0.17,0.026,0.02],"color":[0.64,0.67,0.71],"pickupable":true,"parent":"drawer"},
+        {"object_id":"fork_sink","category":"Fork","position":[0.68,0.14,0.812],"size":[0.17,0.026,0.02],"color":[0.64,0.67,0.71],"pickupable":true,"parent":"sink"},
+        {"object_id":"fork_table","category":"Fork","position":[0.48,1.03,0.78],"size":[0.17,0.026,0.02],"color":[0.64,0.67,0.71],"pickupable":true,"parent":"table"},
+        {"object_id":"fork_table_second","category":"Fork","position":[0.58,1.17,0.78],"size":[0.17,0.026,0.02],"color":[0.64,0.67,0.71],"pickupable":true,"parent":"table"},
+        {"object_id":"mug","category":"Mug","position":[0.51,-0.59,0.901],"size":[0.12,0.095,0.102],"color":[0.84,0.80,0.71],"pickupable":true,"receptacle":true,"placement_z_offset":-0.05,"parent":"counter"},
+        {"object_id":"mug_second","category":"Mug","position":[0.70,-0.38,0.901],"size":[0.12,0.095,0.102],"color":[0.84,0.80,0.71],"pickupable":true,"receptacle":true,"placement_z_offset":-0.05,"parent":"counter"}
+      ]
     },
     "FloorPlan19": {
       "objects": [
@@ -38,9 +116,265 @@
         {"object_id":"lettuce","category":"Lettuce","position":[0.56,-0.47,0.935],"size":[0.19,0.19,0.17],"color":[0.35,0.57,0.20],"pickupable":true,"sliceable":true,"parent":"counter"},
         {"object_id":"lettuce_second","category":"Lettuce","position":[0.75,1.62,0.78],"size":[0.18,0.18,0.16],"color":[0.37,0.60,0.20],"pickupable":true,"sliceable":true,"parent":"fridge"}
       ]
+    },
+    "FloorPlan20": {
+      "objects": [
+        {"object_id":"tomato_second","category":"Tomato","position":[0.65,1.18,0.81],"size":[0.08,0.08,0.08],"color":[0.76,0.09,0.08],"pickupable":true,"sliceable":true,"parent":"table"}
+      ],
+      "placements": {
+        "tomato": {"position":[0.45,0.91,0.81],"parent":"table"}
+      }
+    },
+    "FloorPlan21": {
+      "objects": [
+        {"object_id":"side_table","category":"SideTable","position":[-0.76,1.46,0.35],"size":[0.48,0.53,0.70],"color":[0.52,0.42,0.32],"receptacle":true},
+        {"object_id":"bin","category":"GarbageCan","position":[-0.77,-1.67,0.22],"size":[0.31,0.30,0.44],"color":[0.52,0.50,0.45],"receptacle":true},
+        {"object_id":"apple_sink","category":"Apple","position":[0.71,0.13,0.825],"size":[0.09,0.09,0.09],"color":[0.85,0.13,0.07],"pickupable":true,"sliceable":true,"parent":"sink"},
+        {"object_id":"apple_bin","category":"Apple","position":[-0.76,-1.67,0.14],"size":[0.09,0.09,0.09],"color":[0.85,0.13,0.07],"pickupable":true,"sliceable":true,"parent":"bin"}
+      ],
+      "placements": {
+        "apple": {"position":[0.53,1.02,0.815],"parent":"table"}
+      }
+    },
+    "FloorPlan23": {
+      "objects": [
+        {"object_id":"butter_knife","category":"ButterKnife","position":[0.48,0.84,0.784],"size":[0.16,0.024,0.028],"color":[0.67,0.71,0.77],"pickupable":true,"parent":"table"},
+        {"object_id":"butter_knife_second","category":"ButterKnife","position":[0.50,1.02,0.784],"size":[0.16,0.024,0.028],"color":[0.67,0.71,0.77],"pickupable":true,"parent":"table"},
+        {"object_id":"butter_knife_third","category":"ButterKnife","position":[0.61,1.18,0.784],"size":[0.16,0.024,0.028],"color":[0.67,0.71,0.77],"pickupable":true,"parent":"table"},
+        {"object_id":"cup","category":"Cup","position":[0.50,-0.80,0.92],"size":[0.10,0.10,0.14],"color":[0.37,0.64,0.75],"pickupable":true,"receptacle":true,"parent":"counter"}
+      ]
+    },
+    "FloorPlan24": {
+      "objects": [
+        {"object_id":"stove","category":"StoveBurner","position":[0.78,-0.69,0.892],"size":[0.34,0.63,0.084],"color":[0.18,0.18,0.19],"receptacle":true,"parent":"counter"},
+        {"object_id":"pot","category":"Pot","position":[0.75,-0.85,0.994],"size":[0.24,0.24,0.12],"color":[0.47,0.34,0.25],"pickupable":true,"receptacle":true,"parent":"stove","placement_z_offset":-0.048},
+        {"object_id":"pot_second","category":"Pot","position":[0.82,-0.51,0.994],"size":[0.24,0.24,0.12],"color":[0.47,0.34,0.25],"pickupable":true,"receptacle":true,"parent":"stove","placement_z_offset":-0.048},
+        {"object_id":"apple_table","category":"Apple","position":[0.43,1.06,0.815],"size":[0.09,0.09,0.09],"color":[0.85,0.13,0.07],"pickupable":true,"sliceable":true,"parent":"table"},
+        {"object_id":"apple_counter","category":"Apple","position":[0.42,-0.44,0.895],"size":[0.09,0.09,0.09],"color":[0.85,0.13,0.07],"pickupable":true,"sliceable":true,"parent":"counter"}
+      ],
+      "placements": {
+        "apple": {"position":[0.67,-1.30,0.985],"parent":"microwave"}
+      }
+    },
+    "FloorPlan25": {
+      "objects": [
+        {"object_id":"bin","category":"GarbageCan","position":[-0.77,-0.86,0.23],"size":[0.31,0.30,0.46],"color":[0.52,0.50,0.45],"receptacle":true,"placement_z_offset":-0.14}
+      ],
+      "placements": {
+        "apple": {"position":[0.69,0.15,0.825],"parent":"sink"}
+      }
+    },
+    "FloorPlan26": {
+      "objects": [
+        {"object_id":"bread","category":"Bread","position":[0.43,0.87,0.83],"size":[0.24,0.14,0.12],"color":[0.64,0.41,0.22],"pickupable":true,"sliceable":true,"parent":"table"},
+        {"object_id":"table_second","category":"DiningTable","position":[-0.82,1.43,0.72],"size":[0.65,0.70,0.10],"color":[0.55,0.29,0.13],"receptacle":true},
+        {"object_id":"lettuce","category":"Lettuce","position":[-0.82,1.43,0.855],"size":[0.19,0.19,0.17],"color":[0.35,0.57,0.20],"pickupable":true,"sliceable":true,"parent":"table_second"}
+      ]
+    },
+    "FloorPlan30": {
+      "objects": [
+        {"object_id":"counter_second","category":"CounterTop","position":[-0.78,-1.39,0.40],"size":[0.53,0.66,0.80],"color":[0.42,0.37,0.32],"receptacle":true},
+        {"object_id":"apple_counter_second","category":"Apple","position":[-0.78,-1.37,0.845],"size":[0.09,0.09,0.09],"color":[0.85,0.13,0.07],"pickupable":true,"sliceable":true,"parent":"counter_second"}
+      ]
+    },
+    "FloorPlan27": {
+      "objects": [
+        {"object_id":"apple_microwave","category":"Apple","position":[0.66,-1.30,0.985],"size":[0.09,0.09,0.09],"color":[0.85,0.13,0.07],"pickupable":true,"sliceable":true,"parent":"microwave"},
+        {"object_id":"apple_fridge_lower","category":"Apple","position":[0.72,1.61,0.66],"size":[0.09,0.09,0.09],"color":[0.85,0.13,0.07],"pickupable":true,"sliceable":true,"parent":"fridge"},
+        {"object_id":"apple_fridge_upper","category":"Apple","position":[0.73,1.67,1.29],"size":[0.09,0.09,0.09],"color":[0.85,0.13,0.07],"pickupable":true,"sliceable":true,"parent":"fridge"}
+      ],
+      "placements": {
+        "apple": {"position":[0.52,0.93,0.815],"parent":"table"}
+      }
     }
   },
   "variants": {
+    "trial_T20190911_045200_839773": {
+      "objects": [
+        {"object_id":"bin","category":"GarbageCan","position":[-0.76,-1.65,0.23],"size":[0.31,0.30,0.46],"color":[0.52,0.50,0.45],"receptacle":true}
+      ],
+      "additional_instances": [
+        {"source":"apple","object_id":"apple_bin","position":[-0.75,-1.64,0.13],"parent":"bin"}
+      ]
+    },
+    "trial_T20190908_041830_078220": {
+      "objects": [
+        {"object_id":"potato","category":"Potato","position":[0.56,-0.52,0.885],"size":[0.13,0.09,0.07],"color":[0.66,0.51,0.33],"pickupable":true,"sliceable":true,"parent":"counter"}
+      ],
+      "placements": {
+        "apple": {"position":[0.52,1.02,0.815],"parent":"table"}
+      }
+    },
+    "trial_T20190907_065232_689984": {
+      "additional_instances": [
+        {"source":"knife","object_id":"knife_table_second","position":[0.58,1.13,0.785],"parent":"table"}
+      ],
+      "placements": {
+        "knife": {"position":[0.45,0.81,0.785],"parent":"table"},
+        "apple": {"position":[0.51,0.95,0.815],"parent":"table"}
+      }
+    },
+    "trial_T20190907_234650_780308": {
+      "additional_instances": [
+        {"source":"apple","object_id":"apple_table","position":[0.64,1.13,0.815],"parent":"table"}
+      ],
+      "placements": {
+        "apple": {"position":[0.67,0.12,0.825],"parent":"sink"}
+      },
+      "removed_instances": ["bread"]
+    },
+    "trial_T20190910_180358_375701": {
+      "additional_instances": [
+        {"source":"tomato","object_id":"tomato_counter","position":[0.55,-0.55,0.89],"parent":"counter"},
+        {"source":"tomato","object_id":"tomato_fridge","position":[0.71,1.65,0.88],"parent":"fridge"}
+      ],
+      "placements": {
+        "tomato": {"position":[0.67,0.15,0.825],"parent":"sink"}
+      },
+      "removed_instances": ["lettuce", "lettuce_second"]
+    },
+    "trial_T20190908_042418_987263": {
+      "objects": [
+        {"object_id":"potato","category":"Potato","position":[0.53,-0.63,0.885],"size":[0.13,0.09,0.07],"color":[0.66,0.51,0.33],"pickupable":true,"sliceable":true,"parent":"counter"},
+        {"object_id":"bin","category":"GarbageCan","position":[-0.77,-1.66,0.22],"size":[0.31,0.30,0.44],"color":[0.52,0.50,0.45],"receptacle":true,"placement_z_offset":-0.125}
+      ]
+    },
+    "trial_T20190909_102940_350963": {
+      "objects": [
+        {"object_id":"counter_bread","category":"CounterTop","position":[-0.76,-1.72,0.41],"size":[0.53,0.65,0.82],"color":[0.42,0.37,0.32],"receptacle":true},
+        {"object_id":"bread","category":"Bread","position":[-0.75,-1.68,0.89],"size":[0.24,0.14,0.14],"color":[0.64,0.41,0.22],"pickupable":true,"sliceable":true,"parent":"counter_bread"}
+      ],
+      "additional_instances": [
+        {"source":"bread","object_id":"bread_second","position":[0.56,-0.81,0.92],"parent":"counter"}
+      ]
+    },
+    "trial_T20190908_165525_911839": {
+      "placements": {
+        "tomato": {"position":[0.69,0.13,0.82],"parent":"sink"}
+      },
+      "removed_instances": ["tomato_fridge"]
+    },
+    "trial_T20190907_012519_974044": {
+      "objects": [
+        {"object_id":"stove","category":"StoveBurner","position":[-0.78,-0.57,0.86],"size":[0.45,0.65,0.084],"color":[0.18,0.19,0.19],"receptacle":true},
+        {"object_id":"stove_base","category":"Cabinet","position":[-0.78,-0.57,0.41],"size":[0.45,0.65,0.82],"color":[0.47,0.32,0.19]},
+        {"object_id":"pan","category":"Pan","position":[-0.78,-0.72,0.94],"size":[0.26,0.16,0.078],"color":[0.24,0.25,0.24],"pickupable":true,"receptacle":true,"parent":"stove","placement_z_offset":-0.025}
+      ],
+      "additional_instances": [
+        {"source":"pan","object_id":"pan_second","position":[-0.78,-0.43,0.94]}
+      ]
+    },
+    "trial_T20190907_070152_814652": {
+      "objects": [
+        {"object_id":"counter_drawer","category":"Drawer","position":[0.50,-0.60,0.685],"size":[0.33,0.40,0.14],"color":[0.47,0.32,0.19],"openable":true,"receptacle":true,"parent":"counter","slide_on_open":0.24,"placement_z_offset":-0.04},
+        {"object_id":"plate_cabinet","category":"Cabinet","reference_index":20,"position":[-0.79,-1.80,1.48],"size":[0.48,0.63,0.57],"color":[0.47,0.32,0.19],"openable":true,"receptacle":true,"placement_z_offset":-0.15}
+      ],
+      "additional_instances": [
+        {"source":"ladle","object_id":"ladle_table","position":[0.45,0.90,0.788],"parent":"table"},
+        {"source":"ladle","object_id":"ladle_cabinet","position":[0.66,-1.29,0.455],"parent":"cabinet"},
+        {"source":"plate","object_id":"plate_counter","position":[0.59,-0.89,0.865],"parent":"counter"}
+      ],
+      "placements": {
+        "ladle": {"position":[0.50,-0.60,0.73],"parent":"counter_drawer"}
+      }
+    },
+    "trial_T20190906_205421_980666": {
+      "objects": [
+        {"object_id":"fork","category":"Fork","position":[0.45,0.77,0.78],"size":[0.17,0.026,0.02],"color":[0.64,0.67,0.71],"pickupable":true,"parent":"table"}
+      ],
+      "additional_instances": [
+        {"source":"fork","object_id":"fork_table_second","position":[0.46,1.12,0.78]},
+        {"source":"fork","object_id":"fork_table_third","position":[0.63,0.90,0.78]},
+        {"source":"fork","object_id":"fork_sink","position":[0.68,0.14,0.814],"parent":"sink"},
+        {"source":"cup","object_id":"cup_cabinet","position":[0.73,-1.34,0.43],"parent":"cabinet"}
+      ],
+      "placements": {
+        "cup": {"position":[0.69,1.59,1.29],"parent":"fridge"}
+      }
+    },
+    "trial_T20190909_002950_338362": {
+      "objects": [
+        {"object_id":"stove","category":"StoveBurner","position":[0.79,-0.69,0.892],"size":[0.34,0.63,0.084],"color":[0.18,0.19,0.20],"receptacle":true},
+        {"object_id":"pan","category":"Pan","position":[0.76,-0.73,0.972],"size":[0.30,0.18,0.078],"color":[0.24,0.25,0.24],"pickupable":true,"receptacle":true,"parent":"stove","placement_z_offset":-0.025}
+      ],
+      "additional_instances": [
+        {"source":"apple","object_id":"apple_fridge","position":[0.72,1.63,1.30],"parent":"fridge"},
+        {"source":"apple","object_id":"apple_counter","position":[-0.73,0.09,0.895],"parent":"counter_target"},
+        {"source":"counter","object_id":"counter_second","position":[-0.75,-1.22,0.79],"size":[0.55,0.62,0.12]},
+        {"source":"counter","object_id":"counter_third","position":[-0.75,-0.58,0.79],"size":[0.55,0.62,0.12]},
+        {"source":"counter","object_id":"counter_target","position":[-0.75,0.06,0.79],"size":[0.55,0.62,0.12]},
+        {"source":"cabinet","object_id":"counter_base_second","position":[-0.75,-1.22,0.365],"size":[0.53,0.61,0.73],"receptacle":false,"openable":false},
+        {"source":"counter_base_second","object_id":"counter_base_third","position":[-0.75,-0.58,0.365]},
+        {"source":"counter_base_second","object_id":"counter_base_target","position":[-0.75,0.06,0.365]}
+      ],
+      "placements": {
+        "apple": {"position":[0.67,-1.30,0.985],"parent":"microwave"}
+      }
+    },
+    "trial_T20190909_004537_873323": {
+      "objects": [
+        {"object_id":"bin","category":"GarbageCan","position":[-0.83,-1.74,0.24],"size":[0.31,0.30,0.48],"color":[0.52,0.50,0.45],"receptacle":true,"placement_z_offset":-0.12}
+      ],
+      "additional_instances": [
+        {"source":"tomato","object_id":"tomato_sink","position":[0.69,0.08,0.813],"parent":"sink"},
+        {"source":"tomato","object_id":"tomato_table","position":[0.58,1.04,0.81],"parent":"table"}
+      ]
+    },
+    "trial_T20190911_131350_027076": {
+      "additional_instances": [
+        {"source":"ladle","object_id":"ladle_counter","position":[0.54,-0.73,0.87]}
+      ],
+      "placements": {
+        "ladle": {"position":[0.49,1.06,0.788],"parent":"table"}
+      }
+    },
+    "trial_T20190909_183724_205399": {
+      "placements": {
+        "ladle": {"position":[0.49,1.06,0.788],"parent":"table"}
+      }
+    },
+    "trial_T20190909_114508_617301": {
+      "objects": [
+        {"object_id":"counter_drawer","category":"Drawer","position":[0.50,-0.60,0.685],"size":[0.33,0.40,0.14],"color":[0.47,0.32,0.19],"openable":true,"receptacle":true,"parent":"counter","slide_on_open":0.24,"placement_z_offset":-0.04},
+        {"object_id":"butter_knife","category":"ButterKnife","position":[0.50,-0.60,0.72],"size":[0.16,0.024,0.028],"color":[0.67,0.71,0.77],"pickupable":true,"parent":"counter_drawer"}
+      ],
+      "additional_instances": [
+        {"source":"butter_knife","object_id":"butter_knife_table","position":[0.47,0.66,0.784],"parent":"table"},
+        {"source":"butter_knife","object_id":"butter_knife_counter","position":[0.74,-0.90,0.864],"parent":"counter"},
+        {"source":"butter_knife","object_id":"butter_knife_counter_second","position":[0.51,-0.54,0.864],"parent":"counter"}
+      ]
+    },
+    "trial_T20190913_113749_095745": {
+      "objects": [
+        {"object_id":"mug","category":"Mug","position":[0.54,-0.68,0.901],"size":[0.12,0.095,0.102],"color":[0.84,0.80,0.71],"pickupable":true,"receptacle":true,"parent":"counter","placement_z_offset":-0.056},
+        {"object_id":"counter_drawer","category":"Drawer","position":[0.50,-0.60,0.685],"size":[0.33,0.40,0.14],"color":[0.47,0.32,0.19],"openable":true,"receptacle":true,"parent":"counter","slide_on_open":0.24,"placement_z_offset":-0.04}
+      ],
+      "additional_instances": [
+        {"source":"knife","object_id":"knife_on_table","position":[0.62,0.65,0.785],"parent":"table"},
+        {"source":"knife","object_id":"knife_on_table_second","position":[0.66,1.25,0.785],"parent":"table"},
+        {"source":"knife","object_id":"knife_in_drawer","position":[0.50,-0.60,0.72],"parent":"counter_drawer"}
+      ],
+      "placements": {
+        "knife": {"position":[0.55,-0.80,0.865]}
+      }
+    },
+    "trial_T20190906_194903_710920": {
+      "additional_instances": [
+        {"source":"spatula","object_id":"spatula_table","parent":"table","position":[0.48,1.11,0.785]}
+      ]
+    },
+    "trial_T20190908_212725_836398": {
+      "additional_instances": [
+        {"source":"plate","object_id":"plate_table","parent":"table","position":[0.50,1.15,0.785]},
+        {"source":"plate","object_id":"plate_fridge","parent":"fridge","position":[0.73,1.62,0.765]}
+      ],
+      "placements": {
+        "plate": {"position":[0.53,-0.55,0.865],"parent":"counter"}
+      }
+    },
+    "trial_T20190908_100138_446072": {
+      "removed_instances": ["lettuce_second"]
+    },
     "trial_T20190909_044151_889150": {
       "placements": {
         "tomato": {"position":[0.52,0.98,0.79],"parent":"table"}

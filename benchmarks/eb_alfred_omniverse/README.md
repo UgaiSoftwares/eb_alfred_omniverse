@@ -34,7 +34,7 @@ python3 -m benchmarks.eb_alfred_omniverse.scripts.evaluate \
 
 ## 固定互換性セット
 
-`--compatibility-suite` は [固定マニフェスト](configs/compatibility_suite.json) の順序で、公式6サブセットの37試行を記録済みの行動列で実行する。上記のデータとアセットを準備し、各実行に別の出力ディレクトリを指定する。
+`--compatibility-suite` は [固定マニフェスト](configs/compatibility_suite.json) の順序で、公式6サブセットの272試行を記録済みの行動列で実行する。上記のデータとアセットを準備し、各実行に別の出力ディレクトリを指定する。
 
 ```bash
 env -u CUDA_VISIBLE_DEVICES PYTHONPATH="$PWD" "$ISAAC_SIM_ROOT/python.sh" \
@@ -62,7 +62,7 @@ python3 -m benchmarks.eb_alfred_omniverse.scripts.compare_replays \
 
 ## 対応シーンと参照比較
 
-FloorPlan4・7・15・16・17・19 のキッチン、FloorPlan408・419・422 の浴室、FloorPlan201・204・207・213・218・223・224・229 のリビング、FloorPlan302・304・313・326・329 の寝室に対応する。以下の行動ファイルを `--actions` で指定する。
+FloorPlan2・3・4・6・7・8・11・12・14・15・16・17・18・19・20・21・23・24・25・26・27・30 のキッチン、FloorPlan401・402・403・405・407・408・409・410・412・413・414・415・417・418・419・422・423・427・428・429 の浴室、FloorPlan201・202・204・206・207・212・213・218・223・224・229 のリビング、FloorPlan302・303・304・309・310・311・313・316・324・326・327・329 の寝室に対応する。以下の行動ファイルを `--actions` で指定する。
 
 | 分割とインデックス | フロア | 再生ファイル |
 | --- | --- | --- |
@@ -78,24 +78,106 @@ FloorPlan4・7・15・16・17・19 のキッチン、FloorPlan408・419・422 �
 | `base[9]` | FloorPlan304 | `configs/cd_bottom_drawer_replay.json` |
 | `base[10]` | FloorPlan16 | `configs/lettuce_clean_replay.json` |
 | `base[11]` | FloorPlan326 | `configs/watch_bowl_shelf_replay.json` |
+| `base[12]` | FloorPlan412 | `configs/soap_toilet_replay.json` |
 | `base[13]` | FloorPlan201 | `configs/bowl_coffee_table_replay.json` |
 | `base[14]` | FloorPlan224 | `configs/newspaper_sofa_replay.json` |
 | `base[15]` | FloorPlan19 | `configs/lettuce_slice_clean_replay.json` |
-| `base[16]` | FloorPlan204 | `configs/keys_light_replay.json` |
-| `base[17]` | FloorPlan302 | `configs/books_desk_replay.json` |
+| `base[16]` / `[33]` | FloorPlan204 | `configs/keys_light_replay.json` |
+| `base[17]` / `[30]` | FloorPlan302 | `configs/books_desk_replay.json` |
 | `base[18]` | FloorPlan329 | `configs/mug_nightstand_replay.json` |
+| `base[19]` | FloorPlan401 | `configs/soap_cart_replay.json` |
 | `base[20]` | FloorPlan207 | `configs/keys_shelf_replay.json` |
+| `base[21]` | FloorPlan19 | `configs/plate_clean_counter_replay.json` |
+| `base[22]` | FloorPlan27 | `configs/apple_slice_clean_table_replay.json` |
 | `base[23]` / `[29]` | FloorPlan213 | `configs/remote_light_replay.json` |
 | `base[24]` | FloorPlan229 | `configs/book_sofa_replay.json` |
+| `base[25]` | FloorPlan311 | `configs/pencil_bowl_dresser_replay.json` |
+| `base[26]` | FloorPlan20 | `configs/tomato_slice_clean_microwave_replay.json` |
+| `base[27]` / `[37]` | FloorPlan23 | `configs/butter_knife_cup_table_replay.json` |
+| `base[28]` | FloorPlan19 | `configs/lettuce_clean_fridge_replay.json` |
 | `base[31]` | FloorPlan313 | `configs/books_desk_replay.json` |
+| `base[32]` | FloorPlan326 | `configs/watch_bowl_side_table_replay.json` |
+| `base[39]` | FloorPlan311 | `configs/credit_cards_dresser_replay.json` |
+| `base[34]` | FloorPlan24 | `configs/apple_slice_pot_fridge_replay.json` |
+| `base[35]` | FloorPlan324 | `configs/phone_bed_replay.json` |
+| `base[36]` | FloorPlan405 | `configs/cloth_clean_cabinet_replay.json` |
+| `base[38]` | FloorPlan17 | `configs/spatula_pan_counter_replay.json` |
+| `base[42]` / `[49]` | FloorPlan8 | `configs/ladle_clean_counter_replay.json` |
+| `base[43]` | FloorPlan6 | `configs/spoon_cup_sink_replay.json` |
+| `base[44]` | FloorPlan212 | `configs/watering_can_light_replay.json` |
+| `base[46]` | FloorPlan3 | `configs/knife_side_table_replay.json` |
+| `base[47]` | FloorPlan224 | `configs/newspapers_drawer_replay.json` |
+| `base[48]` | FloorPlan202 | `configs/keys_sofa_replay.json` |
+| `base[40]` | FloorPlan408 | `configs/hand_towel_replay.json` |
+| `base[41]` / `[45]` | FloorPlan427 | `configs/sponge_clean_bathtub_replay.json` |
+| `common_sense[48]` / `spatial[12]` | FloorPlan327 | `configs/keys_desk_lamp_replay.json` |
+| `common_sense[43]` | FloorPlan311 | `configs/pen_mug_dresser_replay.json` |
+| `common_sense[40]` | FloorPlan224 | `configs/box_dresser_replay.json` |
 | `common_sense[5]` / `complex_instruction[6]` | FloorPlan218 | `configs/remote_light_replay.json` |
+| `spatial[0]` / `visual_appearance[29]` | FloorPlan27・16 | `configs/ladle_sink_table_replay.json` |
+| `spatial[11]` | FloorPlan27 | `configs/knife_mug_table_replay.json` |
+| `visual_appearance[33]` | FloorPlan16 | `configs/butter_knife_clean_table_replay.json` |
+| `spatial[1]` | FloorPlan429 | `configs/spray_bottles_toilet_replay.json` |
+| `spatial[13]` | FloorPlan407 | `configs/spray_bottles_cabinet_replay.json` |
+| `spatial[20]` | FloorPlan402 | `configs/soap_clean_cabinet_replay.json` |
+| `spatial[41]` | FloorPlan403 | `configs/sponge_clean_counter_replay.json` |
+| `spatial[35]` / `[36]` | FloorPlan414 | `configs/soap_bottle_cabinet_replay.json` |
+| `spatial[23]` / `[24]` / `[25]` | FloorPlan423 | `configs/toilet_paper_drawer_replay.json` |
+| `spatial[29]` / `visual_appearance[27]` / `[28]` | FloorPlan18 | `configs/knives_drawer_replay.json` |
+| `spatial[30]` | FloorPlan429 | `configs/candle_toilet_replay.json` |
+| `spatial[4]` | FloorPlan309 | `configs/pen_mug_desk_replay.json` |
+| `spatial[3]` | FloorPlan409 | `configs/soap_drawer_replay.json` |
+| `spatial[5]` / `[43]` | FloorPlan413 | `configs/spray_bottle_cabinet_413_replay.json` / `configs/spray_bottle_vanity_cabinet_replay.json` |
+| `spatial[8]` | FloorPlan417 | `configs/soap_sink_cabinet_toilet_replay.json` |
+| `spatial[27]` | FloorPlan428 | `configs/soap_clean_second_sink_toilet_replay.json` |
+| `spatial[38]` | FloorPlan410 | `configs/soap_clean_toilet_replay.json` |
+| `spatial[9]` | FloorPlan8 | `configs/apple_slice_pan_counter_replay.json` |
+| `spatial[22]` | FloorPlan23 | `configs/fork_cup_table_replay.json` |
+| `spatial[26]` | FloorPlan405 | `configs/cloth_bathtub_replay.json` |
+| `spatial[32]` | FloorPlan329 | `configs/book_bedroom_side_table_replay.json` |
+| `spatial[40]` | FloorPlan419 | `configs/spray_bottles_garbage_replay.json` |
+| `spatial[47]` | FloorPlan16 | `configs/ladle_plate_cabinet_replay.json` |
+| `spatial[49]` | FloorPlan415 | `configs/spray_bottle_toilet_replay.json` |
+| `spatial[45]` | FloorPlan311 | `configs/mug_dresser_replay.json` |
 | `spatial[7]` / `[17]` | FloorPlan422・16 | `configs/spray_bottle_replay.json` / `configs/lettuce_clean_replay.json` |
+| `visual_appearance[16]` | FloorPlan204 | `configs/vases_desk_replay.json` |
+| `visual_appearance[6]` / `[7]` / `[8]` | FloorPlan303 | `configs/vase_desk_lamp_replay.json` |
+| `visual_appearance[20]` / `[21]` | FloorPlan18 | `configs/fork_mug_table_replay.json` |
+| `visual_appearance[30]` | FloorPlan310 | `configs/pencil_desk_replay.json` |
+| `visual_appearance[49]` | FloorPlan418 | `configs/soap_bars_garbage_replay.json` |
+| `visual_appearance[2]` | FloorPlan415 | `configs/soap_bottles_drawer_replay.json` |
+| `visual_appearance[43]` | FloorPlan303 | `configs/cloth_desk_lamp_replay.json` |
+| `visual_appearance[4]` | FloorPlan402 | `configs/spray_bottles_toilet_402_replay.json` |
+| `visual_appearance[34]` | FloorPlan14 | `configs/pans_counter_replay.json` |
+| `visual_appearance[10]` | FloorPlan316 | `configs/bowl_desk_lamp_replay.json` |
+| `visual_appearance[5]` / `[37]` | FloorPlan207・206 | `configs/credit_card_floor_light_replay.json` |
+| `visual_appearance[32]` | FloorPlan302 | `configs/pillow_desk_lamp_replay.json` |
+| `visual_appearance[36]` | FloorPlan329 | `configs/mug_bedroom_side_table_replay.json` |
 | `visual_appearance[22]` / `[40]` / `[47]` / `[48]` | FloorPlan223・7・15・224 | `configs/pillow_light_replay.json` / `configs/butter_knife_cup_replay.json` / `configs/spoon_plate_replay.json` / `configs/newspaper_sofa_replay.json` |
-| `long_horizon[3]` / `[22]` | FloorPlan19 | `configs/bread_slice_heat_fridge_replay.json` |
+| `long_horizon[0]` | FloorPlan11 | `configs/apple_slice_heat_garbage_replay.json` |
+| `long_horizon[2]` | FloorPlan12 | `configs/tomato_slice_heat_counter_replay.json` |
+| `long_horizon[1]` / `[4]` / `[29]` | FloorPlan30 | `configs/apple_slice_heat_sink_replay.json` |
+| `long_horizon[13]` / `[20]` / `[32]` / `[35]` / `[39]` | FloorPlan18 | `configs/apple_slice_heat_fridge_18_replay.json` |
+| `long_horizon[23]` | FloorPlan18 | `configs/apple_slice_cool_table_replay.json` |
+| `long_horizon[25]` / `[38]` | FloorPlan18 | `configs/potato_slice_cool_microwave_replay.json` |
+| `long_horizon[11]` | FloorPlan26 | `configs/apple_slice_heat_fridge_replay.json` |
+| `long_horizon[12]` / `[41]` | FloorPlan21 | `configs/apple_slice_cool_side_table_replay.json` |
+| `long_horizon[42]` / `[45]` | FloorPlan2 | `configs/tomato_slice_heat_counter_2_replay.json` |
+| `long_horizon[6]` | FloorPlan26 | `configs/bread_slice_heat_table_replay.json` |
+| `long_horizon[26]` | FloorPlan2 | `configs/lettuce_slice_cool_replay.json` |
+| `long_horizon[7]` | FloorPlan11 | `configs/bread_slice_cool_microwave_replay.json` |
+| `long_horizon[16]` | FloorPlan12 | `configs/tomato_slice_cool_microwave_replay.json` |
+| `long_horizon[14]` | FloorPlan25 | `configs/apple_slice_cool_garbage_replay.json` |
+| `long_horizon[3]` / `[22]` / `[27]` | FloorPlan19 | `configs/bread_slice_heat_fridge_replay.json` |
 | `long_horizon[5]` | FloorPlan15 | `configs/lettuce_slice_cool_replay.json` |
-| `long_horizon[9]` | FloorPlan17 | `configs/apple_slice_heat_replay.json` |
+| `long_horizon[9]` / `[17]` | FloorPlan17 | `configs/apple_slice_heat_replay.json` |
+| `long_horizon[21]` | FloorPlan14 | `configs/apple_slice_heat_counter_replay.json` |
 | `long_horizon[30]` | FloorPlan4 | `configs/tomato_replay.json` |
+| `long_horizon[33]` | FloorPlan15 | `configs/potato_slice_heat_garbage_replay.json` |
+| `long_horizon[40]` | FloorPlan16 | `configs/tomato_slice_heat_garbage_replay.json` |
 | `long_horizon[44]` | FloorPlan15 | `configs/tomato_slice_heat_replay.json` |
+
+追加した別指示の試行と、再利用する行動ファイルおよび repeat index は[固定マニフェスト](configs/compatibility_suite.json)を参照する。
 
 公式環境で作成した参照 JSON と移植版ログをまとめて比較できる。`--reference` は複数指定できる。
 
@@ -131,7 +213,7 @@ cp -n "$ISAAC_SIM_ROOT/kit/mdl/core/Base/baking_annotations.mdl" \
 
 ## SimReady Central のアセットを追加する
 
-[SimReady Central](https://huggingface.co/spaces/nvidia/simready-central) に掲載されている NVIDIA の公開データセットから、おたま、シンク、水栓、電子レンジ、冷蔵庫、タオル、便器、スプレーボトル、コーヒーテーブル、ソファ、本、マグ、棚、リンゴ、パン、トマト、包丁、バターナイフ、カップ、キーホルダー、ゴミ箱、紙ロール、トイレットペーパーホルダーを取得できる。取得スクリプトはデータセットのリビジョンを固定し、NVIDIA の23モデルの USD、描画用依存ファイル、各モデルのライセンスを取得する。この組み合わせのダウンロードは約 2.3 GiB。NVIDIA のモデルは CC BY 4.0。卓上ランプには同じ取得コマンドで ProjectSim by Kaedim の CC BY 4.0 モデルも取得する。以下の例では Furniture & Misc パックも同時に指定している。[NVIDIA データセットとライセンス](https://huggingface.co/datasets/nvidia/simready-assets/tree/c87614185fef57102b9c9dc1d44b5fa7a2a5d844)
+[SimReady Central](https://huggingface.co/spaces/nvidia/simready-central) に掲載されている NVIDIA の公開データセットから、おたま、シンク、水栓、電子レンジ、冷蔵庫、タオル、便器、スプレーボトル、コーヒーテーブル、ソファ、本、マグ、棚、リンゴ、パン、トマト、包丁、バターナイフ、カップ、キーホルダー、ゴミ箱、紙ロール、トイレットペーパーホルダー、固形石けん、ワゴン、食器用スポンジ、鉛筆、布巾、片手鍋、銅鍋、卓上コンロを取得できる。取得スクリプトはデータセットのリビジョンを固定し、NVIDIA の31モデルの USD、描画用依存ファイル、各モデルのライセンスを取得する。この組み合わせのダウンロードは約 2.9 GiB。NVIDIA のモデルは CC BY 4.0。卓上ランプには同じ取得コマンドで ProjectSim by Kaedim の CC BY 4.0 モデルも取得する。以下の例では Furniture & Misc パックも同時に指定している。[NVIDIA データセットとライセンス](https://huggingface.co/datasets/nvidia/simready-assets/tree/c87614185fef57102b9c9dc1d44b5fa7a2a5d844)
 
 ```bash
 python3 -m benchmarks.eb_alfred_omniverse.scripts.download_central_assets \
@@ -167,6 +249,14 @@ env -u CUDA_VISIBLE_DEVICES PYTHONPATH="$PWD" "$ISAAC_SIM_ROOT/python.sh" \
 | バターナイフ | `dishware_cutlery_knife_a01` |
 | カップ | `kitchenware_cup_a01` |
 | キーホルダー | `misc_keyBunch_modern_a01` |
+| 食器用スポンジ | `cleaning_sponge_b01` |
+| 布巾 | `cleaning_cloth_crumpled_a01` |
+| 鉛筆 | `stationery_pencil_watercolor_yellow_a01` |
+| 片手鍋 | `cookware_saucePan_aged_a01` |
+| 銅鍋 | `cookware_pot_copper_c01` |
+| 卓上コンロ | `appliance_gasStove_table_a01` |
+| 固形石けん | `cleaning_barSoap_a01` |
+| ワゴン | `equipment_mechanic_work_tray_cart_i01` |
 | ゴミ箱 | `trashCan_office_beige_a03` |
 | トイレットペーパー（紙ロールを縮尺調整） | `consumable_paperTowel_roll_a01` |
 | トイレットペーパーホルダー | `fixture_toiletPaperHolder_double_a01` |
@@ -196,7 +286,7 @@ unzip 'Residential_NVD@10012.zip' \
 
 FloorPlan419 の浴槽にはプロジェクトで作成した `isaac_sim/props/bathtub.usda` を使用する。浴槽への配置では内底の高さを使う。
 
-リビングのリモコンと新聞には同梱の USD を使用する。照明のオン・オフは USD のライト強度に同期する。
+リビングのリモコンと新聞には同梱の USD を使用する。FloorPlan212 は既存の棚と照明に、Grab3D の [CC0 じょうろ USDZ](isaac_sim/props/grab3d_watering_can/README.md) を組み合わせる。照明のオン・オフは USD のライト強度に同期する。
 
 寝室の机は SimReady Furniture & Misc の `desk_01` を参照する。引き出し、CD、腕時計は同梱の USD を使用する。FloorPlan304 では下段の `Drawer_3` を開けると引き出しと内容物が手前に移動する。
 

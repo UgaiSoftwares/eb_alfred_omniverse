@@ -29,6 +29,8 @@ def load_scene(task):
     for object_id, placement in floor.get("placements", {}).items():
         objects[object_id] = replace(objects[object_id], **placement)
     variant = layout["variants"].get(task.trajectory_id, {})
+    for entry in variant.get("objects", []):
+        objects[entry["object_id"]] = ObjectState(**entry)
     for instance in variant.get("additional_instances", []):
         settings = {key: value for key, value in instance.items() if key != "source"}
         objects[instance["object_id"]] = replace(
@@ -36,6 +38,12 @@ def load_scene(task):
         )
     for object_id, placement in variant.get("placements", {}).items():
         objects[object_id] = replace(objects[object_id], **placement)
+    for object_id in variant.get("removed_instances", []):
+        del objects[object_id]
+    for obj in objects.values():
+        for reference in (obj.parent, obj.linked_receptacle):
+            if reference is not None and reference not in objects:
+                raise ValueError(f"{task.floor_plan}: {obj.object_id} references missing object {reference}")
     available = {obj.category for obj in objects.values()}
     for category in (task.object_target, task.parent_target, task.movable_target, task.toggle_target):
         if category and category not in available:

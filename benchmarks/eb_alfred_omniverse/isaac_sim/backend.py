@@ -2,6 +2,7 @@
 
 from math import hypot
 from pathlib import Path
+from time import monotonic
 
 from .central_assets import MODELS, model_path, model_source
 from .scene import SCENE_DIRECTORY
@@ -32,6 +33,7 @@ ROOM_PROPS = {
     "BathtubBasin": "bathtub",
     "Bed": "bed",
     "CD": "compact_disc",
+    "CellPhone": "cell_phone",
     "Drawer": "drawer",
     "Watch": "wristwatch",
     "FloorLamp": "floor_lamp",
@@ -40,6 +42,7 @@ ROOM_PROPS = {
     "Newspaper": "newspaper",
     "Pillow": "pillow",
     "RemoteControl": "remote_control",
+    "WateringCan": "watering_can",
 }
 
 
@@ -104,6 +107,7 @@ class IsaacBackend:
             self.camera.initialize()
             self.resolution = resolution
             self.scene_asset = None
+            self.rgb_needs_settling = False
             self.capture = rep.orchestrator
             core, prerelease, *_, build = get_version()
             self.version = core + (f"-{prerelease}" if prerelease else "") + (f"+{build}" if build else "")
@@ -328,7 +332,8 @@ class IsaacBackend:
             self.lights[obj.object_id] = emitter
 
     def sync(self, state):
-        if state.scene_asset != self.scene_asset:
+        scene_changed = state.scene_asset != self.scene_asset
+        if scene_changed:
             path = SCENE_DIRECTORY / state.scene_asset
             if not path.is_file():
                 raise ValueError(f"Missing authored USD scene: {path}")
@@ -338,6 +343,8 @@ class IsaacBackend:
         removed = self.objects.keys() - state.objects.keys()
         resized = {obj_id for obj_id in self.objects.keys() & state.objects.keys()
                    if self.object_shapes[obj_id] != state.objects[obj_id].size}
+        added = state.objects.keys() - self.objects.keys()
+        self.rgb_needs_settling |= bool(scene_changed or added or removed or resized)
         for obj_id in removed | resized:
             self.stage.RemovePrim(f"/World/Objects/{obj_id}")
             del self.objects[obj_id]
@@ -391,13 +398,35 @@ class IsaacBackend:
                 ",".join(sorted(obj.processes | ({"sliced"} if obj.sliced else set())))
             )
 
-        for _ in range(4):
+        if scene_changed:
+            self.context.reset_renderer_accumulation()
+        frame = self.capture_rgb(self.rgb_needs_settling)
+        self.rgb_needs_settling = False
+        return frame
+
+    def capture_rgb(self, settle):
+        # RGB shape can be valid while RTX is still streaming newly referenced assets.
+        required_frames = 3 if settle else 1
+        deadline = monotonic() + 30
+        settled_frames = 0
+        attempts = 0
+        while True:
             self.capture.step(rt_subframes=4)
+            attempts += 1
             frame = self.camera.get_rgb()
-            if frame is not None and frame.shape == (self.resolution, self.resolution, 3):
+            valid = frame is not None and frame.shape == (self.resolution, self.resolution, 3)
+            if settle and self.context.get_stage_streaming_status():
+                settled_frames = 0
+            else:
+                settled_frames = settled_frames + 1 if valid else 0
+            if settled_frames >= required_frames:
                 return frame.copy()
-        shape = None if frame is None else frame.shape
-        raise RuntimeError(f"Isaac Sim did not produce the expected RGB frame: {shape}")
+            if (not settle and attempts >= 4) or monotonic() >= deadline:
+                shape = None if frame is None else frame.shape
+                raise RuntimeError(
+                    f"Isaac Sim RGB did not become ready for {self.scene_asset} "
+                    f"({settled_frames}/{required_frames} settled frames, last shape {shape})"
+                )
 
     def close(self):
         self.app.close()
