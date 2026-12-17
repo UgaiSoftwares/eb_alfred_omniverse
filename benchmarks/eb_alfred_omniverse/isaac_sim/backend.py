@@ -5,14 +5,13 @@ from pathlib import Path
 from time import monotonic
 
 from .central_assets import MODELS, model_path, model_source
-from .scene import SCENE_DIRECTORY
+from .scene import SCENE_DIRECTORY, sink_fixture
 
 
 SIMREADY_PROPS = Path("Assets/simready_content/common_assets/props")
 SIMREADY_MODELS = {
     "ArmChair": "armchair",
     "Bowl": "blackandbrassbowl_large",
-    "Cabinet": "whitehome01",
     "DiningTable": "dellwood_diningtable",
     "Desk": "desk_01",
     "Dresser": "whitehome01",
@@ -27,14 +26,16 @@ RESIDENTIAL_MODELS = {
     "Bed": Path("Furniture/Beds/Daybed.usd"),
     "Pillow": Path("Furniture/Sofas/Lemay/LemayBackPillow.usd"),
     "FloorLamp": Path("Lighting/Floor Lamps/FloorLamp.usd"),
+    "Ottoman": Path("Furniture/Chairs/Bevo_Ottoman.usd"),
+    "Statue": Path("Decor/Statues/MarbleBust01.usd"),
 }
 
 ROOM_PROPS = {
     "BathtubBasin": "bathtub",
-    "Bed": "bed",
-    "CD": "compact_disc",
     "CellPhone": "cell_phone",
+    "CreditCard": "credit_card",
     "Drawer": "drawer",
+    "HandTowelHolder": "hand_towel_holder",
     "Watch": "wristwatch",
     "FloorLamp": "floor_lamp",
     "KeyChain": "key_chain",
@@ -42,12 +43,47 @@ ROOM_PROPS = {
     "Newspaper": "newspaper",
     "Pillow": "pillow",
     "RemoteControl": "remote_control",
+    "Safe": "office_safe",
+    "TVStand": "tv_stand",
     "WateringCan": "watering_can",
+    "BaseballBat": "baseball_bat",
+    "CoffeeMachine": "coffee_machine",
+    "Plunger": "plunger",
+    "TennisRacket": "tennis_racket",
+    "TissueBox": "tissue_box",
+}
+
+SLICED_PROPS = {
+    "Apple": "apple_slice",
+    "Bread": "bread_slice",
+    "Lettuce": "lettuce_leaf",
+    "Tomato": "tomato_slice",
+}
+
+FALLBACK_PROPS = {
+    "Apple": "apple", "ArmChair": "armchair", "Book": "book", "Bowl": "soup_bowl",
+    "Box": "storage_box", "Bread": "bread_loaf", "ButterKnife": "knife", "Candle": "candle",
+    "Cart": "medical_cart", "Cloth": "folded_towel.usdc", "CoffeeTable": "coffee_table",
+    "Cup": "soda_cup", "Desk": "office_desk", "DeskLamp": "desk_lamp",
+    "DiningTable": "dining_table", "DishSponge": "dish_sponge.usdc", "Dresser": "dresser",
+    "Faucet": "faucet", "Fork": "fork", "Fridge": "refrigerator", "GarbageCan": "trash_can",
+    "HandTowel": "folded_towel.usdc", "Knife": "knife", "Ladle": "ladle",
+    "Microwave": "microwave", "Mug": "coffee_cup_saucer", "Ottoman": "pouf",
+    "Pan": "frying_pan", "Pen": "pen", "Pencil": "pencil", "Plate": "dinner_plate",
+    "Pot": "cooking_pot", "Potato": "potato", "Shelf": "bookshelf", "SideTable": "side_table",
+    "SinkBasin": "sink_basin.usdc", "SoapBar": "soap_bar", "SoapBottle": "soap_dispenser",
+    "Sofa": "sofa", "Spatula": "spatula", "Spoon": "spoon", "SprayBottle": "spray_bottle",
+    "Statue": "marble_bust", "StoveBurner": "camping_stove",
+    "ToiletPaperHanger": "toilet_paper_holder", "Tomato": "tomato", "Vase": "vase",
 }
 
 
 # The pinned appliance meshes are positioned around hinges in model space.
 APPLIANCE_DOORS = {
+    "Cabinet": (
+        ("kitchen_cabinet_door_left", -82, ()),
+        ("kitchen_cabinet_door_right", 82, ()),
+    ),
     "Microwave": (
         ("door_01_obj_00", -78, ("door_glass_01_obj_00", "screen_01_obj_00")),
     ),
@@ -55,6 +91,17 @@ APPLIANCE_DOORS = {
         ("door_01_obj_00", 72, ("shutter_01_obj_00",)),
         ("door_02_obj_00", -72, ("screen_01_obj_00", "button_01_obj_00")),
     ),
+    "Safe": (("office_safe_door", -82, ()),),
+}
+DOOR_ROOTS = {
+    "Cabinet": "Orientation/Asset/kitchen_cabinet",
+    "Safe": "Orientation/Asset/office_safe",
+}
+FALLBACK_DOORS = {
+    "Fridge": ("refrigerator", (
+        ("refrigerator_door_main", 82, ()), ("refrigerator_door_freezer", 82, ()),
+    )),
+    "Microwave": ("microwave", (("microwave_door", -82, ()),)),
 }
 
 
@@ -119,7 +166,25 @@ class IsaacBackend:
             self.app.close()
             raise
 
-    def visual_reference(self, category):
+    def visual_reference(self, category, *, sliced=False, countertop_slab=False,
+                         sink_fixture=None, cabinet_lower=False):
+        slice_model = SLICED_PROPS.get(category) if sliced else None
+        if slice_model is not None:
+            relative = Path("props", f"{slice_model}.usda")
+            return SCENE_DIRECTORY / relative, relative.as_posix()
+        if category == "Toilet":
+            relative = Path("props/fallback/toilet.usda")
+            return SCENE_DIRECTORY / relative, relative.as_posix()
+        if category == "ToiletPaper":
+            relative = Path("props/toilet_paper_roll.usdc")
+            return SCENE_DIRECTORY / relative, relative.as_posix()
+        if category == "SinkBasin" and sink_fixture:
+            relative = Path("props", f"{sink_fixture}_sink_fixture.usdc")
+            return SCENE_DIRECTORY / relative, relative.as_posix()
+        if category == "Cabinet":
+            filename = "tall_cabinet.usdc" if cabinet_lower else "kitchen_cabinet_clean.usdc"
+            relative = Path("props", filename)
+            return SCENE_DIRECTORY / relative, relative.as_posix()
         central_name = MODELS.get(category)
         if central_name and self.central_root is not None:
             relative = model_path(central_name)
@@ -138,8 +203,22 @@ class IsaacBackend:
             asset = self.residential_root / relative
             if asset.is_file():
                 return asset, f"NVIDIA Residential_NVD@10012/{(RESIDENTIAL_ASSETS / relative).as_posix()}"
+        if category == "CD":
+            relative = Path("props/compact_disc.usdc")
+            return SCENE_DIRECTORY / relative, relative.as_posix()
+        if category == "Bed":
+            relative = Path("props/bed_fallback.usdc")
+            return SCENE_DIRECTORY / relative, relative.as_posix()
+        if category == "CounterTop":
+            model = "countertop_slab" if countertop_slab else "countertop_cabinet"
+            relative = Path("props", f"{model}.usdc")
+            return SCENE_DIRECTORY / relative, relative.as_posix()
         if name := ROOM_PROPS.get(category):
             relative = Path("props", f"{name}.usda")
+            return SCENE_DIRECTORY / relative, relative.as_posix()
+        if name := FALLBACK_PROPS.get(category):
+            filename = name if name.endswith(".usdc") else f"{name}.usda"
+            relative = Path("props/fallback", filename)
             return SCENE_DIRECTORY / relative, relative.as_posix()
         return None
 
@@ -200,12 +279,17 @@ class IsaacBackend:
                     prim.RemoveAPI(schema)
             pending.extend(prim.GetChildren())
 
-    def add_appliance_doors(self, obj, model):
-        geometry = model.GetChild("Geometry")
+    def add_appliance_doors(self, obj, model, bundled_fallback):
+        geometry_path = DOOR_ROOTS.get(obj.category, "Geometry")
+        doors = APPLIANCE_DOORS[obj.category]
+        if bundled_fallback and obj.category in FALLBACK_DOORS:
+            name, doors = FALLBACK_DOORS[obj.category]
+            geometry_path = f"Orientation/Asset/{name}"
+        geometry = self.stage.GetPrimAtPath(model.GetPath().AppendPath(geometry_path))
         if not geometry:
             return
         groups = []
-        for name, degrees, accessories in APPLIANCE_DOORS[obj.category]:
+        for name, degrees, accessories in doors:
             door = geometry.GetChild(name)
             if not door:
                 return
@@ -227,8 +311,11 @@ class IsaacBackend:
                     transforms.append((xform.MakeMatrixXform(), closed, closed * swing))
         self.appliance_doors[obj.object_id] = transforms
 
-    def attach_simready_visual(self, path, obj):
-        reference = self.visual_reference(obj.category)
+    def attach_simready_visual(self, path, obj, countertop_slab=False, sink_fixture=None):
+        reference = self.visual_reference(
+            obj.category, sliced=obj.sliced, countertop_slab=countertop_slab, sink_fixture=sink_fixture,
+            cabinet_lower=(obj.placement_z_offset or 0) < -obj.size[2] * 0.4,
+        )
         if reference is None:
             return False
         asset, provenance = reference
@@ -276,31 +363,38 @@ class IsaacBackend:
 
         size = list(obj.size)
         center = [0, 0, 0]
-        if obj.category == "DiningTable":
-            # The proxy describes the tabletop, so extend the legs to the floor.
+        if sink_fixture or obj.category in {"DiningTable", "TVStand"} or (
+            obj.category == "CounterTop" and not countertop_slab
+        ):
+            # Extend the furniture to the floor while preserving the placement surface.
             top = obj.position[2] + obj.size[2] / 2
             size[2] = top
             center[2] = obj.size[2] / 2 - top / 2
         if residential and obj.category == "Bed" and obj.placement_z_offset is not None:
             size[2] = obj.size[2] / 2 + obj.placement_z_offset
             center[2] = obj.placement_z_offset - size[2] / 2
+        if obj.category == "Bed" and asset.name == "bed_fallback.usdc" and obj.placement_z_offset is not None:
+            # The bundled source has a 0.636 m bedding surface below its headboard.
+            height = obj.position[2] + obj.placement_z_offset
+            size[2] = height * extent[2] / 0.636
+            center[2] = size[2] / 2 - obj.position[2]
         scale = self.gf.Vec3d(*(size[i] / extent[i] for i in range(3)))
         midpoint = bounds.GetMidpoint()
         # Face front-facing fixtures and furniture into the room.
-        angle = 180 if obj.category in {"Fridge", "Microwave", "Toilet", "Sofa"} else 0
+        angle = 180 if obj.category in {"Fridge", "Microwave", "Sofa"} else 0
         axes = (-1, -1, 1) if angle else (1, 1, 1)
         offset = self.gf.Vec3d(*(center[i] - midpoint[i] * scale[i] * axes[i] for i in range(3)))
         fit.AddTranslateOp().Set(offset)
         fit.AddRotateZOp().Set(angle)
         fit.AddScaleOp(self.geom.XformOp.PrecisionDouble).Set(scale)
-        if obj.category == "DeskLamp":
+        if obj.category == "DeskLamp" and (asset.parent / "textures/base_color.png").is_file():
             self.bind_desk_lamp_material(fit, model, asset.parent / "textures/base_color.png")
         if obj.category in APPLIANCE_DOORS:
-            self.add_appliance_doors(obj, model)
+            self.add_appliance_doors(obj, model, asset.parent.name == "fallback")
         self.visual_assets[obj.object_id] = provenance
         return True
 
-    def create_object(self, obj):
+    def create_object(self, obj, countertop_slab=False, sink_fixture=None):
         path = f"/World/Objects/{obj.object_id}"
         pose = self.geom.Xform.Define(self.stage, path)
         prim = pose.GetPrim()
@@ -316,10 +410,12 @@ class IsaacBackend:
         translate = pose.AddTranslateOp()
         rotate = pose.AddRotateZOp()
         scale = cube.AddScaleOp()
-        if self.attach_simready_visual(path, obj):
+        if self.attach_simready_visual(path, obj, countertop_slab, sink_fixture):
             cube.MakeInvisible()
         self.objects[obj.object_id] = pose, cube, translate, rotate, scale
-        self.object_shapes[obj.object_id] = obj.size
+        self.object_shapes[obj.object_id] = (
+            obj.score_category, obj.size, countertop_slab, sink_fixture, obj.placement_z_offset,
+        )
         if obj.category in {"FloorLamp", "DeskLamp"} and obj.toggleable:
             emitter = self.lux.SphereLight.Define(self.stage, f"{path}/Emitter")
             emitter.CreateColorAttr((1.0, 0.86, 0.68))
@@ -331,6 +427,19 @@ class IsaacBackend:
             )
             self.lights[obj.object_id] = emitter
 
+    def countertop_has_support(self, obj, objects):
+        if obj.category != "CounterTop" or obj.size[2] >= 0.2:
+            return False
+        x, y, z = obj.position
+        bottom = z - obj.size[2] / 2
+        return any(
+            support.category in {"Cabinet", "Dresser"}
+            and abs(support.position[0] - x) <= support.size[0] / 2
+            and abs(support.position[1] - y) <= support.size[1] / 2
+            and abs(support.position[2] + support.size[2] / 2 - bottom) <= 0.08
+            for support in objects.values()
+        )
+
     def sync(self, state):
         scene_changed = state.scene_asset != self.scene_asset
         if scene_changed:
@@ -341,8 +450,12 @@ class IsaacBackend:
             self.scene_asset = state.scene_asset
 
         removed = self.objects.keys() - state.objects.keys()
+        room = state.scene_asset.removesuffix(".usda")
+        shapes = {obj.object_id: (obj.score_category, obj.size, self.countertop_has_support(obj, state.objects),
+                                  sink_fixture(obj, room, state.objects), obj.placement_z_offset)
+                  for obj in state.objects.values()}
         resized = {obj_id for obj_id in self.objects.keys() & state.objects.keys()
-                   if self.object_shapes[obj_id] != state.objects[obj_id].size}
+                   if self.object_shapes[obj_id] != shapes[obj_id]}
         added = state.objects.keys() - self.objects.keys()
         self.rgb_needs_settling |= bool(scene_changed or added or removed or resized)
         for obj_id in removed | resized:
@@ -370,7 +483,7 @@ class IsaacBackend:
 
         for obj in state.objects.values():
             if obj.object_id not in self.objects:
-                self.create_object(obj)
+                self.create_object(obj, *shapes[obj.object_id][2:4])
             pose, cube, translate, rotate, scale = self.objects[obj.object_id]
             position = obj.position
             ancestors = tuple(state.ancestors(obj))

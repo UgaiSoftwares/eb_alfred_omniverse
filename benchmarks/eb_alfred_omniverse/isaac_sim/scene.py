@@ -16,6 +16,23 @@ FLOOR_PLANS = {
     floor: name for name, layout in LAYOUTS.items() for floor in layout["floor_plans"]
 }
 
+SINK_FLOOR_HEIGHT = {"kitchen": 0.709, "bathroom": 0.84}
+
+
+def sink_fixture(obj, room, objects):
+    if obj.category != "SinkBasin" or room not in SINK_FLOOR_HEIGHT:
+        return None
+    x, y, z = obj.position
+    rim = z + obj.size[2] / 2
+    supported = any(
+        item.category in {"CounterTop", "Cabinet", "Dresser"}
+        and abs(item.position[0] - x) <= item.size[0] / 2
+        and abs(item.position[1] - y) <= item.size[1] / 2
+        and abs(item.position[2] + item.size[2] / 2 - rim) <= 0.13
+        for item in objects.values()
+    )
+    return None if supported else room
+
 
 def load_scene(task):
     name = FLOOR_PLANS.get(task.floor_plan)
@@ -41,6 +58,24 @@ def load_scene(task):
     for object_id in variant.get("removed_instances", []):
         del objects[object_id]
     for obj in objects.values():
+        if obj.category == "Toilet":
+            # Align placements to the back of the bundled tank-lid mesh.
+            obj.placement_z_offset = 0.488 * obj.size[2]
+            obj.placement_xy_offset = (0.36 * obj.size[0], 0.02 * obj.size[1])
+            children = [item for item in objects.values() if item.parent == obj.object_id]
+            x, y, z = obj.position
+            dx, dy = obj.placement_xy_offset
+            for index, item in enumerate(children):
+                item.position = (
+                    x + dx,
+                    y + dy + min(index * item.size[1], obj.size[1] / 3),
+                    z + obj.placement_z_offset + item.size[2] / 2,
+                )
+        fixture = sink_fixture(obj, name, objects)
+        if fixture and obj.placement_z_offset is None:
+            # Match the fitted fixture's basin floor instead of the top rim.
+            rim = obj.position[2] + obj.size[2] / 2
+            obj.placement_z_offset = rim * SINK_FLOOR_HEIGHT[fixture] - obj.position[2]
         for reference in (obj.parent, obj.linked_receptacle):
             if reference is not None and reference not in objects:
                 raise ValueError(f"{task.floor_plan}: {obj.object_id} references missing object {reference}")

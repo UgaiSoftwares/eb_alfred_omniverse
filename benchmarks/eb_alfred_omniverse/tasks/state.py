@@ -32,6 +32,7 @@ class ObjectState:
     placement_z_offset: float | None = None
     slide_on_open: float = 0.0
     reference_index: int | None = None
+    placement_xy_offset: tuple[float, float] = (0.0, 0.0)
 
     @property
     def score_category(self):
@@ -122,7 +123,8 @@ class SceneState:
             if surface is None:
                 surface = 0 if receptacle.openable else receptacle.size[2] / 2
             height = z + surface
-            position = (x, y + offset, height + obj.size[2] / 2)
+            dx, dy = receptacle.placement_xy_offset
+            position = (x + dx, y + dy + offset, height + obj.size[2] / 2)
         self.move_object(obj, position)
         obj.parent = receptacle.object_id if receptacle else None
         self.holding = None

@@ -34,7 +34,7 @@ python3 -m benchmarks.eb_alfred_omniverse.scripts.evaluate \
 
 ## 固定互換性セット
 
-`--compatibility-suite` は [固定マニフェスト](configs/compatibility_suite.json) の順序で、公式6サブセットの272試行を記録済みの行動列で実行する。上記のデータとアセットを準備し、各実行に別の出力ディレクトリを指定する。
+`--compatibility-suite` は [固定マニフェスト](configs/compatibility_suite.json) の順序で、公式6サブセットの全300試行（各50試行）を記録済みの行動列で実行する。上記のデータとアセットを準備し、各実行に別の出力ディレクトリを指定する。
 
 ```bash
 env -u CUDA_VISIBLE_DEVICES PYTHONPATH="$PWD" "$ISAAC_SIM_ROOT/python.sh" \
@@ -62,7 +62,7 @@ python3 -m benchmarks.eb_alfred_omniverse.scripts.compare_replays \
 
 ## 対応シーンと参照比較
 
-FloorPlan2・3・4・6・7・8・11・12・14・15・16・17・18・19・20・21・23・24・25・26・27・30 のキッチン、FloorPlan401・402・403・405・407・408・409・410・412・413・414・415・417・418・419・422・423・427・428・429 の浴室、FloorPlan201・202・204・206・207・212・213・218・223・224・229 のリビング、FloorPlan302・303・304・309・310・311・313・316・324・326・327・329 の寝室に対応する。以下の行動ファイルを `--actions` で指定する。
+FloorPlan1・2・3・4・6・7・8・11・12・13・14・15・16・17・18・19・20・21・23・24・25・26・27・28・30 のキッチン、FloorPlan401・402・403・405・407・408・409・410・412・413・414・415・417・418・419・422・423・426・427・428・429 の浴室、FloorPlan201・202・203・204・206・207・212・213・214・216・218・223・224・229 のリビング、FloorPlan302・303・304・309・310・311・313・316・323・324・326・327・329 の寝室に対応する。以下の行動ファイルを `--actions` で指定する。
 
 | 分割とインデックス | フロア | 再生ファイル |
 | --- | --- | --- |
@@ -179,6 +179,26 @@ FloorPlan2・3・4・6・7・8・11・12・14・15・16・17・18・19・20・21
 
 追加した別指示の試行と、再利用する行動ファイルおよび repeat index は[固定マニフェスト](configs/compatibility_suite.json)を参照する。
 
+| 追加試行 | フロア | 再生ファイル |
+| --- | --- | --- |
+| `long_horizon[8]` / `[10]` / `[15]` / `[28]` / `[34]` / `[49]` | FloorPlan1 | `configs/lettuce_slices_fridge_replay.json` |
+| `common_sense[47]` | FloorPlan13 | `configs/spatulas_drawer_replay.json` |
+| `spatial[31]` | FloorPlan423 | `configs/soap_clean_drawer_replay.json` |
+| `spatial[39]` / `visual_appearance[19]` | FloorPlan214 | `configs/remote_box_armchair_replay.json` / `configs/remote_box_shelf_replay.json` |
+| `visual_appearance[3]` / `[11]` | FloorPlan28 | `configs/spatula_bowl_side_table_replay.json` / `configs/knife_bowl_side_table_replay.json` |
+| `visual_appearance[14]` | FloorPlan1 | `configs/sponge_pot_sink_replay.json` |
+| `visual_appearance[25]` / `[26]` | FloorPlan28 | `configs/tomato_pan_table_replay.json` / `configs/potato_pot_table_28_replay.json` |
+| `visual_appearance[41]` | FloorPlan21 | `configs/potato_pot_table_replay.json` |
+| `visual_appearance[42]` | FloorPlan323 | `configs/cards_safe_replay.json` |
+| `long_horizon[31]` | FloorPlan13 | `configs/potato_cool_sink_replay.json` |
+| `spatial[2]` | FloorPlan26 | `configs/mug_clean_coffee_machine_replay.json` |
+| `spatial[19]` | FloorPlan303 | `configs/baseball_bat_lamp_replay.json` |
+| `spatial[34]` | FloorPlan203 | `configs/remotes_ottoman_replay.json` |
+| `spatial[37]` | FloorPlan414 | `configs/plunger_cabinet_replay.json` |
+| `spatial[42]` | FloorPlan216 | `configs/statue_lamp_replay.json` |
+| `visual_appearance[9]` | FloorPlan426 | `configs/tissue_boxes_toilet_replay.json` |
+| `visual_appearance[39]` | FloorPlan324 | `configs/racket_lamp_replay.json` |
+
 公式環境で作成した参照 JSON と移植版ログをまとめて比較できる。`--reference` は複数指定できる。
 
 ```bash
@@ -202,7 +222,7 @@ env -u CUDA_VISIBLE_DEVICES PYTHONPATH="$PWD" "$ISAAC_SIM_ROOT/python.sh" \
   --save-rgb --output /tmp/eb-alfred-simready
 ```
 
-食卓・戸棚・ボウル・皿・へら・スプーンに対応する USD を、その依存ファイルとともに元の相対パスで利用する。アセットは実行時にローカルの展開先から参照する。描画モデルが見つからない物体には簡易形状を使う。採点や衝突判定にはベンチマークの状態と衝突形状を使う。試行ログの `visual_assets` に実際に使用した USD の相対パスが記録される。パック付属のライセンス文書も参照する。[NVIDIA Omniverse 利用条件](https://docs.omniverse.nvidia.com/platform/latest/common/NVIDIA_Omniverse_License_Agreement.html)
+食卓・収納家具・ボウル・皿・へら・スプーンに対応する USD を、その依存ファイルとともに元の相対パスで利用する。アセットは実行時にローカルの展開先から参照する。描画モデルが見つからない物体には簡易形状を使う。採点や衝突判定にはベンチマークの状態と衝突形状を使う。試行ログの `visual_assets` に実際に使用した USD の相対パスが記録される。パック付属のライセンス文書も参照する。[NVIDIA Omniverse 利用条件](https://docs.omniverse.nvidia.com/platform/latest/common/NVIDIA_Omniverse_License_Agreement.html)
 
 旧版パックの `SimPBR.mdl` が `baking_annotations` を解決できず、モデルが赤く表示される場合は、ローカルの展開先に Isaac Sim 5.1 付属のモジュールを追加する。以下の `SIMREADY_ROOT` は展開先のルート。
 
@@ -213,7 +233,7 @@ cp -n "$ISAAC_SIM_ROOT/kit/mdl/core/Base/baking_annotations.mdl" \
 
 ## SimReady Central のアセットを追加する
 
-[SimReady Central](https://huggingface.co/spaces/nvidia/simready-central) に掲載されている NVIDIA の公開データセットから、おたま、シンク、水栓、電子レンジ、冷蔵庫、タオル、便器、スプレーボトル、コーヒーテーブル、ソファ、本、マグ、棚、リンゴ、パン、トマト、包丁、バターナイフ、カップ、キーホルダー、ゴミ箱、紙ロール、トイレットペーパーホルダー、固形石けん、ワゴン、食器用スポンジ、鉛筆、布巾、片手鍋、銅鍋、卓上コンロを取得できる。取得スクリプトはデータセットのリビジョンを固定し、NVIDIA の31モデルの USD、描画用依存ファイル、各モデルのライセンスを取得する。この組み合わせのダウンロードは約 2.9 GiB。NVIDIA のモデルは CC BY 4.0。卓上ランプには同じ取得コマンドで ProjectSim by Kaedim の CC BY 4.0 モデルも取得する。以下の例では Furniture & Misc パックも同時に指定している。[NVIDIA データセットとライセンス](https://huggingface.co/datasets/nvidia/simready-assets/tree/c87614185fef57102b9c9dc1d44b5fa7a2a5d844)
+[SimReady Central](https://huggingface.co/spaces/nvidia/simready-central) に掲載されている NVIDIA の公開データセットから、おたま、シンク、水栓、電子レンジ、冷蔵庫、タオル、スプレーボトル、コーヒーテーブル、ソファ、本、マグ、棚、リンゴ、パン、トマト、包丁、バターナイフ、カップ、キーホルダー、ゴミ箱、トイレットペーパーホルダー、固形石けん、ワゴン、食器用スポンジ、鉛筆、布巾、片手鍋、銅鍋、卓上コンロを取得できる。取得スクリプトはデータセットのリビジョンを固定し、NVIDIA のモデルの USD、描画用依存ファイル、各モデルのライセンスを取得する。この組み合わせのダウンロードは約 2.9 GiB。NVIDIA のモデルは CC BY 4.0。卓上ランプには同じ取得コマンドで ProjectSim by Kaedim の CC BY 4.0 モデルも取得する。以下の例では Furniture & Misc パックも同時に指定している。[NVIDIA データセットとライセンス](https://huggingface.co/datasets/nvidia/simready-assets/tree/c87614185fef57102b9c9dc1d44b5fa7a2a5d844)
 
 ```bash
 python3 -m benchmarks.eb_alfred_omniverse.scripts.download_central_assets \
@@ -235,7 +255,6 @@ env -u CUDA_VISIBLE_DEVICES PYTHONPATH="$PWD" "$ISAAC_SIM_ROOT/python.sh" \
 | 電子レンジ | `appliance_microwave_a01` |
 | 冷蔵庫 | `appliance_refrigerator_a01` |
 | タオル | `cleaning_towel_hanged_f01` |
-| 便器 | `sanitary_toilet_wallMounted_a01` |
 | スプレーボトル | `cleaning_windowSpray_a01` |
 | コーヒーテーブル | `furniture_coffeeTable_a01` |
 | ソファ | `sofa_visitor_a01` |
@@ -258,7 +277,6 @@ env -u CUDA_VISIBLE_DEVICES PYTHONPATH="$PWD" "$ISAAC_SIM_ROOT/python.sh" \
 | 固形石けん | `cleaning_barSoap_a01` |
 | ワゴン | `equipment_mechanic_work_tray_cart_i01` |
 | ゴミ箱 | `trashCan_office_beige_a03` |
-| トイレットペーパー（紙ロールを縮尺調整） | `consumable_paperTowel_roll_a01` |
 | トイレットペーパーホルダー | `fixture_toiletPaperHolder_double_a01` |
 
 卓上ランプの出典は [ProjectSim by Kaedim の Desk Lamp](https://huggingface.co/datasets/projectsim/simready-articulated-objects-sample/tree/09db7dcf6b0df573ce46b301245324fbdc326314/assets/desk_lamp)。
@@ -275,19 +293,70 @@ unzip 'Residential_NVD@10012.zip' \
   'Assets/ArchVis/Residential/Furniture/Sofas/Lemay/Textures/LemayBackPillow_*' \
   'Assets/ArchVis/Residential/Lighting/Floor Lamps/FloorLamp.usd' \
   'Assets/ArchVis/Residential/Lighting/Floor Lamps/Textures/FloorLamp_*' \
+  'Assets/ArchVis/Residential/Furniture/Chairs/Bevo_Ottoman.usd' \
+  'Assets/ArchVis/Residential/Furniture/Chairs/Textures/BevoOttoman_*' \
+  'Assets/ArchVis/Residential/Decor/Statues/MarbleBust01.usd' \
+  'Assets/ArchVis/Residential/Decor/Statues/textures/MarbleBust_*' \
   'PACKAGE-LICENSES/Residential_NVD-license.txt' -d "$RESIDENTIAL_ROOT"
 ```
 
-ベッド、クッション、フロアランプはこのパックを優先する。該当する USD が展開先にない場合は同梱の外観を使用する。評価ログの `visual_assets` にパック名と参照パスが記録される。
+ベッド、クッション、フロアランプ、オットマン、胸像はこのパックを優先する。該当する USD が展開先にない場合は同梱の外観または簡易形状を使用する。評価ログの `visual_assets` にパック名と参照パスが記録される。
 
 ## 床・壁のテクスチャ
 
 キッチンは木床と塗装プラスター壁、浴室は床タイルと白い壁タイルを使用する。テクスチャはリポジトリ内にあり、Isaac Sim で追加の取得手順は不要。[出典とライセンス](isaac_sim/textures/README.md)
 
-FloorPlan419 の浴槽にはプロジェクトで作成した `isaac_sim/props/bathtub.usda` を使用する。浴槽への配置では内底の高さを使う。
+浴槽には Grab3D のモデルを使用し、浴槽への配置では内底の高さを使う。
 
-リビングのリモコンと新聞には同梱の USD を使用する。FloorPlan212 は既存の棚と照明に、Grab3D の [CC0 じょうろ USDZ](isaac_sim/props/grab3d_watering_can/README.md) を組み合わせる。照明のオン・オフは USD のライト強度に同期する。
+リビングのリモコン、新聞、テレビ台には Grab3D のモデルを使用する。FloorPlan212 は既存の棚と照明に、Grab3D の [CC0 じょうろ USDZ](isaac_sim/props/grab3d_watering_can/README.md) を組み合わせる。照明のオン・オフは USD のライト強度に同期する。
 
-寝室の机は SimReady Furniture & Misc の `desk_01` を参照する。引き出し、CD、腕時計は同梱の USD を使用する。FloorPlan304 では下段の `Drawer_3` を開けると引き出しと内容物が手前に移動する。
+寝室の机は SimReady Furniture & Misc の `desk_01` を参照する。引き出し、CD、腕時計には Grab3D のモデルを使用する。FloorPlan304 では下段の `Drawer_3` を開けると引き出しと内容物が手前に移動する。
 
-切った食材は切片ごとに把持・配置・加工する。レタスには独自 USD を使う。SimReady の電子レンジと冷蔵庫では、論理開閉状態を扉のヒンジ回転へ反映する。
+切った食材は切片ごとに把持・配置・加工する。リンゴ、パン、レタス、トマトには切断後の見た目を変える既存のモデルを使う。ジャガイモの切片は SimReady のジャガイモを寸法調整して表示する。電子レンジ、冷蔵庫、金庫では、論理開閉状態を扉のヒンジ回転へ反映する。
+
+バット、テニスラケット、ラバーカップ、ティッシュ箱、コーヒーメーカーには同梱した Grab3D の CC0 USDZ を使用する。出典とファイルの SHA-256 は `isaac_sim/props/grab3d_*/README.md` に記載する。
+
+
+## 全フロアの既存アセット
+
+公式固定セットの73フロアでは、SimReady Furniture & Misc、SimReady Central、NVIDIA Residential と同梱の CC0 モデルを使う。描画モデルの実際の参照先は各試行ログの `visual_assets` で確認できる。
+
+| 対象 | 既存モデルの使い方 |
+| --- | --- |
+| カウンター | Grab3D のキッチンカウンターから、床置き用の収納付きモデルと既存の収納に載せる天板を取り出す。 |
+| 金庫、CD、引き出し | Grab3D の金庫の扉を開閉する。CD はディスクを、引き出しは可動部分を取り出して使用する。 |
+| クレジットカード、タオル掛け | Mint のカードと Quaternius のタオル掛けを USD に変換して同梱する。 [カードの出典](isaac_sim/props/mint_credit_card/README.md) · [タオル掛けの出典](isaac_sim/props/quaternius_towel_rack/README.md) |
+
+切断後の外観には [Mint のリンゴ](isaac_sim/props/mint_apple_slice/README.md) と [Quaternius の食材](isaac_sim/props/quaternius_food_slices/README.md) を使う。
+
+配布パックを省略した場合は Grab3D やスミソニアンの公開モデルを含む同梱アセットを使う。便器はタンク付きの同梱モデルを使い、タンクのふたに配置する。壁・床の輪郭は室内シェルで保持し、表面には既存の Poly Haven テクスチャを使う。[同梱アセットの出典](isaac_sim/props/fallback/README.md)
+
+## 配置・収納の照合
+
+シンク下に支持家具がない場合は、Grab3D の収納付きシンクまたは洗面台を流しの高さに合わせる。戸棚は Grab3D の扉付きモデルを参照し、開閉時に扉だけを動かす。FloorPlan414 のラバーカップは中段のない戸棚に立てて置く。トイレットペーパーには既存のパックから取り出した1巻を使う。ベッド、フロアランプ、クッション、鍵の同梱代替モデルにも既存アセットを使う。
+
+`audit_placements` は公式ログと移植版ログから配置・落下操作の成否を照合する。配置後の軸平行プロキシについて、支持面との隙間、水平のはみ出し、収納容器の上下方向の余裕、同じ容器に入った別の物体との重なりを記録する。曲面や空洞を持つ物体の接触には描画メッシュの確認も必要になる。
+
+```bash
+python3 -m benchmarks.eb_alfred_omniverse.scripts.audit_placements \
+  --splits-file "$EB_UPSTREAM/embodiedbench/envs/eb_alfred/data/splits/splits.json" \
+  --data-root "$EB_DATASET" --episodes /tmp/eb-alfred-suite/episodes.jsonl \
+  --reference-dir /tmp/eb-alfred-reference --output /tmp/eb-alfred-placement-audit.json
+```
+
+AI2-THOR の配置後の物体姿勢と収納先も必要な場合は、参照再生に `--placement-metadata` を指定する。境界情報は参照環境がイベントに含めた項目を記録する。
+
+## Phase 6 の物理ロボット評価
+
+固定台座の Franka Panda と平行グリッパを使い、作業台上の石けんを目標区画へ移す。既存の NVIDIA Franka USD と RMPflow を使用する。石けんの把持形状は摩擦付きの動的な直方体で近似する。`find` は作業台上の対象を選び、`pick up` と `put down` はアプローチ、降下、把持、持ち上げ、運搬、解放、退避の関節動作を実行する。固定台座からの移動や家電の操作は物理トラックの対象外。
+
+把持は両指の接触と保持したままの持ち上げで判定する。配置は目標区画に収まり静止したかを PhysX の状態から判定する。固定障害物を RMPflow に登録し、置き先が塞がれている場合は降下を拒否する。作業台や障害物との意図しない接触を検出した場合は軌道実行を止める。
+
+```bash
+env -u CUDA_VISIBLE_DEVICES PYTHONPATH="$PWD" "$ISAAC_SIM_ROOT/python.sh" \
+  -m benchmarks.eb_alfred_omniverse.scripts.evaluate_robot \
+  --robot-usd /path/to/FrankaPanda/franka.usd --gpu 2 --repeat 2 --save-rgb \
+  --output /tmp/eb-alfred-robot
+```
+
+Isaac Sim のアセットルートが利用できる環境では `--robot-usd` を省略できる。ローカルアセットでは Franka USD の相対依存パスを維持する。`robot-episodes.jsonl` に行動・接触・失敗コード・ステップ数・位置誤差、`robot-summary.json` に物理ロボットの成功率と失敗件数を記録する。障害物で塞がれた負例は期待した拒否の有無を確認し、通常ケースの成功率から除く。[Franka USD と制御 API](https://docs.isaacsim.omniverse.nvidia.com/5.1.0/robot_simulation/articulation_controller.html) · [RMPflow の障害物回避](https://docs.isaacsim.omniverse.nvidia.com/5.1.0/manipulators/manipulators_rmpflow.html)

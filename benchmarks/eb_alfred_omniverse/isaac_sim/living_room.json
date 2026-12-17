@@ -1,6 +1,6 @@
 {
   "version": "living-room-1",
-  "floor_plans": ["FloorPlan201", "FloorPlan202", "FloorPlan204", "FloorPlan206", "FloorPlan207", "FloorPlan212", "FloorPlan213", "FloorPlan218", "FloorPlan223", "FloorPlan224", "FloorPlan229"],
+  "floor_plans": ["FloorPlan201", "FloorPlan202", "FloorPlan203", "FloorPlan204", "FloorPlan206", "FloorPlan207", "FloorPlan212", "FloorPlan213", "FloorPlan214", "FloorPlan216", "FloorPlan218", "FloorPlan223", "FloorPlan224", "FloorPlan229"],
   "eye": [-1.50, 0.15, 1.45],
   "look": [0.45, 0.10, 0.9],
   "objects": [
@@ -10,6 +10,31 @@
     {"object_id":"floor_lamp","category":"FloorLamp","position":[0.90,1.43,0.77],"size":[0.36,0.36,1.54],"color":[0.77,0.68,0.52],"toggleable":true}
   ],
   "floor_overrides": {
+    "FloorPlan216": {
+      "objects": [
+        {"object_id":"side_table_second","category":"SideTable","position":[0.76,-1.94,0.3],"size":[0.45,0.54,0.6],"color":[0.52,0.42,0.32],"receptacle":true},
+        {"object_id":"side_table_third","category":"SideTable","position":[-0.77,1.63,0.35],"size":[0.46,0.55,0.7],"color":[0.52,0.42,0.32],"receptacle":true},
+        {"object_id":"statue","category":"Statue","position":[0.71,-1.14,0.685],"size":[0.14,0.14,0.25],"color":[0.76,0.71,0.62],"pickupable":true,"parent":"side_table"},
+        {"object_id":"statue_second","category":"Statue","position":[-0.77,1.52,0.825],"size":[0.14,0.14,0.25],"color":[0.76,0.71,0.62],"pickupable":true,"parent":"side_table_third"},
+        {"object_id":"statue_third","category":"Statue","position":[0.71,-1.99,0.725],"size":[0.14,0.14,0.25],"color":[0.76,0.71,0.62],"pickupable":true,"parent":"side_table_second"},
+        {"object_id":"statue_fourth","category":"Statue","position":[-0.77,1.8,0.825],"size":[0.14,0.14,0.25],"color":[0.76,0.71,0.62],"pickupable":true,"parent":"side_table_third"},
+        {"object_id":"desk_lamp","category":"DeskLamp","position":[0.77,-1.83,0.81],"size":[0.21,0.21,0.42],"color":[0.35,0.39,0.41],"toggleable":true,"parent":"side_table_second"}
+      ]
+    },
+    "FloorPlan203": {
+      "objects": [
+        {"object_id":"ottoman","category":"Ottoman","position":[-0.23,0.02,0.23],"size":[0.5,0.66,0.46],"color":[0.46,0.38,0.3],"receptacle":true},
+        {"object_id":"remote","category":"RemoteControl","position":[-0.25,0.52,0.523],"size":[0.17,0.048,0.046],"color":[0.16,0.18,0.21],"pickupable":true,"parent":"coffee_table"},
+        {"object_id":"remote_second","category":"RemoteControl","position":[0.72,0.27,0.565],"size":[0.17,0.048,0.046],"color":[0.16,0.18,0.21],"pickupable":true,"parent":"sofa"}
+      ],
+      "placements": {"coffee_table":{"position":[-0.27,0.91,0.25]},"remote":{"position":[-0.25,0.83,0.523]}}
+    },
+    "FloorPlan214": {
+      "objects": [
+        {"object_id":"shelf","category":"Shelf","position":[-0.81,1.65,0.6],"size":[0.48,0.62,1.2],"color":[0.44,0.36,0.28],"receptacle":true,"placement_z_offset":-0.37},
+        {"object_id":"armchair","category":"ArmChair","position":[0.67,-1.83,0.44],"size":[0.75,0.72,0.88],"color":[0.47,0.42,0.35],"receptacle":true,"placement_z_offset":-0.3}
+      ]
+    },
     "FloorPlan201": {
       "objects": [
         {"object_id":"dining_table","category":"DiningTable","position":[0.62,-1.79,0.72],"size":[0.68,0.83,0.10],"color":[0.48,0.36,0.23],"receptacle":true},
@@ -100,6 +125,21 @@
     }
   },
   "variants": {
+    "trial_T20190907_160619_888539": {
+      "objects": [
+        {"object_id":"remote","category":"RemoteControl","position":[0.73,-1.1,0.583],"size":[0.17,0.048,0.046],"color":[0.16,0.18,0.21],"parent":"side_table","pickupable":true},
+        {"object_id":"remote_second","category":"RemoteControl","position":[-0.27,0.16,0.523],"size":[0.17,0.048,0.046],"color":[0.16,0.18,0.21],"parent":"coffee_table","pickupable":true},
+        {"object_id":"remote_third","category":"RemoteControl","position":[-0.27,0.41,0.523],"size":[0.17,0.048,0.046],"color":[0.16,0.18,0.21],"parent":"coffee_table","pickupable":true},
+        {"object_id":"box","category":"Box","position":[-0.27,0.56,0.61],"size":[0.32,0.25,0.22],"color":[0.6,0.45,0.31],"parent":"coffee_table","pickupable":true,"receptacle":true,"placement_z_offset":-0.04}
+      ]
+    },
+    "trial_T20190907_120634_187855": {
+      "objects": [
+        {"object_id":"remote","category":"RemoteControl","position":[-0.81,1.62,0.256],"size":[0.17,0.048,0.046],"color":[0.16,0.18,0.21],"parent":"shelf","pickupable":true},
+        {"object_id":"remote_second","category":"RemoteControl","position":[0.73,-1.1,0.583],"size":[0.17,0.048,0.046],"color":[0.16,0.18,0.21],"parent":"side_table","pickupable":true},
+        {"object_id":"box","category":"Box","position":[0.71,0.21,0.66],"size":[0.32,0.25,0.22],"color":[0.6,0.45,0.31],"parent":"sofa","pickupable":true,"receptacle":true,"placement_z_offset":-0.04}
+      ]
+    },
     "trial_T20190906_181531_703961": {
       "objects": [
         {"object_id":"desk","category":"Desk","position":[0.71,-1.84,0.40],"size":[0.62,0.86,0.80],"color":[0.46,0.32,0.21],"receptacle":true},

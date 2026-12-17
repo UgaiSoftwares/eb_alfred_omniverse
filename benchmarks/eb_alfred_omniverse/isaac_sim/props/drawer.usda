@@ -7,63 +7,24 @@
 
 def Xform "Model"
 {
-    def Cube "Bottom"
+    def Xform "Orientation"
     {
-        double size = 1
-        color3f[] primvars:displayColor = [(0.53, 0.38, 0.26)]
-        double3 xformOp:translate = (0, 0, -0.043)
-        float xformOp:rotateZ = 0
-        float3 xformOp:scale = (0.35, 0.33, 0.04)
-        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ", "xformOp:scale"]
-    }
+        float xformOp:rotateX = 90
+        float xformOp:rotateZ = -90
+        uniform token[] xformOpOrder = ["xformOp:rotateZ", "xformOp:rotateX"]
 
-    def Cube "Front"
-    {
-        double size = 1
-        color3f[] primvars:displayColor = [(0.43, 0.29, 0.18)]
-        double3 xformOp:translate = (-0.168, 0, 0)
-        float xformOp:rotateZ = 0
-        float3 xformOp:scale = (0.043, 0.33, 0.145)
-        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ", "xformOp:scale"]
-    }
-
-    def Cube "Back"
-    {
-        double size = 1
-        color3f[] primvars:displayColor = [(0.55, 0.38, 0.23)]
-        double3 xformOp:translate = (0.168, 0, 0)
-        float xformOp:rotateZ = 0
-        float3 xformOp:scale = (0.032, 0.33, 0.12)
-        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ", "xformOp:scale"]
-    }
-
-    def Cube "SideLeft"
-    {
-        double size = 1
-        color3f[] primvars:displayColor = [(0.52, 0.36, 0.23)]
-        double3 xformOp:translate = (0, -0.154, 0)
-        float xformOp:rotateZ = 0
-        float3 xformOp:scale = (0.3, 0.024, 0.12)
-        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ", "xformOp:scale"]
-    }
-
-    def Cube "SideRight"
-    {
-        double size = 1
-        color3f[] primvars:displayColor = [(0.52, 0.36, 0.23)]
-        double3 xformOp:translate = (0, 0.154, 0)
-        float xformOp:rotateZ = 0
-        float3 xformOp:scale = (0.3, 0.024, 0.12)
-        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ", "xformOp:scale"]
-    }
-
-    def Cube "Pull"
-    {
-        double size = 1
-        color3f[] primvars:displayColor = [(0.43, 0.42, 0.39)]
-        double3 xformOp:translate = (-0.193, 0, 0.018)
-        float xformOp:rotateZ = 0
-        float3 xformOp:scale = (0.03, 0.1, 0.014)
-        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ", "xformOp:scale"]
+        def Xform "Asset" (
+            prepend references = @grab3d_drawer_unit/drawer-unit.usdz@
+        )
+        {
+            over "drawer_unit"
+            {
+                over "drawer_unit_body" (
+                    active = false
+                )
+                {
+                }
+            }
+        }
     }
 }

@@ -9,14 +9,45 @@ from ..env.environment import EBAlfredEnv
 from ..evaluator.metrics import aggregate
 from ..evaluator.runner import evaluate
 from ..isaac_sim.backend import IsaacBackend
-from ..isaac_sim.scene import load_scene
+from ..isaac_sim.scene import LAYOUTS, load_scene, sink_fixture
 from ..scripts.compare_replays import compare
+from ..scripts.audit_placements import placement_bounds
 from ..scripts.evaluate import SMOKE_ACTIONS, load_compatibility_suite, replay, smoke_task
 from ..tasks.actions import GLOBAL_ACTIONS
 from ..tasks.state import ObjectState
 
 
 class BenchmarkTests(unittest.TestCase):
+    def test_authored_object_categories_have_bundled_models_without_asset_packs(self):
+        backend = IsaacBackend.__new__(IsaacBackend)
+        backend.central_root = backend.props_root = backend.residential_root = None
+        for layout in LAYOUTS.values():
+            versions = [layout, *layout.get("floor_overrides", {}).values(), *layout["variants"].values()]
+            for version in versions:
+                for value in version.get("objects", []):
+                    category = value["category"]
+                    with self.subTest(category=category):
+                        self.assertIsNotNone(backend.visual_reference(category))
+                        asset, _ = backend.visual_reference(category)
+                        self.assertTrue(asset.is_file(), asset)
+
+    def test_bathroom_placement_centers_on_the_tank_lid(self):
+        task = replace(smoke_task(), floor_plan="FloorPlan408", object_target="ToiletPaper",
+                       parent_target="Toilet", task_type="pick_two_obj_and_place")
+        scene = load_scene(task)
+        paper = scene.objects["toilet_paper"]
+        toilet = scene.objects["toilet"]
+        scene.holding = paper.object_id
+        paper.parent = None
+        self.assertEqual(scene.find(toilet), "")
+        placed, error = scene.apply("put", "")
+        self.assertEqual(error, "")
+        paper = placed.objects[paper.object_id]
+        self.assertEqual(paper.parent, toilet.object_id)
+        self.assertGreater(paper.position[0], toilet.position[0])
+        contact_height = paper.position[2] - paper.size[2] / 2
+        self.assertAlmostEqual(contact_height, toilet.position[2] + toilet.size[2] / 2, delta=0.01)
+
     def test_isaac_rgb_waits_for_streaming_after_object_changes(self):
         backend = IsaacBackend.__new__(IsaacBackend)
         backend.resolution = 500
@@ -43,6 +74,52 @@ class BenchmarkTests(unittest.TestCase):
         self.assertIs(backend.capture_rgb(settle=False), frame.copy.return_value)
         self.assertEqual(backend.capture.step.call_count, 2)
         backend.context.get_stage_streaming_status.assert_not_called()
+
+    def test_countertop_uses_a_slab_only_above_a_support(self):
+        backend = IsaacBackend.__new__(IsaacBackend)
+        kitchen = load_scene(smoke_task()).objects
+        self.assertFalse(backend.countertop_has_support(kitchen["counter"], kitchen))
+
+        bathroom = load_scene(replace(
+            smoke_task(), floor_plan="FloorPlan426", object_target="TissueBox",
+            parent_target="Toilet", task_type="pick_two_obj_and_place",
+            trajectory_id="trial_T20190909_044602_338962",
+        )).objects
+        self.assertTrue(backend.countertop_has_support(bathroom["counter"], bathroom))
+
+    def test_plunger_fits_the_cabinet_lower_compartment(self):
+        task = replace(
+            smoke_task(), floor_plan="FloorPlan414", object_target="Plunger",
+            parent_target="Cabinet", task_type="pick_and_place_simple",
+            trajectory_id="trial_T20190909_031040_889814",
+        )
+        replay_file = Path(__file__).parents[1] / "configs/plunger_cabinet_replay.json"
+        env = self.run_episode(task, json.loads(replay_file.read_text()))
+        fit = placement_bounds(env._state, "plunger")
+        self.assertEqual(env.termination_reason, "success")
+        self.assertEqual(fit["parent"], "cabinet")
+        self.assertGreaterEqual(fit["vertical_clearance_m"], 0)
+        self.assertAlmostEqual(fit["support_gap_m"], 0)
+
+    def test_floor_standing_sink_places_objects_below_the_rim(self):
+        scene = load_scene(smoke_task())
+        sink = scene.objects["sink"]
+        self.assertEqual(sink_fixture(sink, "kitchen", scene.objects), "kitchen")
+        self.assertEqual(scene.find(sink), "")
+        scene.holding = "ladle"
+        placed, error = scene.apply("put", "")
+        self.assertEqual(error, "")
+        ladle = placed.objects["ladle"]
+        self.assertEqual(ladle.parent, sink.object_id)
+        self.assertLess(ladle.position[2], sink.position[2] + sink.size[2] / 2)
+
+    def test_sliced_lettuce_uses_the_leaf_asset(self):
+        backend = IsaacBackend.__new__(IsaacBackend)
+        backend.central_root = backend.props_root = backend.residential_root = None
+        whole, _ = backend.visual_reference("Lettuce")
+        sliced, _ = backend.visual_reference("Lettuce", sliced=True)
+        self.assertEqual((whole.name, sliced.name), ("lettuce.usda", "lettuce_leaf.usda"))
+        self.assertTrue(sliced.is_file())
 
     def test_isaac_rgb_reports_timeout_when_streaming_does_not_finish(self):
         backend = IsaacBackend.__new__(IsaacBackend)
@@ -137,6 +214,29 @@ class BenchmarkTests(unittest.TestCase):
         ])
         self.assertEqual(env.invalid_count, 0)
         self.assertEqual(env.score()["gc"], 1)
+
+    def test_floorplan1_moves_two_slices_to_the_same_fridge(self):
+        task = replace(
+            smoke_task(), floor_plan="FloorPlan1", trajectory_id="trial_T20190906_181501_970690",
+            task_type="pick_two_obj_and_place", object_target="Lettuce", sliced=True,
+            parent_target="Fridge",
+        )
+        env = EBAlfredEnv([task])
+        self.addCleanup(env.close)
+        env.reset(task.task_id)
+        actions = json.loads((Path(__file__).parents[1] / "configs/lettuce_slices_fridge_replay.json")
+                             .read_text(encoding="utf-8"))
+        for action in actions[:7]:
+            _, _, _, info = env.step(action)
+            self.assertTrue(info["last_action_success"], info)
+        self.assertEqual(env.score()["gc"], 0.75)
+        for action in actions[7:]:
+            _, _, _, info = env.step(action)
+            self.assertTrue(info["last_action_success"], info)
+        portions = [obj for obj in env._state.objects.values() if obj.category == "Lettuce" and obj.sliced]
+        self.assertEqual(sum(obj.parent == "fridge" for obj in portions), 2)
+        self.assertEqual(sum(obj.parent == "counter" for obj in portions), 5)
+        self.assertEqual(env.termination_reason, "success")
 
     def test_floorplan18_stores_two_table_knives_in_one_drawer(self):
         task = replace(
@@ -745,6 +845,33 @@ class BenchmarkTests(unittest.TestCase):
         cleaned_pieces = [obj for obj in env._state.objects.values()
                           if obj.score_category == "LettuceSliced" and "cleaned" in obj.processes]
         self.assertEqual(len(cleaned_pieces), 1)
+
+    def test_floorplan26_washes_mug_and_returns_it_to_coffee_machine(self):
+        task = replace(
+            smoke_task(), floor_plan="FloorPlan26", trajectory_id="trial_T20190907_233056_022802",
+            task_type="pick_clean_then_place_in_recep", object_target="Mug",
+            parent_target="CoffeeMachine",
+        )
+        actions = json.loads(
+            (Path(__file__).parents[1] / "configs/mug_clean_coffee_machine_replay.json").read_text()
+        )
+        env = EBAlfredEnv([task])
+        env.reset(task.task_id)
+        self.assertAlmostEqual(env.score()["gc"], 1 / 3)
+        for action in actions[:2]:
+            _, _, _, info = env.step(action)
+            self.assertTrue(info["last_action_success"], info)
+        self.assertEqual(env.score()["gc"], 0)
+        for action in actions[2:6]:
+            _, _, _, info = env.step(action)
+            self.assertTrue(info["last_action_success"], info)
+        self.assertAlmostEqual(env.score()["gc"], 1 / 3)
+        for action in actions[6:]:
+            _, _, _, info = env.step(action)
+            self.assertTrue(info["last_action_success"], info)
+        self.assertEqual(env.termination_reason, "success")
+        self.assertEqual(env._state.objects["mug"].parent, "coffee_machine")
+        self.assertEqual(env._state.objects["mug_fridge"].parent, "fridge")
 
     def test_floorplan4_tomato_placement_matches_reference_failure(self):
         task = replace(

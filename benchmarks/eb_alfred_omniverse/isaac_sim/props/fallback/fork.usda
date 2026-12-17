@@ -1,0 +1,36 @@
+#usda 1.0
+(
+    defaultPrim = "Model"
+    metersPerUnit = 1
+    upAxis = "Z"
+)
+
+def Xform "Model"
+{
+    def Xform "Orientation"
+    {
+        float xformOp:rotateX = 90
+        float xformOp:rotateZ = 0
+        uniform token[] xformOpOrder = ["xformOp:rotateZ", "xformOp:rotateX"]
+
+        def Xform "Asset" (
+            prepend references = @grab3d_cutlery_set/cutlery-set.usdz@
+        )
+        {
+            over "cutlery_set"
+            {
+                over "cutlery_set_knife" (
+                    active = false
+                )
+                {
+                }
+
+                over "cutlery_set_spoon" (
+                    active = false
+                )
+                {
+                }
+            }
+        }
+    }
+}

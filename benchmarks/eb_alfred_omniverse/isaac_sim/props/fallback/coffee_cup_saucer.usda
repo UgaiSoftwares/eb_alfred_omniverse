@@ -1,0 +1,30 @@
+#usda 1.0
+(
+    defaultPrim = "Model"
+    metersPerUnit = 1
+    upAxis = "Z"
+)
+
+def Xform "Model"
+{
+    def Xform "Orientation"
+    {
+        float xformOp:rotateX = 90
+        float xformOp:rotateZ = 0
+        uniform token[] xformOpOrder = ["xformOp:rotateZ", "xformOp:rotateX"]
+
+        def Xform "Asset" (
+            prepend references = @grab3d_coffee_cup_saucer/coffee-cup-saucer.usdz@
+        )
+        {
+            over "coffee_cup_saucer"
+            {
+                over "coffee_cup_saucer_cappuccino" (
+                    active = false
+                )
+                {
+                }
+            }
+        }
+    }
+}

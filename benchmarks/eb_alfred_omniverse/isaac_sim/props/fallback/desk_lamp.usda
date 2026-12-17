@@ -1,0 +1,39 @@
+#usda 1.0
+(
+    defaultPrim = "Model"
+    metersPerUnit = 1
+    upAxis = "Z"
+)
+
+def Xform "Model"
+{
+    def Xform "Orientation"
+    {
+        float xformOp:rotateX = 90
+        float xformOp:rotateZ = 0
+        uniform token[] xformOpOrder = ["xformOp:rotateZ", "xformOp:rotateX"]
+
+        def Xform "Asset" (
+            prepend references = @grab3d_desk_lamp/desk-lamp.usdz@
+        )
+        {
+            over "desk_lamp"
+            {
+                over "desk_lamp_armlow"
+                {
+                    over "desk_lamp_armup"
+                    {
+                        over "desk_lamp_lamphead"
+                        {
+                            over "desk_lamp_bulb_glow" (
+                                active = false
+                            )
+                            {
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}

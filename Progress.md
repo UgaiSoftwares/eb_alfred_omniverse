@@ -232,3 +232,41 @@
 - 今回追加した再生列は `long_horizon[4]`・`[20]`・`[29]`・`[32]`・`[35]`・`[38]`・`[39]`、`spatial[24]`・`[25]`、`visual_appearance[27]`・`[28]` にも使用した。`visual_appearance[12]`・`[18]` は従来の配置と行動列を再利用した。
 - 食材、家電、包丁、トイレットペーパー、照明、家具は既存 USD を再利用し、カードには従来と同じ簡易形状を用いた。FloorPlan423 では参照と同じ `Drawer_5` に収納する。FloorPlan18 では収納済みの包丁を再把持せず、2本目を同じ引き出しへ運ぶことを回帰テストで確認した。
 - Isaac Sim 5.1.0 を GPU 2、シード 0、384×384 で実行した。スタブと Isaac Sim の全272試行で公式 AI2-THOR と初期 GC・行動応答・途中採点・終了理由が一致した。追加20試行は SR / GC が 100% / 100%、全体は 99.63% / 99.82%。ユニットテスト38件が通過した。比較結果と RGB は [results/temperature-drawer-expansion/](benchmarks/eb_alfred_omniverse/results/temperature-drawer-expansion/) に保存した。
+
+## 2026-12-17 冷蔵庫・収納・容器運搬の20試行追加
+
+- 固定セットを公式300試行のうち292試行、70フロアへ拡張した。FloorPlan1・13・28・214・323 を追加し、12軌跡の初期配置に対応した。
+- 追加分は `common_sense[23]`・`[47]`、`complex_instruction[26]`、`long_horizon[8]`・`[10]`・`[15]`・`[28]`・`[34]`・`[47]`・`[49]`、`spatial[31]`・`[39]`、`visual_appearance[3]`・`[11]`・`[14]`・`[19]`・`[25]`・`[26]`・`[41]`・`[42]`。
+- 既存の家電・収納家具・調理器具・箱・リモコン・食材の USD を再利用した。金庫とカードには簡易形状を使用した。FloorPlan1 では、同じレタスから切り出した2個だけを冷蔵庫へ運び、残り5個がカウンターに留まることを回帰テストで確認した。
+- Isaac Sim 5.1.0 を GPU 2、シード 0、384×384 で実行した。スタブと Isaac Sim の全292試行で公式 AI2-THOR と初期 GC・行動応答・途中採点・終了理由が一致した。追加20試行の SR / GC は 100% / 100%、全体は 99.66% / 99.83%。ユニットテスト39件が通過した。比較結果、RGB、使用アセット一覧は [results/final-trajectory-expansion/](benchmarks/eb_alfred_omniverse/results/final-trajectory-expansion/) に保存した。
+
+## 2026-12-17 固定セットの残り8試行を移植
+
+- 公式6サブセットの全300試行、計73フロアを固定セットに登録した。追加試行は `long_horizon[31]`、`spatial[2]`・`[19]`・`[34]`・`[37]`・`[42]`、`visual_appearance[9]`・`[39]`。FloorPlan203・216・426 を追加した。
+- オットマンと胸像には NVIDIA Residential の既存 USD、バット、コーヒーメーカー、ラバーカップ、テニスラケット、ティッシュ箱には Grab3D の CC0 USDZ を使った。食材、家電、家具、照明には従来のアセットを再利用した。[NVIDIA Residential](https://docs.omniverse.nvidia.com/usd/latest/usd_content_samples/downloadable_packs.html#residential-assets-pack) · [Grab3D の利用条件](https://grab3d.com/about/)
+- FloorPlan26 の初期 GC 1/3、マグを取り出した時点の GC 0、同じマグを洗ってコーヒーメーカーに戻した時点の成功を回帰テストに追加した。
+- スタブと Isaac Sim 5.1.0（GPU 2、シード 0、384×384）の全300試行で、公式 AI2-THOR と初期 GC・行動応答・途中採点・終了理由が一致した。追加8試行はすべて成功し、全体の SR / GC は 99.67% / 99.83%。ユニットテスト40件が通過した。[比較結果と RGB](benchmarks/eb_alfred_omniverse/results/complete-fixed-suite/)
+
+## 2026-12-17 全73フロアの既存アセット監査
+
+- 公式300試行の130軌跡と全73フロアを精査した。簡易形状5カテゴリ（カウンター、カード、タオル掛け、金庫、テレビ台）と独自モデル7カテゴリ（浴槽、CD、引き出し、レタス、新聞、リモコン、腕時計）を公開アセットに置き換えた。
+- カウンターは既存の家具の上に載る場合は天板のみを使い、単体の場合は収納付きモデルの上端を元の配置高さに合わせる。金庫は元のヒンジで開閉し、CD、引き出し、タオル掛けは必要な部分を取り出して使用した。[Grab3D](https://grab3d.com/about/) · [Mint のカード](https://mint.gg/free-3d-models/plastic-credit-card) · [Quaternius のタオル掛け](https://poly.pizza/m/8R9fXwL11r)
+- リンゴ、パン、レタス、トマトの切断後の外観を既存モデルに置き換えた。ジャガイモの切片には SimReady のジャガイモを寸法調整して使う。[Mint のリンゴ](https://mint.gg/free-3d-models/apple-slice-wedge) · [Quaternius Ultimate Food Pack](https://quaternius.com/packs/ultimatefood.html)
+- Isaac Sim 5.1.0（GPU 2、シード 0、384×384）で全300試行を照合した。並列実行で描画待ちがタイムアウトした3試行は単独実行で完了した。全試行で初期 GC・行動応答・途中採点・終了理由が公式 AI2-THOR と一致し、SR / GC は 99.67% / 99.83%。アセットパックを指定した全試行で、初期配置の全オブジェクトに描画モデルが割り当てられた。ユニットテスト42件が通過し、全73フロアとスモーク用キッチンの RGB を保存した。[使用アセット一覧、RGB、比較結果](benchmarks/eb_alfred_omniverse/results/floor-plan-asset-audit/)
+
+## 2026-12-17 Phase 5 の再監査と配置・収納の照合
+
+- 全73フロアを再点検した。支持家具のない流しを既存の収納付きシンク・洗面台に置き換え、戸棚は既存モデルのヒンジ付き扉を使用した。収納棚、小物の同梱代替モデル、トイレットペーパーにも既存モデルを用いた。[Grab3D のキッチンシンク](https://grab3d.com/models/furniture/kitchen-sink/) · [洗面台](https://grab3d.com/models/furniture/bathroom-sink/) · [戸棚](https://grab3d.com/models/furniture/kitchen-cabinet/)
+- 公式環境から代表7試行の配置後の姿勢と収納先を取得した。描画メッシュの中心線を調べ、FloorPlan414 のラバーカップを中段のない戸棚に配置して約19 cmの上方余裕を確保した。代表ケースのシンク・便器で、配置直後の底面と描画面の差を約1～4 mmに調整した。冷蔵庫の棚やコーヒーメーカーには描画面と論理配置の高さの差が残る。
+- Isaac Sim 5.1.0（GPU 2、256×256、シード0、4並列）で公式6サブセット各50試行を再生した。全300試行で公式 AI2-THOR の行動応答・途中採点・終了理由と一致し、SR 99.67%、GC 99.83%。配置・落下482操作の成否も一致した。軸平行プロキシでは、水平のはみ出し46件と同じ容器内の物体同士の重なり84件を検出した。描画の起動を除く試行時間は中央値2.68秒、95パーセンタイル6.35秒だった。[評価ログ、配置監査、RGB](benchmarks/eb_alfred_omniverse/results/placement-and-asset-reaudit/)
+
+## 2026-12-17 Phase 6 の固定台座ロボット派生トラック
+
+- NVIDIA の Franka Panda USD、平行グリッパ、RMPflow を用いた PhysX 派生環境を追加した。石けんの把持、持ち上げ、運搬、配置、落下を高位命令から実行する。両指の接触と保持、禁止接触、配置後の静止と目標区画への収まりを計測する。[NVIDIA の Franka USD](https://docs.isaacsim.omniverse.nvidia.com/5.1.0/robot_simulation/articulation_controller.html)
+- GPU 2 で通常の往路・復路と障害物負例を各2回実行した。通常4試行はすべて成功し、障害物が目標を塞ぐ2試行では降下を拒否した。試行ログと RGB は互換性評価とは別に保存した。ユニットテスト46件が通過した。[物理ロボット結果](benchmarks/eb_alfred_omniverse/results/physical-robot-phase6/)
+
+## 2026-12-17 外部パックなしで使える既存アセットを全フロアに拡張
+
+- 公式固定セットの73フロア・130軌跡を再監査した。外部の NVIDIA パックを指定しない場合に簡易形状へ落ちていた冷蔵庫、電子レンジ、机、ソファ、食器、食材などに既存モデルを同梱し、48カテゴリを補完した。NVIDIA パックが利用できる場合は、タンク付き便器を除いて既存の参照優先順位を維持する。[同梱モデルの出典](benchmarks/eb_alfred_omniverse/isaac_sim/props/fallback/README.md)
+- 全浴室の便器を Grab3D のタンク付きモデルに差し替え、タンクのふたへ配置する。代表シーンで紙ロール・ティッシュ箱と描画メッシュの支持面との差を4.5 mm以内と確認した。同梱の冷蔵庫、電子レンジ、戸棚では、扉が開き閉じた位置に戻ることを確認した。
+- 外部アセットパックを指定せずに、Isaac Sim 5.1.0（GPU 2、256×256、シード0）で公式全300試行を再生した。全試行で初期配置の全オブジェクトに描画アセットが割り当てられた。初期 GC、行動応答、途中採点、終了理由は公式 AI2-THOR と一致し、SR 99.67%、GC 99.83%。ユニットテスト48件が通過し、全73フロアの RGB を保存した。[試行別の使用アセット、RGB、比較結果](benchmarks/eb_alfred_omniverse/results/bundled-asset-audit/)

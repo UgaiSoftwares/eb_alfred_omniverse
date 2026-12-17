@@ -10,7 +10,22 @@ import subprocess
 import sys
 
 
-def replay(env, task, split, actions_path, output):
+def placement_snapshot(metadata, object_id):
+    objects = {obj["objectId"]: obj for obj in metadata["objects"]}
+    placed = objects.get(object_id)
+    if placed is None:
+        return None
+    ids = [object_id, *(placed.get("parentReceptacles") or [])]
+    return {
+        key: {field: objects[key].get(field) for field in (
+            "objectType", "parentReceptacles", "position", "rotation",
+            "axisAlignedBoundingBox", "objectOrientedBoundingBox",
+        )}
+        for key in ids if key in objects
+    }
+
+
+def replay(env, task, split, actions_path, output, placement_metadata=False):
     actions = json.loads(actions_path.read_text(encoding="utf-8"))
     env.reset()
     met, total = env.env.get_goal_conditions_met()
@@ -30,6 +45,9 @@ def replay(env, task, split, actions_path, output):
         "termination_reason": "agent_stopped",
     }
     for action in actions:
+        held = []
+        if placement_metadata:
+            held = env.env.last_event.metadata.get("inventoryObjects", [])
         _, _, done, info = env.step(action)
         result["actions"].append({
             "action_description": info["action_description"],
@@ -38,6 +56,10 @@ def replay(env, task, split, actions_path, output):
             "sr": info["task_success"],
             "gc": info["task_progress"],
         })
+        if placement_metadata and held and info["action_description"].startswith(("put down ", "drop ")):
+            metadata = env.env.last_event.metadata
+            result["actions"][-1]["placement"] = placement_snapshot(metadata, held[0]["objectId"])
+            result["actions"][-1]["simulator_error"] = metadata.get("errorMessage")
         if done:
             if info["task_success"]:
                 result["termination_reason"] = "success"
@@ -52,7 +74,7 @@ def replay(env, task, split, actions_path, output):
     output.write_text(json.dumps(result, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
 
 
-def replay_suite(output, resolution, jobs):
+def replay_suite(output, resolution, jobs, placement_metadata=False):
     script = Path(__file__).resolve()
     configs = script.parents[1] / "configs"
     manifest = json.loads((configs / "compatibility_suite.json").read_text(encoding="utf-8"))
@@ -66,6 +88,7 @@ def replay_suite(output, resolution, jobs):
             sys.executable, str(script), "--split", split, "--index", str(index),
             "--actions", str(configs / entry["replay"]), "--output", str(destination),
             "--resolution", str(resolution),
+            *(["--placement-metadata"] if placement_metadata else []),
         ], check=True)
         task = json.loads(destination.read_text(encoding="utf-8"))["task"]
         if (task["task"], task["repeat_idx"]) != (entry["task"], entry["repeat_idx"]):
@@ -85,13 +108,15 @@ def main():
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--resolution", type=int, default=500)
     parser.add_argument("--jobs", type=int, default=1, help="Concurrent reference replays in suite mode")
+    parser.add_argument("--placement-metadata", action="store_true",
+                        help="Record AI2-THOR poses and bounds after placement attempts")
     args = parser.parse_args()
     if args.jobs < 1 or (args.jobs != 1 and not args.compatibility_suite):
         parser.error("--jobs must be positive and values above one require --compatibility-suite")
     if args.compatibility_suite:
         if any(item is not None for item in (args.split, args.index, args.actions)):
             parser.error("--compatibility-suite supplies split, index, and actions")
-        replay_suite(args.output, args.resolution, args.jobs)
+        replay_suite(args.output, args.resolution, args.jobs, args.placement_metadata)
         return
     elif args.actions is None:
         parser.error("--actions is required for a single replay")
@@ -103,7 +128,7 @@ def main():
     index = args.index if args.index is not None else 0
     with closing(reference.EBAlfEnv(eval_set=split, selected_indexes=[index],
                                    resolution=args.resolution)) as env:
-        replay(env, env.dataset[0], split, args.actions, args.output)
+        replay(env, env.dataset[0], split, args.actions, args.output, args.placement_metadata)
 
 
 if __name__ == "__main__":

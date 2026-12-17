@@ -1,6 +1,6 @@
 {
   "version": "bedroom-1",
-  "floor_plans": ["FloorPlan302", "FloorPlan303", "FloorPlan304", "FloorPlan309", "FloorPlan310", "FloorPlan311", "FloorPlan313", "FloorPlan316", "FloorPlan324", "FloorPlan326", "FloorPlan327", "FloorPlan329"],
+  "floor_plans": ["FloorPlan302", "FloorPlan303", "FloorPlan304", "FloorPlan309", "FloorPlan310", "FloorPlan311", "FloorPlan313", "FloorPlan316", "FloorPlan323", "FloorPlan324", "FloorPlan326", "FloorPlan327", "FloorPlan329"],
   "eye": [-1.55, 0.18, 1.45],
   "look": [0.65, 0.12, 0.83],
   "objects": [
@@ -9,6 +9,14 @@
     {"object_id":"nightstand","category":"SideTable","position":[0.74,0.15,0.29],"size":[0.42,0.43,0.58],"color":[0.52,0.33,0.19],"receptacle":true}
   ],
   "floor_overrides": {
+    "FloorPlan323": {
+      "objects": [
+        {"object_id":"dresser","category":"Dresser","position":[0.73,-1.84,0.40],"size":[0.47,0.61,0.80],"color":[0.44,0.34,0.26],"receptacle":true},
+        {"object_id":"safe","category":"Safe","position":[0.73,-1.94,0.95],"parent":"dresser","size":[0.34,0.42,0.3],"color":[0.29,0.32,0.34],"openable":true,"receptacle":true,"placement_z_offset":-0.045},
+        {"object_id":"credit_card_first","category":"CreditCard","position":[0.67,-0.73,0.841],"size":[0.086,0.054,0.002],"color":[0.24,0.39,0.59],"parent":"desk","pickupable":true},
+        {"object_id":"credit_card_dresser","category":"CreditCard","reference_index":3,"position":[0.66,-1.65,0.801],"size":[0.086,0.054,0.002],"color":[0.24,0.39,0.59],"parent":"dresser","pickupable":true}
+      ]
+    },
     "FloorPlan302": {
       "objects": [
         {"object_id":"book","category":"Book","position":[0.61,1.50,0.579],"size":[0.23,0.16,0.038],"color":[0.64,0.30,0.19],"pickupable":true,"parent":"bed"},
@@ -115,6 +123,18 @@
     }
   },
   "variants": {
+    "trial_T20190907_065522_867032": {
+      "objects": [
+        {"object_id":"tennis_racket","category":"TennisRacket","position":[-0.78,-0.62,0.022],"size":[0.69,0.26,0.044],"color":[0.4,0.65,0.72],"pickupable":true},
+        {"object_id":"desk_lamp","category":"DeskLamp","position":[0.77,-1.78,0.99],"size":[0.21,0.21,0.42],"color":[0.35,0.39,0.41],"toggleable":true,"parent":"dresser"}
+      ]
+    },
+    "trial_T20190907_060414_846460": {
+      "objects": [
+        {"object_id":"baseball_bat","category":"BaseballBat","position":[0.68,1.3,0.609],"size":[0.77,0.073,0.067],"color":[0.68,0.47,0.25],"pickupable":true}
+      ],
+      "removed_instances": ["cloth"]
+    },
     "trial_T20190907_150418_457594": {
       "objects": [
         {"object_id":"dresser","category":"Dresser","position":[-0.77,-1.15,0.38],"size":[0.46,0.66,0.76],"color":[0.44,0.34,0.26],"receptacle":true},

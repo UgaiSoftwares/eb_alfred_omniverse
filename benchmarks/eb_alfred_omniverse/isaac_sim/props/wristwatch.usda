@@ -7,53 +7,15 @@
 
 def Xform "Model"
 {
-    def Cube "Wristband"
+    def Xform "Orientation"
     {
-        double size = 1
-        color3f[] primvars:displayColor = [(0.16, 0.13, 0.13)]
-        double3 xformOp:translate = (0, 0, -0.003)
-        float xformOp:rotateZ = 0
-        float3 xformOp:scale = (0.16, 0.031, 0.007)
-        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ", "xformOp:scale"]
-    }
+        float xformOp:rotateX = 90
+        uniform token[] xformOpOrder = ["xformOp:rotateX"]
 
-    def Cylinder "Bezel"
-    {
-        uniform token axis = "Z"
-        double radius = 0.022
-        double height = 0.008
-        color3f[] primvars:displayColor = [(0.62, 0.63, 0.65)]
-        double3 xformOp:translate = (0, 0, 0.002)
-        uniform token[] xformOpOrder = ["xformOp:translate"]
-    }
-
-    def Cylinder "Dial"
-    {
-        uniform token axis = "Z"
-        double radius = 0.019
-        double height = 0.002
-        color3f[] primvars:displayColor = [(0.1, 0.13, 0.16)]
-        double3 xformOp:translate = (0, 0, 0.007)
-        uniform token[] xformOpOrder = ["xformOp:translate"]
-    }
-
-    def Cube "HourHand"
-    {
-        double size = 1
-        color3f[] primvars:displayColor = [(0.82, 0.8, 0.72)]
-        double3 xformOp:translate = (0.003, 0.002, 0.0086)
-        float xformOp:rotateZ = 28
-        float3 xformOp:scale = (0.011, 0.0014, 0.001)
-        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ", "xformOp:scale"]
-    }
-
-    def Cube "MinuteHand"
-    {
-        double size = 1
-        color3f[] primvars:displayColor = [(0.82, 0.8, 0.72)]
-        double3 xformOp:translate = (-0.002, 0.006, 0.0086)
-        float xformOp:rotateZ = 100
-        float3 xformOp:scale = (0.015, 0.0012, 0.001)
-        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ", "xformOp:scale"]
+        def Xform "Wristwatch" (
+            prepend references = @grab3d_wristwatch/wristwatch.usdz@
+        )
+        {
+        }
     }
 }
