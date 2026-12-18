@@ -363,3 +363,8 @@
 ## 2026-12-18 READMEのキッチンRGB更新
 
 - 最新の室内・収納配置を適用したFloorPlan28（`trial_T20190906_195919_700947`）をIsaac Sim 5.1.0、GPU 2、768×768 RGBで描画し、READMEの `kitchen_rgb.png` を更新した。撮影位置 `(-1.57, 1.83, 1.72)`、注視点 `(0.62, -0.25, 0.90)`、画角72度の室内確認用視点を使用した。
+
+## 2026-12-18 GPT-6-luna base 50試行の再評価
+
+- 最新の出入口0.8m以下・収納先修正版を、`embodiedbench.main env=eb-alf-omniverse model_name=gpt-6-luna exp_name=baseline eval_sets=[base]` から、公式base 50試行、GPU 2、Isaac Sim 5.1.0、500×500 RGB、seed 0、few-shot 10件で実行した。前回と同じ50件のタスクIDであることを確認した。
+- SR=82.00%（41/50）、GC=86.33%、平均行動数9.30、システム例外0件。終了理由は成功41件、モデル終了8件、行動上限1件。前回のSR88.00%、GC90.67%からそれぞれ6.00、4.34ポイント低下した。モデル評価は1回の実行結果であり、固定参照行動の互換性照合とは区別する。[集計](benchmarks/eb_alfred_omniverse/results/embodiedbench/gpt-6-luna-base50-latest-jV4v4pqV/summary.json)・[試行ログ](benchmarks/eb_alfred_omniverse/results/embodiedbench/gpt-6-luna-base50-latest-jV4v4pqV/episodes.jsonl)・[モデル計画](benchmarks/eb_alfred_omniverse/results/embodiedbench/gpt-6-luna-base50-latest-jV4v4pqV/planner.jsonl)
