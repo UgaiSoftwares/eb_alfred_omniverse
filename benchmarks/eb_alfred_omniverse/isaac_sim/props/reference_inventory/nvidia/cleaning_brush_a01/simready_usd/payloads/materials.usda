@@ -1,0 +1,439 @@
+#usda 1.0
+(
+    customLayerData = {
+        dictionary SimReady_Metadata = {
+            dictionary Variants = {
+                dictionary Physics = {
+                    dictionary MuJoCo = {
+                        string activateOption = "Enabled"
+                        string prim = "/RootNode"
+                        string variantSetName = "MuJoCo"
+                    }
+                    dictionary Newton = {
+                        string activateOption = "Enabled"
+                        string prim = "/RootNode"
+                        string variantSetName = "Newton"
+                    }
+                    dictionary PhysX = {
+                        string activateOption = "Enabled"
+                        string prim = "/RootNode"
+                        string variantSetName = "PhysX"
+                    }
+                }
+            }
+            string asset_location = "simready_content\\common_assets\\props_endeavor_kitchen\\cleaning_brush_a01\\simready_physx_usd\\sm_cleaning_brush_a01_01.usd"
+            string asset_type = "prop"
+            string uuid = "48d395a1-c57d-48af-9674-1daa4cb4e7e2"
+            dictionary validation = {
+                string profile = "Robotics-Prop"
+                string profile_version = "3.1.0"
+                dictionary validated_features = {
+                    dictionary "2026-02-20" = {
+                        dictionary FET000_CORE = {
+                            string dependencies = "[]"
+                            bool passed = 1
+                            string version = "0.1.0"
+                        }
+                        dictionary FET001_BASE_NEUTRAL = {
+                            string dependencies = "[]"
+                            string "failing requirements" = "['AA.001']"
+                            bool passed = 0
+                            string version = "0.1.0"
+                        }
+                        dictionary FET003_BASE_NEUTRAL = {
+                            string dependencies = "[]"
+                            bool passed = 1
+                            string version = "0.1.0"
+                        }
+                        dictionary FET003_BASE_PHYSX = {
+                            string dependencies = "[{'FET003_BASE_NEUTRAL': {'version': '0.1.0'}}]"
+                            bool passed = 1
+                            string version = "0.1.0"
+                        }
+                        dictionary FET004_BASE_NEUTRAL = {
+                            string dependencies = "[{'FET003_BASE_NEUTRAL': {'version': '0.1.0'}}]"
+                            string "failing requirements" = "['RB.MB.001']"
+                            bool passed = 0
+                            string version = "0.1.0"
+                        }
+                        dictionary FET004_BASE_PHYSX = {
+                            string dependencies = "[{'FET003_BASE_PHYSX': {'version': '0.1.0'}}, {'FET004_BASE_NEUTRAL': {'version': '0.1.0'}}]"
+                            string "failing requirements" = "['RB.MB.001']"
+                            bool passed = 0
+                            string version = "0.1.0"
+                        }
+                        dictionary FET005_BASE_NEUTRAL = {
+                            string dependencies = "[]"
+                            bool passed = 1
+                            string version = "0.1.0"
+                        }
+                        dictionary FET006_BASE_MDL = {
+                            string dependencies = "[]"
+                            string "failing requirements" = "['VM.MDL.001']"
+                            bool passed = 0
+                            string version = "0.1.0"
+                        }
+                    }
+                }
+            }
+        }
+        string asset_dir = "simready_content/common_assets/props_endeavor_kitchen/cleaning_brush_a01"
+        string asset_name = "cleaning_brush_a01"
+        string asset_type = "prop"
+        string profile = "Prop-Robotics-Neutral"
+        string source_file = "../simready_usd/sm_cleaning_brush_a01_01.usd"
+        string usd_date_generated = "2026-02-20 15:18:55"
+        bool used_dsrs_exporter = 1
+    }
+    metersPerUnit = 1
+    upAxis = "Z"
+)
+
+def Scope "Materials"
+{
+    def Material "m_opaque__plastic__rope_white_a01" (
+        prepend apiSchemas = ["SemanticsLabelsAPI:material"]
+    )
+    {
+        token outputs:displacement (
+            displayGroup = "Outputs"
+        )
+        prepend token outputs:mdl:displacement.connect = </Materials/m_opaque__plastic__rope_white_a01/Shader.outputs:out>
+        prepend token outputs:mdl:surface.connect = </Materials/m_opaque__plastic__rope_white_a01/Shader.outputs:out>
+        prepend token outputs:mdl:volume.connect = </Materials/m_opaque__plastic__rope_white_a01/Shader.outputs:out>
+        token outputs:surface (
+            displayGroup = "Outputs"
+        )
+        token outputs:surface.connect = </Materials/m_opaque__plastic__rope_white_a01/RecoveredPreviewSurface.outputs:surface>
+        token outputs:volume (
+            displayGroup = "Outputs"
+        )
+        token[] semantics:labels:material = ["plastic"]
+
+        def Shader "Shader" (
+            apiSchemas = ["NodeDefAPI"]
+        )
+        {
+            token info:implementationSource = "sourceAsset"
+            asset info:mdl:sourceAsset = @../source_assets/OmniPBR.mdl@
+            token info:mdl:sourceAsset:subIdentifier = "OmniPBR"
+            asset inputs:diffuse_texture = @../Textures/t_plastic_rope_white_a01_tile_alb.png@ (
+                colorSpace = "sRGB"
+            )
+            bool inputs:enable_ORM_texture = 1
+            float inputs:metallic_texture_influence = 1
+            asset inputs:normalmap_texture = @../Textures/t_plastic_rope_white_a01_tile_nor.png@ (
+                colorSpace = "raw"
+            )
+            asset inputs:ORM_texture = @../Textures/t_plastic_rope_white_a01_tile_orm.png@ (
+                colorSpace = "raw"
+            )
+            float inputs:reflection_roughness_texture_influence = 1
+            float2 inputs:texture_scale = (4, 4)
+            token outputs:out (
+                renderType = "material"
+            )
+        }
+
+        def Shader "RecoveredPreviewSurface"
+        {
+            uniform token info:id = "UsdPreviewSurface"
+            color3f inputs:diffuseColor = (0.2, 0.2, 0.2)
+            color3f inputs:diffuseColor.connect = </Materials/m_opaque__plastic__rope_white_a01/RecoveredColor.outputs:rgb>
+            float inputs:metallic = 0
+            float inputs:metallic.connect = </Materials/m_opaque__plastic__rope_white_a01/RecoveredORM.outputs:b>
+            normal3f inputs:normal.connect = </Materials/m_opaque__plastic__rope_white_a01/RecoveredNormal.outputs:rgb>
+            float inputs:occlusion.connect = </Materials/m_opaque__plastic__rope_white_a01/RecoveredORM.outputs:r>
+            float inputs:opacity = 1
+            float inputs:roughness = 0.5
+            float inputs:roughness.connect = </Materials/m_opaque__plastic__rope_white_a01/RecoveredORM.outputs:g>
+            token outputs:surface
+        }
+
+        def Shader "RecoveredUV"
+        {
+            uniform token info:id = "UsdPrimvarReader_float2"
+            token inputs:varname = "st"
+            float2 outputs:result
+        }
+
+        def Shader "RecoveredUVTransform"
+        {
+            uniform token info:id = "UsdTransform2d"
+            float2 inputs:in.connect = </Materials/m_opaque__plastic__rope_white_a01/RecoveredUV.outputs:result>
+            float inputs:rotation = 0
+            float2 inputs:scale = (4, 4)
+            float2 inputs:translation = (0, 0)
+            float2 outputs:result
+        }
+
+        def Shader "RecoveredColor"
+        {
+            uniform token info:id = "UsdUVTexture"
+            asset inputs:file = @../Textures/t_plastic_rope_white_a01_tile_alb.png@
+            float4 inputs:scale = (1, 1, 1, 1)
+            token inputs:sourceColorSpace = "sRGB"
+            float2 inputs:st.connect = </Materials/m_opaque__plastic__rope_white_a01/RecoveredUVTransform.outputs:result>
+            token inputs:wrapS = "repeat"
+            token inputs:wrapT = "repeat"
+            float3 outputs:rgb
+        }
+
+        def Shader "RecoveredORM"
+        {
+            uniform token info:id = "UsdUVTexture"
+            asset inputs:file = @../Textures/t_plastic_rope_white_a01_tile_orm.png@
+            token inputs:sourceColorSpace = "raw"
+            float2 inputs:st.connect = </Materials/m_opaque__plastic__rope_white_a01/RecoveredUVTransform.outputs:result>
+            token inputs:wrapS = "repeat"
+            token inputs:wrapT = "repeat"
+            float outputs:b
+            float outputs:g
+            float outputs:r
+        }
+
+        def Shader "RecoveredNormal"
+        {
+            uniform token info:id = "UsdUVTexture"
+            float4 inputs:bias = (-1, 1, -1, 0)
+            asset inputs:file = @../Textures/t_plastic_rope_white_a01_tile_nor.png@
+            float4 inputs:scale = (2, -2, 2, 1)
+            token inputs:sourceColorSpace = "raw"
+            float2 inputs:st.connect = </Materials/m_opaque__plastic__rope_white_a01/RecoveredUVTransform.outputs:result>
+            token inputs:wrapS = "repeat"
+            token inputs:wrapT = "repeat"
+            float3 outputs:rgb
+        }
+    }
+
+    def Material "m_opaque__plastic__glossy_white_a01" (
+        prepend apiSchemas = ["SemanticsLabelsAPI:material"]
+    )
+    {
+        token outputs:displacement (
+            displayGroup = "Outputs"
+        )
+        prepend token outputs:mdl:displacement.connect = </Materials/m_opaque__plastic__glossy_white_a01/Shader.outputs:out>
+        prepend token outputs:mdl:surface.connect = </Materials/m_opaque__plastic__glossy_white_a01/Shader.outputs:out>
+        prepend token outputs:mdl:volume.connect = </Materials/m_opaque__plastic__glossy_white_a01/Shader.outputs:out>
+        token outputs:surface (
+            displayGroup = "Outputs"
+        )
+        token outputs:surface.connect = </Materials/m_opaque__plastic__glossy_white_a01/RecoveredPreviewSurface.outputs:surface>
+        token outputs:volume (
+            displayGroup = "Outputs"
+        )
+        token[] semantics:labels:material = ["plastic"]
+
+        def Shader "Shader" (
+            apiSchemas = ["NodeDefAPI"]
+        )
+        {
+            token info:implementationSource = "sourceAsset"
+            asset info:mdl:sourceAsset = @../source_assets/OmniPBR.mdl@
+            token info:mdl:sourceAsset:subIdentifier = "OmniPBR"
+            asset inputs:diffuse_texture = @../Textures/t_plastic_glossy_white_a01_tile_alb.png@ (
+                colorSpace = "sRGB"
+            )
+            bool inputs:enable_ORM_texture = 1
+            float inputs:metallic_texture_influence = 1
+            asset inputs:normalmap_texture = @../Textures/t_plastic_glossy_white_a01_tile_nor.png@ (
+                colorSpace = "raw"
+            )
+            asset inputs:ORM_texture = @../Textures/t_plastic_glossy_white_a01_tile_orm.png@ (
+                colorSpace = "raw"
+            )
+            float inputs:reflection_roughness_texture_influence = 1
+            float2 inputs:texture_scale = (3, 3)
+            token outputs:out (
+                renderType = "material"
+            )
+        }
+
+        def Shader "RecoveredPreviewSurface"
+        {
+            uniform token info:id = "UsdPreviewSurface"
+            color3f inputs:diffuseColor = (0.2, 0.2, 0.2)
+            color3f inputs:diffuseColor.connect = </Materials/m_opaque__plastic__glossy_white_a01/RecoveredColor.outputs:rgb>
+            float inputs:metallic = 0
+            float inputs:metallic.connect = </Materials/m_opaque__plastic__glossy_white_a01/RecoveredORM.outputs:b>
+            normal3f inputs:normal.connect = </Materials/m_opaque__plastic__glossy_white_a01/RecoveredNormal.outputs:rgb>
+            float inputs:occlusion.connect = </Materials/m_opaque__plastic__glossy_white_a01/RecoveredORM.outputs:r>
+            float inputs:opacity = 1
+            float inputs:roughness = 0.5
+            float inputs:roughness.connect = </Materials/m_opaque__plastic__glossy_white_a01/RecoveredORM.outputs:g>
+            token outputs:surface
+        }
+
+        def Shader "RecoveredUV"
+        {
+            uniform token info:id = "UsdPrimvarReader_float2"
+            token inputs:varname = "st"
+            float2 outputs:result
+        }
+
+        def Shader "RecoveredUVTransform"
+        {
+            uniform token info:id = "UsdTransform2d"
+            float2 inputs:in.connect = </Materials/m_opaque__plastic__glossy_white_a01/RecoveredUV.outputs:result>
+            float inputs:rotation = 0
+            float2 inputs:scale = (3, 3)
+            float2 inputs:translation = (0, 0)
+            float2 outputs:result
+        }
+
+        def Shader "RecoveredColor"
+        {
+            uniform token info:id = "UsdUVTexture"
+            asset inputs:file = @../Textures/t_plastic_glossy_white_a01_tile_alb.png@
+            float4 inputs:scale = (1, 1, 1, 1)
+            token inputs:sourceColorSpace = "sRGB"
+            float2 inputs:st.connect = </Materials/m_opaque__plastic__glossy_white_a01/RecoveredUVTransform.outputs:result>
+            token inputs:wrapS = "repeat"
+            token inputs:wrapT = "repeat"
+            float3 outputs:rgb
+        }
+
+        def Shader "RecoveredORM"
+        {
+            uniform token info:id = "UsdUVTexture"
+            asset inputs:file = @../Textures/t_plastic_glossy_white_a01_tile_orm.png@
+            token inputs:sourceColorSpace = "raw"
+            float2 inputs:st.connect = </Materials/m_opaque__plastic__glossy_white_a01/RecoveredUVTransform.outputs:result>
+            token inputs:wrapS = "repeat"
+            token inputs:wrapT = "repeat"
+            float outputs:b
+            float outputs:g
+            float outputs:r
+        }
+
+        def Shader "RecoveredNormal"
+        {
+            uniform token info:id = "UsdUVTexture"
+            float4 inputs:bias = (-1, 1, -1, 0)
+            asset inputs:file = @../Textures/t_plastic_glossy_white_a01_tile_nor.png@
+            float4 inputs:scale = (2, -2, 2, 1)
+            token inputs:sourceColorSpace = "raw"
+            float2 inputs:st.connect = </Materials/m_opaque__plastic__glossy_white_a01/RecoveredUVTransform.outputs:result>
+            token inputs:wrapS = "repeat"
+            token inputs:wrapT = "repeat"
+            float3 outputs:rgb
+        }
+    }
+
+    def Material "m_opaque__plastic__blue_a01" (
+        prepend apiSchemas = ["SemanticsLabelsAPI:material"]
+    )
+    {
+        token outputs:displacement (
+            displayGroup = "Outputs"
+        )
+        prepend token outputs:mdl:displacement.connect = </Materials/m_opaque__plastic__blue_a01/Shader.outputs:out>
+        prepend token outputs:mdl:surface.connect = </Materials/m_opaque__plastic__blue_a01/Shader.outputs:out>
+        prepend token outputs:mdl:volume.connect = </Materials/m_opaque__plastic__blue_a01/Shader.outputs:out>
+        token outputs:surface (
+            displayGroup = "Outputs"
+        )
+        token outputs:surface.connect = </Materials/m_opaque__plastic__blue_a01/RecoveredPreviewSurface.outputs:surface>
+        token outputs:volume (
+            displayGroup = "Outputs"
+        )
+        token[] semantics:labels:material = ["plastic"]
+
+        def Shader "Shader" (
+            apiSchemas = ["NodeDefAPI"]
+        )
+        {
+            token info:implementationSource = "sourceAsset"
+            asset info:mdl:sourceAsset = @../source_assets/OmniPBR.mdl@
+            token info:mdl:sourceAsset:subIdentifier = "OmniPBR"
+            asset inputs:diffuse_texture = @../Textures/t_plastic_blue_a01_tile_alb.png@ (
+                colorSpace = "sRGB"
+            )
+            bool inputs:enable_ORM_texture = 1
+            float inputs:metallic_texture_influence = 1
+            asset inputs:normalmap_texture = @../Textures/t_plastic_blue_a01_tile_nor.png@ (
+                colorSpace = "raw"
+            )
+            asset inputs:ORM_texture = @../Textures/t_plastic_blue_a01_tile_orm.png@ (
+                colorSpace = "raw"
+            )
+            float inputs:reflection_roughness_texture_influence = 1
+            float2 inputs:texture_scale = (4, 4)
+            token outputs:out (
+                renderType = "material"
+            )
+        }
+
+        def Shader "RecoveredPreviewSurface"
+        {
+            uniform token info:id = "UsdPreviewSurface"
+            color3f inputs:diffuseColor = (0.2, 0.2, 0.2)
+            color3f inputs:diffuseColor.connect = </Materials/m_opaque__plastic__blue_a01/RecoveredColor.outputs:rgb>
+            float inputs:metallic = 0
+            float inputs:metallic.connect = </Materials/m_opaque__plastic__blue_a01/RecoveredORM.outputs:b>
+            normal3f inputs:normal.connect = </Materials/m_opaque__plastic__blue_a01/RecoveredNormal.outputs:rgb>
+            float inputs:occlusion.connect = </Materials/m_opaque__plastic__blue_a01/RecoveredORM.outputs:r>
+            float inputs:opacity = 1
+            float inputs:roughness = 0.5
+            float inputs:roughness.connect = </Materials/m_opaque__plastic__blue_a01/RecoveredORM.outputs:g>
+            token outputs:surface
+        }
+
+        def Shader "RecoveredUV"
+        {
+            uniform token info:id = "UsdPrimvarReader_float2"
+            token inputs:varname = "st"
+            float2 outputs:result
+        }
+
+        def Shader "RecoveredUVTransform"
+        {
+            uniform token info:id = "UsdTransform2d"
+            float2 inputs:in.connect = </Materials/m_opaque__plastic__blue_a01/RecoveredUV.outputs:result>
+            float inputs:rotation = 0
+            float2 inputs:scale = (4, 4)
+            float2 inputs:translation = (0, 0)
+            float2 outputs:result
+        }
+
+        def Shader "RecoveredColor"
+        {
+            uniform token info:id = "UsdUVTexture"
+            asset inputs:file = @../Textures/t_plastic_blue_a01_tile_alb.png@
+            float4 inputs:scale = (1, 1, 1, 1)
+            token inputs:sourceColorSpace = "sRGB"
+            float2 inputs:st.connect = </Materials/m_opaque__plastic__blue_a01/RecoveredUVTransform.outputs:result>
+            token inputs:wrapS = "repeat"
+            token inputs:wrapT = "repeat"
+            float3 outputs:rgb
+        }
+
+        def Shader "RecoveredORM"
+        {
+            uniform token info:id = "UsdUVTexture"
+            asset inputs:file = @../Textures/t_plastic_blue_a01_tile_orm.png@
+            token inputs:sourceColorSpace = "raw"
+            float2 inputs:st.connect = </Materials/m_opaque__plastic__blue_a01/RecoveredUVTransform.outputs:result>
+            token inputs:wrapS = "repeat"
+            token inputs:wrapT = "repeat"
+            float outputs:b
+            float outputs:g
+            float outputs:r
+        }
+
+        def Shader "RecoveredNormal"
+        {
+            uniform token info:id = "UsdUVTexture"
+            float4 inputs:bias = (-1, 1, -1, 0)
+            asset inputs:file = @../Textures/t_plastic_blue_a01_tile_nor.png@
+            float4 inputs:scale = (2, -2, 2, 1)
+            token inputs:sourceColorSpace = "raw"
+            float2 inputs:st.connect = </Materials/m_opaque__plastic__blue_a01/RecoveredUVTransform.outputs:result>
+            token inputs:wrapS = "repeat"
+            token inputs:wrapT = "repeat"
+            float3 outputs:rgb
+        }
+    }
+}
+

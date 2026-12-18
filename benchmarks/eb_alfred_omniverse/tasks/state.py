@@ -2,7 +2,7 @@
 
 from copy import deepcopy
 from dataclasses import dataclass, field, replace
-from math import atan2, dist, hypot, pi
+from math import atan2, cos, dist, hypot, pi, radians, sin
 
 from .actions import CATEGORIES, GLOBAL_ACTIONS
 
@@ -34,6 +34,27 @@ class ObjectState:
     reference_index: int | None = None
     placement_xy_offset: tuple[float, float] = (0.0, 0.0)
 
+    visual_asset: str | None = None
+    yaw: float = 0.0
+    pitch: float = 0.0
+    placement_capacity: int | None = None
+    placement_inner_size: tuple[float, float] | None = None
+    component_of: str | None = None
+    approach_yaw: float | None = None
+    placement_surfaces: tuple[float, ...] = ()
+    placement_regions: tuple[tuple[float, float, float, float, float], ...] = ()
+
+    @property
+    def proxy_extent(self):
+        """Axis-aligned extent of the rotated collision proxy."""
+        x, y, z = self.size
+        pitch = radians(self.pitch)
+        x, z = (abs(cos(pitch)) * x + abs(sin(pitch)) * z,
+                abs(sin(pitch)) * x + abs(cos(pitch)) * z)
+        yaw = radians(self.yaw)
+        return (abs(cos(yaw)) * x + abs(sin(yaw)) * y,
+                abs(sin(yaw)) * x + abs(cos(yaw)) * y, z)
+
     @property
     def score_category(self):
         return f"{self.category}Sliced" if self.sliced else self.category
@@ -49,6 +70,9 @@ class SceneState:
     put_attempts: dict[str, int] = field(default_factory=dict)
     scene_asset: str = "kitchen.usda"
     scene_version: str = "kitchen-1"
+    room_bounds: tuple[float, float, float, float] | None = None
+    openings: tuple[dict, ...] = ()
+    camera_fov: float = 90.0
 
     def ancestors(self, obj):
         parent = obj.parent
@@ -110,21 +134,141 @@ class SceneState:
                 child.position = tuple(value + delta for value, delta in zip(child.position, offset))
         obj.position = position
 
+    @staticmethod
+    def upright_in(obj, receptacle):
+        return receptacle.category in {"Cup", "Mug"} and obj.category in {
+            "ButterKnife", "Knife", "Fork", "Spoon", "Pen", "Pencil"
+        }
+
+    def clear_placement(self, obj, receptacle, preferred, region=None):
+        """Find the closest available point on the authored support surface."""
+        extent = obj.proxy_extent
+        center = receptacle.position
+        offsets = receptacle.placement_xy_offset
+        # A measured offset identifies a limited support area (e.g. a toilet tank).
+        support_extent = receptacle.proxy_extent
+        if region is not None:
+            dx,dy,width,depth,level = region
+            center = (center[0]+dx,center[1]+dy,center[2]+level)
+            support_extent = (width,depth,support_extent[2])
+            offsets = (0,0)
+        limits = [(support_extent[i] - extent[i]) / 2 for i in range(2)]
+        if any(limit < 0 for limit in limits):
+            return preferred
+        bounds = [(center[i] - limits[i], center[i] + limits[i]) for i in range(2)]
+        for i, offset in enumerate(offsets):
+            if offset:
+                midpoint = center[i] + offset
+                half = support_extent[i] * .12
+                bounds[i] = (max(bounds[i][0], midpoint-half), min(bounds[i][1], midpoint+half))
+        if any(low > high for low, high in bounds):
+            return preferred
+
+        siblings = [(other.position, other.proxy_extent) for other in self.objects.values()
+                    if other.parent == receptacle.object_id and other is not obj
+                    and abs(other.position[2]-preferred[2]) < (other.proxy_extent[2]+extent[2])/2]
+        candidates = []
+        for i, (low, high) in enumerate(bounds):
+            coordinates = [preferred[i], center[i]+offsets[i], low, high]
+            for position, size in siblings:
+                margin = (size[i]+extent[i])/2+.002
+                coordinates.extend((position[i]-margin,position[i]+margin))
+            candidates.append({max(low,min(high,value)) for value in coordinates})
+        for x, y in sorted(((x,y) for x in candidates[0] for y in candidates[1]),
+                           key=lambda p: (round(hypot(p[0]-preferred[0],p[1]-preferred[1]),6),
+                                          (-p[1],p[0]) if region is not None else p)):
+            if all(abs(x-position[0]) >= (extent[0]+size[0])/2-.000001 or
+                   abs(y-position[1]) >= (extent[1]+size[1])/2-.000001
+                   for position,size in siblings):
+                return x,y,preferred[2]
+        # Keep the established successful response for underspecified geometry.
+        return preferred
+
+    def placement_is_free(self, obj, receptacle, position):
+        extent=obj.proxy_extent
+        return not any(
+            other.parent==receptacle.object_id and other is not obj
+            and all(abs(position[i]-other.position[i]) <
+                    (extent[i]+other.proxy_extent[i])/2-1e-6 for i in range(3))
+            for other in self.objects.values()
+        )
+
+    def supported_position(self, obj, receptacle, preferred):
+        """Choose a measured support region or a clear surface position."""
+        if receptacle.placement_regions:
+            extent=obj.proxy_extent
+            for region in receptacle.placement_regions:
+                dx,dy,width,depth,level=region
+                if extent[0]>width or extent[1]>depth:
+                    continue
+                candidate=(preferred[0],preferred[1],
+                           receptacle.position[2]+level+extent[2]/2)
+                position=self.clear_placement(obj,receptacle,candidate,region)
+                if self.placement_is_free(obj,receptacle,position):
+                    return position
+        position=self.clear_placement(obj,receptacle,preferred)
+        if self.placement_is_free(obj,receptacle,position):
+            return position
+        # Flat objects can be supported by another flat object in a drawer.
+        stackable={"Newspaper","Book","CD","CreditCard","Cloth","HandTowel","Towel","Plate"}
+        if obj.category in stackable:
+            extent=obj.proxy_extent
+            for other in self.objects.values():
+                if other.parent!=receptacle.object_id or other is obj or other.category not in stackable:
+                    continue
+                support=other.proxy_extent
+                if extent[0]>support[0]+.025 or extent[1]>support[1]+.025:
+                    continue
+                candidate=(other.position[0],other.position[1],
+                           other.position[2]+(support[2]+extent[2])/2)
+                if (receptacle.openable and candidate[2]+extent[2]/2>
+                        receptacle.position[2]+receptacle.size[2]/2):
+                    continue
+                if self.placement_is_free(obj,receptacle,candidate):
+                    return candidate
+        return position
+
     def release(self, receptacle=None):
         obj = self.objects[self.holding]
+        obj.pitch = 0.0
         if receptacle is None:
             x, y, _ = self.look
             position = (x, y, obj.size[2] / 2)
         else:
             x, y, z = receptacle.position
-            count = sum(other.parent == receptacle.object_id for other in self.objects.values())
-            offset = min(count * obj.size[1], receptacle.size[1] / 3)
+            count = sum(other.parent == receptacle.object_id and other.category == obj.category
+                        for other in self.objects.values())
+            offset = min(count * obj.size[1], receptacle.proxy_extent[1] / 3)
             surface = receptacle.placement_z_offset
             if surface is None:
                 surface = 0 if receptacle.openable else receptacle.size[2] / 2
             height = z + surface
             dx, dy = receptacle.placement_xy_offset
-            position = (x + dx, y + dy + offset, height + obj.size[2] / 2)
+            if self.upright_in(obj, receptacle):
+                # Stand narrow utensils on the measured interior floor.
+                obj.pitch = -90.0
+                position = (x + dx, y + dy + offset, height + obj.size[0] / 2)
+            else:
+                position = (x + dx, y + dy + offset, height + obj.size[2] / 2)
+            position = self.supported_position(obj, receptacle, position)
+            # Select a measured shelf with space above it and no sibling overlap.
+            if receptacle.placement_surfaces:
+                extent = obj.proxy_extent
+                siblings = [other for other in self.objects.values()
+                            if other.parent == receptacle.object_id and other is not obj]
+                levels = sorted(set(receptacle.placement_surfaces))
+                for level in sorted(levels, key=lambda h: abs(h-surface)):
+                    ceiling = min((h for h in levels if h>level+1e-6),
+                                  default=receptacle.size[2]/2)
+                    if extent[2]>ceiling-level+1e-6:
+                        continue
+                    candidate = self.clear_placement(obj,receptacle,
+                        (x+dx,y+dy+offset,z+level+extent[2]/2))
+                    if not any(all(abs(candidate[i]-other.position[i]) <
+                                   (extent[i]+other.proxy_extent[i])/2-1e-6
+                                   for i in range(3)) for other in siblings):
+                        position = candidate
+                        break
         self.move_object(obj, position)
         obj.parent = receptacle.object_id if receptacle else None
         self.holding = None
@@ -136,7 +280,8 @@ class SceneState:
         if obj.object_id != self.holding:
             x, y, z = obj.position
             approach = max(0.55, obj.size[0] / 2 + 0.25)
-            self.eye = (x - approach, y, 1.45)
+            heading = radians(obj.approach_yaw or 0)
+            self.eye = (x - approach * cos(heading), y - approach * sin(heading), 1.45)
             self.look = (x, y, z)
         self.destination = obj.object_id
         return ""
@@ -200,6 +345,7 @@ class SceneState:
             if state.holding:
                 return state, f"Robot is currently holding {state.objects[state.holding].score_category}"
             obj.parent = None
+            obj.pitch = 0.0
             state.holding = obj.object_id
         elif verb in {"open", "close"}:
             opening = verb == "open"
@@ -209,7 +355,8 @@ class SceneState:
             if obj.slide_on_open:
                 x, y, z = obj.position
                 offset = -obj.slide_on_open if opening else obj.slide_on_open
-                state.move_object(obj, (x + offset, y, z))
+                heading = radians(obj.approach_yaw or 0)
+                state.move_object(obj, (x + offset*cos(heading), y + offset*sin(heading), z))
             if obj.category == "Fridge" and not opening:
                 state.process(obj.object_id, "cooled")
         elif verb in {"turn on", "turn off"}:
@@ -236,8 +383,16 @@ class SceneState:
             return ""
         self.put_attempts[target.object_id] = self.put_attempts.get(target.object_id, 0) + 1
         held = self.objects[self.holding]
-        if (target.receptacle and target.object_id != self.holding
+        footprint = held.size[1:] if self.upright_in(held, target) else held.size[:2]
+        fits = (target.placement_inner_size is None or all(
+            width <= available for width, available in
+            zip(sorted(footprint), sorted(target.placement_inner_size))
+        ))
+        if (target.receptacle and target.object_id != self.holding and fits
                 and held.score_category not in target.blocked_placement_categories
+                and (target.placement_capacity is None or sum(
+                    item.parent == target.object_id for item in self.objects.values()
+                ) < target.placement_capacity)
                 and self.visible(target) and (not target.openable or target.opened)
                 and all(parent.object_id != self.holding for parent in self.ancestors(target))):
             self.release(target)

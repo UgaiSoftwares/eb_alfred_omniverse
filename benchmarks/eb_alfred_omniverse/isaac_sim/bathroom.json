@@ -16,8 +16,8 @@
     },
     "FloorPlan401": {
       "objects": [
-        {"object_id":"shelf","category":"Shelf","position":[0.82,-1.90,0.65],"size":[0.40,0.49,1.30],"color":[0.53,0.54,0.51],"receptacle":true},
-        {"object_id":"cart","category":"Cart","position":[0.72,-0.01,0.42],"size":[0.49,0.57,0.84],"color":[0.66,0.68,0.69],"receptacle":true,"placement_z_offset":0.390},
+        {"object_id":"shelf","category":"Shelf","position":[0.82,-1.90,0.65],"size":[0.40,0.49,1.30],"color":[0.53,0.54,0.51],"receptacle":true,"visual_asset":"props/reference_inventory/BathroomShelfClean.usdc"},
+        {"object_id":"cart","category":"Cart","position":[0.72,-0.01,0.5],"size":[0.49,0.57,1.0],"color":[0.66,0.68,0.69],"receptacle":true,"placement_z_offset":0.464},
         {"object_id":"soap","category":"SoapBar","position":[0.80,-1.91,1.306],"size":[0.078,0.061,0.028],"color":[0.92,0.87,0.73],"pickupable":true,"parent":"shelf"}
       ],
       "placements": {
@@ -74,8 +74,8 @@
     "FloorPlan408": {
       "objects": [
         {"object_id":"bathtub","category":"BathtubBasin","placement_z_offset":-0.19,"position":[-0.76,1.32,0.28],"size":[0.70,1.45,0.56],"color":[0.91,0.92,0.90],"receptacle":true},
-        {"object_id":"towel_rack","category":"HandTowelHolder","position":[0.84,-1.93,1.49],"size":[0.11,0.42,0.07],"color":[0.62,0.66,0.68],"receptacle":true},
-        {"object_id":"hand_towel","category":"HandTowel","position":[0.75,-1.93,1.43],"size":[0.08,0.22,0.28],"color":[0.57,0.70,0.80],"pickupable":true,"parent":"towel_rack"}
+        {"object_id":"towel_rack","category":"HandTowelHolder","position":[1.223,-1.93,1.49],"size":[0.11,0.42,0.07],"color":[0.62,0.66,0.68],"receptacle":true},
+        {"object_id":"hand_towel","category":"HandTowel","position":[1.197,-1.93,1.36],"size":[0.08,0.22,0.28],"color":[0.57,0.70,0.80],"pickupable":true,"parent":"towel_rack"}
       ]
     },
     "FloorPlan409": {
@@ -156,8 +156,8 @@
     "FloorPlan419": {
       "objects": [
         {"object_id":"bathtub","category":"BathtubBasin","placement_z_offset":-0.19,"position":[0.75,1.43,0.28],"size":[0.70,1.45,0.56],"color":[0.91,0.92,0.90],"receptacle":true},
-        {"object_id":"towel_rack","category":"HandTowelHolder","position":[0.84,-0.92,1.18],"size":[0.11,0.42,0.07],"color":[0.64,0.68,0.71],"receptacle":true},
-        {"object_id":"hand_towel","category":"HandTowel","position":[0.75,-0.92,1.12],"size":[0.08,0.22,0.28],"color":[0.57,0.70,0.80],"pickupable":true,"parent":"towel_rack"}
+        {"object_id":"towel_rack","category":"HandTowelHolder","position":[1.223,-0.92,1.18],"size":[0.11,0.42,0.07],"color":[0.64,0.68,0.71],"receptacle":true},
+        {"object_id":"hand_towel","category":"HandTowel","position":[1.197,-0.92,1.05],"size":[0.08,0.22,0.28],"color":[0.57,0.70,0.80],"pickupable":true,"parent":"towel_rack"}
       ],
       "placements": {
         "sink": {"position":[0.68,-1.90,0.83]},

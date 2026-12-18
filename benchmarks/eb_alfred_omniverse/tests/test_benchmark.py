@@ -9,7 +9,10 @@ from ..env.environment import EBAlfredEnv
 from ..evaluator.metrics import aggregate
 from ..evaluator.runner import evaluate
 from ..isaac_sim.backend import IsaacBackend
-from ..isaac_sim.scene import LAYOUTS, load_scene, sink_fixture
+from ..isaac_sim.scene import (LAYOUTS, REFERENCE_ADDITIONS, REFERENCE_COMPLETION, REFERENCE_FINISHED, REFERENCE_REFINEMENTS,
+                              REFERENCE_ENTRANCE_REFINEMENT, REFERENCE_STORAGE_REFINEMENT,
+                              REFERENCE_ENTRANCE_ALIGNMENT,
+                              ROOM_BOUNDS, load_scene, sink_fixture)
 from ..scripts.compare_replays import compare
 from ..scripts.audit_placements import placement_bounds
 from ..scripts.evaluate import SMOKE_ACTIONS, load_compatibility_suite, replay, smoke_task
@@ -30,6 +33,183 @@ class BenchmarkTests(unittest.TestCase):
                         self.assertIsNotNone(backend.visual_reference(category))
                         asset, _ = backend.visual_reference(category)
                         self.assertTrue(asset.is_file(), asset)
+
+    def test_reference_inventory_assets_and_room_bounds_are_available(self):
+        backend = IsaacBackend.__new__(IsaacBackend)
+        backend.central_root = backend.props_root = backend.residential_root = None
+        self.assertEqual(len(REFERENCE_ADDITIONS), 130)
+        self.assertEqual(len(ROOM_BOUNDS), 73)
+        for additions in REFERENCE_ADDITIONS.values():
+            for entry in additions:
+                with self.subTest(category=entry["category"]):
+                    reference = backend.visual_reference(
+                        entry["category"], visual_asset=entry.get("visual_asset"))
+                    self.assertIsNotNone(reference)
+                    self.assertTrue(reference[0].is_file(), reference[0])
+
+    def test_reference_refinement_camera_openings_and_assets(self):
+        backend = IsaacBackend.__new__(IsaacBackend)
+        backend.central_root = backend.props_root = backend.residential_root = None
+        self.assertEqual(len(REFERENCE_REFINEMENTS), 130)
+        self.assertEqual(sum(len(row["openings"]) for row in REFERENCE_REFINEMENTS.values()), 193)
+        for row in REFERENCE_REFINEMENTS.values():
+            self.assertEqual(row["fov"], 60)
+            self.assertGreater(row["eye"][2], 1.4)
+            additions = {obj["object_id"]: obj for obj in row["additions"]}
+            for obj in row["additions"]:
+                if obj.get("component_of"):
+                    self.assertNotEqual(obj["object_id"], obj["component_of"])
+                    continue
+                ref = backend.visual_reference(obj["category"], visual_asset=obj.get("visual_asset"))
+                self.assertIsNotNone(ref, obj["category"])
+                self.assertTrue(ref[0].is_file(), ref[0])
+            for opening in row["openings"]:
+                obj = additions.get(opening["object_id"], row["updates"].get(opening["object_id"]))
+                self.assertIsNotNone(obj)
+                self.assertAlmostEqual(obj["position"][2], opening["center_z"], places=3)
+                self.assertGreater(opening["width"], 0)
+                self.assertGreater(opening["height"], 0)
+
+    def test_reference_completion_preserves_windows_and_measured_entrances(self):
+        backend = IsaacBackend.__new__(IsaacBackend)
+        backend.central_root = backend.props_root = backend.residential_root = None
+        self.assertEqual(set(REFERENCE_COMPLETION), set(REFERENCE_REFINEMENTS))
+        entrances = windows = 0
+        for row in REFERENCE_COMPLETION.values():
+            additions = {obj["object_id"]: obj for obj in row["additions"]}
+            for obj in additions.values():
+                if obj.get("component_of"):
+                    self.assertNotEqual(obj["object_id"], obj["component_of"])
+                    continue
+                ref = backend.visual_reference(obj["category"], visual_asset=obj.get("visual_asset"))
+                self.assertIsNotNone(ref, obj["category"])
+                self.assertTrue(ref[0].is_file(), ref[0])
+            for opening in row["openings"]:
+                if not opening.get("is_entrance"):
+                    windows += 1
+                    continue
+                entrances += 1
+                self.assertAlmostEqual(opening["center_z"], opening["height"] / 2, places=4)
+                self.assertEqual(len(opening["source"]["center"]), 3)
+                self.assertEqual(len(opening["source_mapped_xy"]), 2)
+                self.assertGreaterEqual(opening["projection_gap_m"], 0)
+                if "object_id" in opening:
+                    self.assertEqual(additions[opening["object_id"]]["category"], "Doorway")
+        self.assertEqual(windows, 193)
+        self.assertEqual(entrances, 174)
+
+    def test_finished_layouts_have_assets_and_registered_entrances(self):
+        backend = IsaacBackend.__new__(IsaacBackend)
+        backend.central_root = backend.props_root = backend.residential_root = None
+        self.assertEqual(set(REFERENCE_FINISHED), set(REFERENCE_COMPLETION))
+        windows = entrances = partitions = additions = 0
+        for row in REFERENCE_FINISHED.values():
+            bounds = row["room_bounds"]
+            self.assertLess(bounds[0], bounds[1])
+            self.assertLess(bounds[2], bounds[3])
+            for obj in row["additions"]:
+                additions += 1
+                ref = backend.visual_reference(obj["category"], visual_asset=obj.get("visual_asset"))
+                self.assertIsNotNone(ref, obj["category"])
+                self.assertTrue(ref[0].is_file(), ref[0])
+            for opening in row["openings"]:
+                if not opening.get("is_entrance"):
+                    windows += 1
+                    continue
+                entrances += 1
+                x, y = opening["mapped_xy"]
+                self.assertTrue(bounds[0] - 1e-6 <= x <= bounds[1] + 1e-6)
+                self.assertTrue(bounds[2] - 1e-6 <= y <= bounds[3] + 1e-6)
+                if partition := opening.get("partition"):
+                    partitions += 1
+                    self.assertIn(partition["axis"], (0, 1))
+                    self.assertLess(partition["low"], opening["along"] - opening["width"] / 2)
+                    self.assertGreater(partition["high"], opening["along"] + opening["width"] / 2)
+                    self.assertAlmostEqual(opening["mapped_xy"][partition["axis"]], partition["fixed"])
+                else:
+                    index = {"front": 0, "back": 1, "left": 2, "right": 3}[opening["side"]]
+                    self.assertAlmostEqual(opening["mapped_xy"][index // 2], bounds[index])
+        self.assertEqual(additions, 274)
+        self.assertEqual(windows, 193)
+        self.assertEqual(entrances, 174)
+        self.assertEqual(partitions, 48)
+
+    def test_final_entrance_positions_are_within_limit(self):
+        self.assertEqual(len(REFERENCE_ENTRANCE_REFINEMENT), 23)
+        self.assertEqual(len(REFERENCE_ENTRANCE_ALIGNMENT), 61)
+        entrances = windows = 0
+        for key, original in REFERENCE_FINISHED.items():
+            row = REFERENCE_STORAGE_REFINEMENT.get(key, REFERENCE_ENTRANCE_REFINEMENT.get(key, original))
+            previous = row
+            row = REFERENCE_ENTRANCE_ALIGNMENT.get(key, previous)
+            if key in REFERENCE_ENTRANCE_ALIGNMENT:
+                self.assertEqual([o["source_mapped_xy"] for o in previous["openings"] if o.get("is_entrance")],
+                                 [o["source_mapped_xy"] for o in row["openings"] if o.get("is_entrance")])
+                for placement in row["updates"].values():
+                    self.assertTrue(set(placement) <= {"position", "yaw", "approach_yaw"})
+            for opening in row["openings"]:
+                if not opening.get("is_entrance"):
+                    windows += 1
+                    continue
+                entrances += 1
+                self.assertLessEqual(opening["projection_gap_m"], 0.8)
+                x, y = opening["mapped_xy"]
+                sx, sy = opening["source_mapped_xy"]
+                self.assertAlmostEqual(((x - sx) ** 2 + (y - sy) ** 2) ** 0.5,
+                                       opening["projection_gap_m"])
+        self.assertEqual(entrances, 174)
+        self.assertEqual(windows, 193)
+
+    def test_final_storage_matches_source_receptacles(self):
+        backend = IsaacBackend.__new__(IsaacBackend)
+        backend.central_root = backend.props_root = backend.residential_root = None
+        corrected = 0
+        for key, row in REFERENCE_STORAGE_REFINEMENT.items():
+            first = row["source_receptacles"][0]
+            task = replace(smoke_task(), trajectory_id=key, floor_plan=row["floor_plan"],
+                           task_type="pick_and_place_simple", object_target=first["category"],
+                           parent_target=first["source_parents"][0], movable_target="", toggle_target="")
+            state = load_scene(task)
+            for source in row["source_receptacles"]:
+                corrected += 1
+                obj = state.objects[source["object_id"]]
+                self.assertIsNotNone(obj.parent)
+                self.assertIn(state.objects[obj.parent].category, source["source_parents"])
+                if not obj.component_of:
+                    ref = backend.visual_reference(obj.category, visual_asset=obj.visual_asset)
+                    self.assertIsNotNone(ref)
+                    self.assertTrue(ref[0].is_file(), ref[0])
+            for entry in row["additions"]:
+                obj = state.objects[entry["object_id"]]
+                ref = backend.visual_reference(obj.category, visual_asset=obj.visual_asset)
+                self.assertIsNotNone(ref)
+                self.assertTrue(ref[0].is_file(), ref[0])
+        self.assertEqual(corrected, 54)
+
+    def test_floorplan23_cup_rejects_repeated_insertion(self):
+        scene = load_scene(replace(smoke_task(), floor_plan="FloorPlan23",
+                                   object_target="ButterKnife", parent_target="DiningTable"))
+        cup = scene.objects["cup"]
+        first = scene.objects["butter_knife"]
+        second = scene.objects["butter_knife_second"]
+        scene.holding = first.object_id
+        first.parent = None
+        scene.find(cup)
+        placed, error = scene.apply("put", "")
+        self.assertEqual(error, "")
+        self.assertEqual(placed.objects[first.object_id].parent, cup.object_id)
+        self.assertEqual(placed.objects[first.object_id].pitch, -90)
+        placed.holding = second.object_id
+        placed.objects[second.object_id].parent = None
+        placed.find(placed.objects[cup.object_id])
+        rejected, error = placed.apply("put", "")
+        self.assertIn("Putting the object on Cup failed", error)
+        self.assertEqual(rejected.holding, second.object_id)
+        rejected.find(rejected.objects[cup.object_id])
+        dropped, error = rejected.apply("put", "")
+        self.assertIn("The robot dropped the object instead", error)
+        self.assertIsNone(dropped.holding)
+        self.assertEqual(dropped.objects[first.object_id].parent, cup.object_id)
 
     def test_bathroom_placement_centers_on_the_tank_lid(self):
         task = replace(smoke_task(), floor_plan="FloorPlan408", object_target="ToiletPaper",
@@ -118,8 +298,19 @@ class BenchmarkTests(unittest.TestCase):
         backend.central_root = backend.props_root = backend.residential_root = None
         whole, _ = backend.visual_reference("Lettuce")
         sliced, _ = backend.visual_reference("Lettuce", sliced=True)
-        self.assertEqual((whole.name, sliced.name), ("lettuce.usda", "lettuce_leaf.usda"))
+        self.assertEqual((whole.name, sliced.name), ("lettuce.usda", "lettuce_slice.usdc"))
         self.assertTrue(sliced.is_file())
+
+    def test_sliced_food_has_a_distinct_bundled_model(self):
+        backend = IsaacBackend.__new__(IsaacBackend)
+        backend.central_root = backend.props_root = backend.residential_root = None
+        for category in ("Apple", "Bread", "Lettuce", "Tomato", "Potato"):
+            with self.subTest(category=category):
+                whole, _ = backend.visual_reference(category)
+                sliced, _ = backend.visual_reference(category, sliced=True)
+                self.assertNotEqual(whole, sliced)
+                self.assertEqual(sliced.parent.name, "derived_food_slices")
+                self.assertTrue(sliced.is_file())
 
     def test_isaac_rgb_reports_timeout_when_streaming_does_not_finish(self):
         backend = IsaacBackend.__new__(IsaacBackend)
@@ -132,7 +323,7 @@ class BenchmarkTests(unittest.TestCase):
         backend.camera = Mock()
         backend.camera.get_rgb.return_value = frame
 
-        with patch("benchmarks.eb_alfred_omniverse.isaac_sim.backend.monotonic", side_effect=[0, 31]):
+        with patch("benchmarks.eb_alfred_omniverse.isaac_sim.backend.monotonic", side_effect=[0, 121]):
             with self.assertRaisesRegex(RuntimeError, r"kitchen\.usda.*0/3 settled frames"):
                 backend.capture_rgb(settle=True)
         frame.copy.assert_not_called()
@@ -280,7 +471,8 @@ class BenchmarkTests(unittest.TestCase):
         for action in actions[2:]:
             _, _, _, info = env.step(action)
             self.assertTrue(info["last_action_success"], info)
-        heated = [obj for obj in env._state.objects.values() if "heated" in obj.processes]
+        heated = [obj for obj in env._state.objects.values()
+                  if obj.category == "Tomato" and obj.sliced and "heated" in obj.processes]
         self.assertEqual(len(heated), 1)
         self.assertTrue(heated[0].sliced)
         self.assertEqual(heated[0].parent, "counter")
@@ -344,7 +536,9 @@ class BenchmarkTests(unittest.TestCase):
         self.addCleanup(env.close)
         env.reset(task.task_id)
         self.assertIn("open the Cabinet_20", env.language_skill_set)
-        self.assertNotIn("open the Cabinet_2", env.language_skill_set)
+        self.assertEqual(env._state.targets("cabinet_20")[0].object_id, "plate_cabinet")
+        self.assertIn("open the Cabinet_2", env.language_skill_set)
+        self.assertNotEqual(env._state.targets("cabinet_2")[0].object_id, "plate_cabinet")
         actions = json.loads((Path(__file__).parents[1] / "configs/ladle_plate_cabinet_replay.json")
                              .read_text(encoding="utf-8"))
         for action in actions:
@@ -525,6 +719,16 @@ class BenchmarkTests(unittest.TestCase):
             with self.subTest(floor=floor):
                 task = replace(smoke_task(), floor_plan=floor, task_type="pick_and_place_simple",
                                object_target=category, parent_target=goal)
+                if category == "HandTowel":
+                    scene = load_scene(task)
+                    rack = scene.objects["towel_rack"]
+                    towel = scene.objects["hand_towel"]
+                    self.assertAlmostEqual(rack.position[0] + rack.size[0] / 2, 1.278)
+                    self.assertEqual(towel.parent, rack.object_id)
+                    backend = IsaacBackend.__new__(IsaacBackend)
+                    backend.props_root = backend.central_root = backend.residential_root = None
+                    asset, _ = backend.visual_reference("HandTowelHolder")
+                    self.assertEqual(asset.name, "hand_towel_holder_katorlegaz.usda")
                 env = self.run_episode(task, [
                     f"find a {category}", f"pick up the {category}",
                     f"find a {nav_name}", "put down the object in hand",

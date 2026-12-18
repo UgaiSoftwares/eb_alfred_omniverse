@@ -74,19 +74,51 @@ def replay(env, task, split, actions_path, output, placement_metadata=False):
     output.write_text(json.dumps(result, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
 
 
-def replay_suite(output, resolution, jobs, placement_metadata=False):
+def capture_inventory(env, output, resolution):
+    from PIL import Image
+
+    env.reset()
+    metadata = env.env.last_event.metadata
+    fields = ("objectId", "name", "objectType", "position", "rotation",
+              "axisAlignedBoundingBox", "objectOrientedBoundingBox", "parentReceptacles",
+              "receptacleObjectIds", "pickupable", "receptacle", "openable",
+              "toggleable", "visible", "isOpen", "isToggled", "distance", "sliceable")
+    snapshot = {
+        "task": env.dataset[0], "resolution": resolution,
+        "objects": [{key: obj.get(key) for key in fields} for obj in metadata["objects"]],
+        "agent": metadata.get("agent"), "scene_bounds": metadata.get("sceneBounds"),
+        "camera_position": metadata.get("cameraPosition"), "fov": metadata.get("fov"),
+        "reachable": env.env.reachable_positions, "name_to_id": env.name_to_id_dict,
+    }
+    output.parent.mkdir(parents=True, exist_ok=True)
+    pending = output.with_suffix(".tmp")
+    pending.write_text(json.dumps(snapshot, default=lambda value: value.tolist()) + "\n",
+                       encoding="utf-8")
+    pending.replace(output)
+    Image.fromarray(env.env.last_event.frame).save(output.with_suffix(".png"))
+
+
+def replay_suite(output, resolution, jobs, placement_metadata=False, inventory=False):
     script = Path(__file__).resolve()
     configs = script.parents[1] / "configs"
     manifest = json.loads((configs / "compatibility_suite.json").read_text(encoding="utf-8"))
 
+    if inventory:
+        manifest = list({entry["task"]: entry for entry in reversed(manifest)}.values())
+
     def run(entry):
         split, index = entry["split"], entry["index"]
-        destination = output / f"{split}-{index}.json"
+        trajectory = entry["task"].rsplit("/", 1)[-1]
+        destination = output / (f"{trajectory}.json" if inventory else f"{split}-{index}.json")
+        if inventory and destination.is_file():
+            return
         print(f"Replaying {split}[{index}]", flush=True)
         # Each process starts a fresh Unity instance so prior episodes cannot affect the replay.
         subprocess.run([
+            *(["xvfb-run", "--auto-servernum", "-s", "-screen 0 1280x1024x24"] if inventory else []),
             sys.executable, str(script), "--split", split, "--index", str(index),
-            "--actions", str(configs / entry["replay"]), "--output", str(destination),
+            *(["--inventory"] if inventory else ["--actions", str(configs / entry["replay"])]),
+            "--output", str(destination),
             "--resolution", str(resolution),
             *(["--placement-metadata"] if placement_metadata else []),
         ], check=True)
@@ -110,15 +142,17 @@ def main():
     parser.add_argument("--jobs", type=int, default=1, help="Concurrent reference replays in suite mode")
     parser.add_argument("--placement-metadata", action="store_true",
                         help="Record AI2-THOR poses and bounds after placement attempts")
+    parser.add_argument("--inventory", action="store_true",
+                        help="Capture initial metadata and RGB once per trajectory instead of replaying actions")
     args = parser.parse_args()
     if args.jobs < 1 or (args.jobs != 1 and not args.compatibility_suite):
         parser.error("--jobs must be positive and values above one require --compatibility-suite")
     if args.compatibility_suite:
         if any(item is not None for item in (args.split, args.index, args.actions)):
             parser.error("--compatibility-suite supplies split, index, and actions")
-        replay_suite(args.output, args.resolution, args.jobs, args.placement_metadata)
+        replay_suite(args.output, args.resolution, args.jobs, args.placement_metadata, args.inventory)
         return
-    elif args.actions is None:
+    elif args.actions is None and not args.inventory:
         parser.error("--actions is required for a single replay")
 
     from embodiedbench.envs.eb_alfred import EBAlfEnv as reference
@@ -128,7 +162,10 @@ def main():
     index = args.index if args.index is not None else 0
     with closing(reference.EBAlfEnv(eval_set=split, selected_indexes=[index],
                                    resolution=args.resolution)) as env:
-        replay(env, env.dataset[0], split, args.actions, args.output, args.placement_metadata)
+        if args.inventory:
+            capture_inventory(env, args.output, args.resolution)
+        else:
+            replay(env, env.dataset[0], split, args.actions, args.output, args.placement_metadata)
 
 
 if __name__ == "__main__":

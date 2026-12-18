@@ -33,6 +33,16 @@ python3 -m benchmarks.eb_alfred_omniverse.scripts.evaluate \
   --data-root "$EB_DATASET" --output /tmp/eb-alfred-suite-stub
 ```
 
+## EmbodiedBench からの GPT 評価
+
+登録済みの EmbodiedBench 環境から、次のコマンドで移植版の公式300試行を GPT-5.6-luna で評価できます。API の認証情報は実行環境に設定してください。このマシンでは `/home/ugai/OMNI/.env` を読み込んで利用できます。
+
+```bash
+python -m embodiedbench.main env=eb-alf-omniverse model_name=gpt-5.6-luna exp_name=baseline
+```
+
+[登録・実行方法](benchmarks/eb_alfred_omniverse/README.md#embodiedbench-からの-gpt-評価)
+
 ## 検証状況
 
 公式6サブセットの全300試行を、GPU 2 とシード 0 で再生しました。全300試行の初期 GC、行動応答、途中採点、終了理由が公式 AI2-THOR と一致しました。この再生セットでの SR は 99.67%、GC は 99.83% です。シーンの配置、視認判定、接触物理には近似があります。[固定セットの再現手順](benchmarks/eb_alfred_omniverse/README.md#固定互換性セット) · [互換性仕様と既知の差異](benchmarks/eb_alfred_omniverse/docs/benchmark_compatibility.md)

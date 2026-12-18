@@ -1,0 +1,1740 @@
+#usda 1.0
+(
+    customLayerData = {
+        dictionary SimReady_Metadata = {
+            dictionary Variants = {
+                dictionary Physics = {
+                    dictionary MuJoCo = {
+                        string activateOption = "Enabled"
+                        string prim = "/RootNode"
+                        string variantSetName = "MuJoCo"
+                    }
+                    dictionary Newton = {
+                        string activateOption = "Enabled"
+                        string prim = "/RootNode"
+                        string variantSetName = "Newton"
+                    }
+                    dictionary PhysX = {
+                        string activateOption = "Enabled"
+                        string prim = "/RootNode"
+                        string variantSetName = "PhysX"
+                    }
+                }
+            }
+            string asset_location = "Props/grocery_riceWine_bottled_a01/simready_usd/sm_grocery_riceWine_bottled_a01_01.usda"
+            string asset_type = "prop"
+            dictionary validation = {
+                string profile = "Robotics-Prop"
+                string profile_version = "4.0.0"
+            }
+        }
+    }
+    metersPerUnit = 1
+    upAxis = "Z"
+)
+
+def Scope "Materials"
+{
+    def Material "m_trans__glass__riceWine_bottled_a01" (
+        apiSchemas = ["ColorSpaceAPI", "SemanticsLabelsAPI:material"]
+    )
+    {
+        token colorSpace:name = "lin_rec709_scene"
+        string config:mtlx:version = "1.39"
+        custom token[] omni:simready:nonvisual:attributes = ["visually_transparent"]
+        custom token omni:simready:nonvisual:base = "clear_glass"
+        custom token omni:simready:nonvisual:coating = "none"
+        token outputs:displacement (
+            displayGroup = "Outputs"
+        )
+        prepend token outputs:mdl:surface.connect = </Materials/m_trans__glass__riceWine_bottled_a01/OmniGlass_Shader.outputs:out>
+        token outputs:mtlx:surface.connect = </Materials/m_trans__glass__riceWine_bottled_a01/OpenPBR_Shader.outputs:surface>
+        token outputs:surface (
+            displayGroup = "Outputs"
+        )
+        prepend token outputs:surface.connect = </Materials/m_trans__glass__riceWine_bottled_a01/PreviewSurface.outputs:surface>
+        token outputs:volume (
+            displayGroup = "Outputs"
+        )
+        custom int pxr:usd:physics_density = 2500
+        custom double pxr:usd:physics_dynamicFriction = 0.4
+        custom double pxr:usd:physics_fillRatio = 0.9
+        custom double pxr:usd:physics_restitution = 0.05
+        custom double pxr:usd:physics_staticFriction = 0.4
+        custom double pxr:usd:physics_thickness = 0.006
+        custom string pxr:usd:physics_type = "glass"
+        token[] semantics:labels:material = ["clear_glass"]
+
+        def Shader "node_005" (
+            apiSchemas = ["NodeDefAPI"]
+        )
+        {
+            token info:id = "ND_surface"
+            token inputs:bsdf (
+                renderType = "BSDF"
+            )
+            prepend token inputs:bsdf.connect = </Materials/m_trans__glass__riceWine_bottled_a01/NodeGraphs.outputs:bnode__Glass_BSDF_BSDF_out>
+            token outputs:surface
+        }
+
+        def NodeGraph "NodeGraphs"
+        {
+            token outputs:bnode__Glass_BSDF_BSDF_out (
+                renderType = "BSDF"
+            )
+            prepend token outputs:bnode__Glass_BSDF_BSDF_out.connect = </Materials/m_trans__glass__riceWine_bottled_a01/NodeGraphs/bnode__Glass_BSDF_BSDF.outputs:out>
+            float3 outputs:Normal.connect = </Materials/m_trans__glass__riceWine_bottled_a01/NodeGraphs/GlassNormal.outputs:out>
+            float outputs:Roughness.connect = </Materials/m_trans__glass__riceWine_bottled_a01/NodeGraphs/GlassRoughness.outputs:out>
+            color3f outputs:Tint.connect = </Materials/m_trans__glass__riceWine_bottled_a01/NodeGraphs/GlassTint.outputs:out>
+
+            def Shader "node_texcoord" (
+                apiSchemas = ["NodeDefAPI"]
+            )
+            {
+                token info:id = "ND_texcoord_vector2"
+                float2 outputs:out
+            }
+
+            def Shader "bnode__Image_Texture_002_Color" (
+                apiSchemas = ["NodeDefAPI"]
+            )
+            {
+                token info:id = "ND_image_color4"
+                asset inputs:file = @../Textures/t_riceWine_bottled_a01_alb.png@ (
+                    colorSpace = "srgb_texture"
+                )
+                string inputs:filtertype = "linear"
+                prepend float2 inputs:texcoord.connect = </Materials/m_trans__glass__riceWine_bottled_a01/NodeGraphs/node_texcoord.outputs:out>
+                string inputs:uaddressmode = "periodic"
+                string inputs:vaddressmode = "periodic"
+                color4f outputs:out
+            }
+
+            def Shader "node" (
+                apiSchemas = ["NodeDefAPI"]
+            )
+            {
+                token info:id = "ND_convert_color4_color3"
+                prepend color4f inputs:in.connect = </Materials/m_trans__glass__riceWine_bottled_a01/NodeGraphs/bnode__Image_Texture_002_Color.outputs:out>
+                color3f outputs:out
+            }
+
+            def Shader "bnode__Image_Texture_001_Color" (
+                apiSchemas = ["NodeDefAPI"]
+            )
+            {
+                token info:id = "ND_image_color4"
+                asset inputs:file = @../Textures/t_riceWine_bottled_a01_rou.png@ (
+                    colorSpace = "srgb_texture"
+                )
+                string inputs:filtertype = "linear"
+                prepend float2 inputs:texcoord.connect = </Materials/m_trans__glass__riceWine_bottled_a01/NodeGraphs/node_texcoord.outputs:out>
+                string inputs:uaddressmode = "periodic"
+                string inputs:vaddressmode = "periodic"
+                color4f outputs:out
+            }
+
+            def Shader "node_001" (
+                apiSchemas = ["NodeDefAPI"]
+            )
+            {
+                token info:id = "ND_convert_color4_vector4"
+                prepend color4f inputs:in.connect = </Materials/m_trans__glass__riceWine_bottled_a01/NodeGraphs/bnode__Image_Texture_001_Color.outputs:out>
+                float4 outputs:out
+            }
+
+            def Shader "node_002" (
+                apiSchemas = ["NodeDefAPI"]
+            )
+            {
+                token info:id = "ND_convert_vector4_vector3"
+                prepend float4 inputs:in.connect = </Materials/m_trans__glass__riceWine_bottled_a01/NodeGraphs/node_001.outputs:out>
+                float3 outputs:out
+            }
+
+            def Shader "node_003" (
+                apiSchemas = ["NodeDefAPI"]
+            )
+            {
+                token info:id = "ND_convert_vector3_vector2"
+                prepend float3 inputs:in.connect = </Materials/m_trans__glass__riceWine_bottled_a01/NodeGraphs/node_002.outputs:out>
+                float2 outputs:out
+            }
+
+            def Shader "bnode__Image_Texture_Color" (
+                apiSchemas = ["NodeDefAPI"]
+            )
+            {
+                token info:id = "ND_image_vector4"
+                asset inputs:file = @../Textures/t_riceWine_bottled_a01_nor.png@
+                string inputs:filtertype = "linear"
+                prepend float2 inputs:texcoord.connect = </Materials/m_trans__glass__riceWine_bottled_a01/NodeGraphs/node_texcoord.outputs:out>
+                string inputs:uaddressmode = "periodic"
+                string inputs:vaddressmode = "periodic"
+                float4 outputs:out
+            }
+
+            def Shader "node_004" (
+                apiSchemas = ["NodeDefAPI"]
+            )
+            {
+                token info:id = "ND_convert_vector4_vector3"
+                prepend float4 inputs:in.connect = </Materials/m_trans__glass__riceWine_bottled_a01/NodeGraphs/bnode__Image_Texture_Color.outputs:out>
+                float3 outputs:out
+            }
+
+            def Shader "bnode__Glass_BSDF_BSDF" (
+                apiSchemas = ["NodeDefAPI"]
+            )
+            {
+                token info:id = "ND_dielectric_bsdf"
+                float inputs:ior = 1.45
+                prepend float3 inputs:normal.connect = </Materials/m_trans__glass__riceWine_bottled_a01/NodeGraphs/node_004.outputs:out>
+                prepend float2 inputs:roughness.connect = </Materials/m_trans__glass__riceWine_bottled_a01/NodeGraphs/node_003.outputs:out>
+                string inputs:scatter_mode = "RT"
+                float inputs:thinfilm_ior = 1.33
+                float inputs:thinfilm_thickness = 0
+                prepend color3f inputs:tint.connect = </Materials/m_trans__glass__riceWine_bottled_a01/NodeGraphs/node.outputs:out>
+                token outputs:out (
+                    renderType = "BSDF"
+                )
+            }
+
+            def Shader "GlassTint"
+            {
+                uniform token info:id = "ND_image_color3"
+                asset inputs:file = @../Textures/t_riceWine_bottled_a01_alb.png@ (
+                    colorSpace = "srgb_texture"
+                )
+                float2 inputs:texcoord.connect = </Materials/m_trans__glass__riceWine_bottled_a01/NodeGraphs/node_texcoord.outputs:out>
+                color3f outputs:out
+            }
+
+            def Shader "GlassRoughness"
+            {
+                uniform token info:id = "ND_image_float"
+                asset inputs:file = @../Textures/t_riceWine_bottled_a01_rou.png@ (
+                    colorSpace = "raw"
+                )
+                float2 inputs:texcoord.connect = </Materials/m_trans__glass__riceWine_bottled_a01/NodeGraphs/node_texcoord.outputs:out>
+                float outputs:out
+            }
+
+            def Shader "GlassNormalPixels"
+            {
+                uniform token info:id = "ND_image_vector3"
+                asset inputs:file = @../Textures/t_riceWine_bottled_a01_nor.png@ (
+                    colorSpace = "raw"
+                )
+                float2 inputs:texcoord.connect = </Materials/m_trans__glass__riceWine_bottled_a01/NodeGraphs/node_texcoord.outputs:out>
+                float3 outputs:out
+            }
+
+            def Shader "GlassNormal"
+            {
+                uniform token info:id = "ND_normalmap_float"
+                float3 inputs:in.connect = </Materials/m_trans__glass__riceWine_bottled_a01/NodeGraphs/GlassNormalPixels.outputs:out>
+                float3 outputs:out
+            }
+        }
+
+        def Shader "OmniGlass_Shader" (
+            apiSchemas = ["NodeDefAPI"]
+        )
+        {
+            token info:id = "mdl:OmniGlass"
+            token info:implementationSource = "sourceAsset"
+            asset info:mdl:sourceAsset = @./materials/OmniGlass.mdl@
+            token info:mdl:sourceAsset:subIdentifier = "OmniGlass"
+            bool inputs:enable_ORM_texture = 0
+            bool inputs:flip_tangent_u = 0
+            bool inputs:flip_tangent_v = 0
+            asset inputs:glass_color_texture = @../Textures/t_riceWine_bottled_a01_alb.png@ (
+                colorSpace = "sRGB"
+            )
+            float inputs:glass_ior = 1.45
+            asset inputs:normal_map_texture = @../Textures/t_riceWine_bottled_a01_nor.png@ (
+                colorSpace = "raw"
+            )
+            float inputs:reflection_roughness_texture_influence = 1
+            asset inputs:roughness_texture = @../Textures/t_riceWine_bottled_a01_rou.png@ (
+                colorSpace = "raw"
+            )
+            float inputs:roughness_texture_influence = 1
+            token outputs:out
+        }
+
+        def Shader "PreviewSurface" (
+            apiSchemas = ["NodeDefAPI"]
+        )
+        {
+            token info:id = "UsdPreviewSurface"
+            color3f inputs:diffuseColor = (1, 1, 1)
+            float inputs:ior = 1.45
+            float inputs:metallic = 0
+            float inputs:opacity = 0.1
+            float inputs:opacityThreshold = 0
+            float inputs:roughness = 0
+            int inputs:useSpecularWorkflow = 0
+            token outputs:surface
+        }
+
+        def Shader "OpenPBR_Shader"
+        {
+            uniform token info:id = "ND_open_pbr_surface_surfaceshader"
+            color3f inputs:base_color.connect = </Materials/m_trans__glass__riceWine_bottled_a01/NodeGraphs.outputs:Tint>
+            float inputs:base_weight = 1
+            float3 inputs:geometry_normal.connect = </Materials/m_trans__glass__riceWine_bottled_a01/NodeGraphs.outputs:Normal>
+            float inputs:geometry_opacity = 1
+            bool inputs:geometry_thin_walled = 0
+            float inputs:specular_ior = 1.45
+            float inputs:specular_roughness.connect = </Materials/m_trans__glass__riceWine_bottled_a01/NodeGraphs.outputs:Roughness>
+            float inputs:specular_weight = 1
+            color3f inputs:transmission_color.connect = </Materials/m_trans__glass__riceWine_bottled_a01/NodeGraphs.outputs:Tint>
+            float inputs:transmission_weight = 1
+            token outputs:surface
+        }
+    }
+
+    def Material "m_trans__water__riceWine_bottled_a01" (
+        apiSchemas = ["ColorSpaceAPI", "SemanticsLabelsAPI:material"]
+    )
+    {
+        token colorSpace:name = "lin_rec709_scene"
+        string config:mtlx:version = "1.39"
+        custom token[] omni:simready:nonvisual:attributes = ["visually_transparent"]
+        custom token omni:simready:nonvisual:base = "water"
+        custom token omni:simready:nonvisual:coating = "none"
+        token outputs:displacement (
+            displayGroup = "Outputs"
+        )
+        prepend token outputs:mdl:surface.connect = </Materials/m_trans__water__riceWine_bottled_a01/OmniGlass_Shader.outputs:out>
+        token outputs:mtlx:surface.connect = </Materials/m_trans__water__riceWine_bottled_a01/OpenPBR_Shader.outputs:surface>
+        token outputs:surface (
+            displayGroup = "Outputs"
+        )
+        prepend token outputs:surface.connect = </Materials/m_trans__water__riceWine_bottled_a01/PreviewSurface.outputs:surface>
+        token outputs:volume (
+            displayGroup = "Outputs"
+        )
+        custom int pxr:usd:physics_density = 1000
+        custom double pxr:usd:physics_dynamicFriction = 0
+        custom double pxr:usd:physics_fillRatio = 1
+        custom double pxr:usd:physics_restitution = 0
+        custom double pxr:usd:physics_staticFriction = 0
+        custom double pxr:usd:physics_thickness = 0.1
+        custom string pxr:usd:physics_type = "water"
+        token[] semantics:labels:material = ["water"]
+
+        def Shader "node_005" (
+            apiSchemas = ["NodeDefAPI"]
+        )
+        {
+            token info:id = "ND_surface"
+            token inputs:bsdf (
+                renderType = "BSDF"
+            )
+            prepend token inputs:bsdf.connect = </Materials/m_trans__water__riceWine_bottled_a01/NodeGraphs.outputs:bnode__Glass_BSDF_BSDF_out>
+            token outputs:surface
+        }
+
+        def NodeGraph "NodeGraphs"
+        {
+            token outputs:bnode__Glass_BSDF_BSDF_out (
+                renderType = "BSDF"
+            )
+            prepend token outputs:bnode__Glass_BSDF_BSDF_out.connect = </Materials/m_trans__water__riceWine_bottled_a01/NodeGraphs/bnode__Glass_BSDF_BSDF.outputs:out>
+            float3 outputs:Normal.connect = </Materials/m_trans__water__riceWine_bottled_a01/NodeGraphs/GlassNormal.outputs:out>
+            float outputs:Roughness.connect = </Materials/m_trans__water__riceWine_bottled_a01/NodeGraphs/GlassRoughness.outputs:out>
+            color3f outputs:Tint.connect = </Materials/m_trans__water__riceWine_bottled_a01/NodeGraphs/GlassTint.outputs:out>
+
+            def Shader "node_texcoord" (
+                apiSchemas = ["NodeDefAPI"]
+            )
+            {
+                token info:id = "ND_texcoord_vector2"
+                float2 outputs:out
+            }
+
+            def Shader "bnode__Image_Texture_002_Color" (
+                apiSchemas = ["NodeDefAPI"]
+            )
+            {
+                token info:id = "ND_image_color4"
+                asset inputs:file = @../Textures/t_riceWine_bottled_a01_alb.png@ (
+                    colorSpace = "srgb_texture"
+                )
+                string inputs:filtertype = "linear"
+                prepend float2 inputs:texcoord.connect = </Materials/m_trans__water__riceWine_bottled_a01/NodeGraphs/node_texcoord.outputs:out>
+                string inputs:uaddressmode = "periodic"
+                string inputs:vaddressmode = "periodic"
+                color4f outputs:out
+            }
+
+            def Shader "node" (
+                apiSchemas = ["NodeDefAPI"]
+            )
+            {
+                token info:id = "ND_convert_color4_color3"
+                prepend color4f inputs:in.connect = </Materials/m_trans__water__riceWine_bottled_a01/NodeGraphs/bnode__Image_Texture_002_Color.outputs:out>
+                color3f outputs:out
+            }
+
+            def Shader "bnode__Image_Texture_001_Color" (
+                apiSchemas = ["NodeDefAPI"]
+            )
+            {
+                token info:id = "ND_image_color4"
+                asset inputs:file = @../Textures/t_riceWine_bottled_a01_rou.png@ (
+                    colorSpace = "srgb_texture"
+                )
+                string inputs:filtertype = "linear"
+                prepend float2 inputs:texcoord.connect = </Materials/m_trans__water__riceWine_bottled_a01/NodeGraphs/node_texcoord.outputs:out>
+                string inputs:uaddressmode = "periodic"
+                string inputs:vaddressmode = "periodic"
+                color4f outputs:out
+            }
+
+            def Shader "node_001" (
+                apiSchemas = ["NodeDefAPI"]
+            )
+            {
+                token info:id = "ND_convert_color4_vector4"
+                prepend color4f inputs:in.connect = </Materials/m_trans__water__riceWine_bottled_a01/NodeGraphs/bnode__Image_Texture_001_Color.outputs:out>
+                float4 outputs:out
+            }
+
+            def Shader "node_002" (
+                apiSchemas = ["NodeDefAPI"]
+            )
+            {
+                token info:id = "ND_convert_vector4_vector3"
+                prepend float4 inputs:in.connect = </Materials/m_trans__water__riceWine_bottled_a01/NodeGraphs/node_001.outputs:out>
+                float3 outputs:out
+            }
+
+            def Shader "node_003" (
+                apiSchemas = ["NodeDefAPI"]
+            )
+            {
+                token info:id = "ND_convert_vector3_vector2"
+                prepend float3 inputs:in.connect = </Materials/m_trans__water__riceWine_bottled_a01/NodeGraphs/node_002.outputs:out>
+                float2 outputs:out
+            }
+
+            def Shader "bnode__Image_Texture_Color" (
+                apiSchemas = ["NodeDefAPI"]
+            )
+            {
+                token info:id = "ND_image_vector4"
+                asset inputs:file = @../Textures/t_riceWine_bottled_a01_nor.png@
+                string inputs:filtertype = "linear"
+                prepend float2 inputs:texcoord.connect = </Materials/m_trans__water__riceWine_bottled_a01/NodeGraphs/node_texcoord.outputs:out>
+                string inputs:uaddressmode = "periodic"
+                string inputs:vaddressmode = "periodic"
+                float4 outputs:out
+            }
+
+            def Shader "node_004" (
+                apiSchemas = ["NodeDefAPI"]
+            )
+            {
+                token info:id = "ND_convert_vector4_vector3"
+                prepend float4 inputs:in.connect = </Materials/m_trans__water__riceWine_bottled_a01/NodeGraphs/bnode__Image_Texture_Color.outputs:out>
+                float3 outputs:out
+            }
+
+            def Shader "bnode__Glass_BSDF_BSDF" (
+                apiSchemas = ["NodeDefAPI"]
+            )
+            {
+                token info:id = "ND_dielectric_bsdf"
+                float inputs:ior = 2
+                prepend float3 inputs:normal.connect = </Materials/m_trans__water__riceWine_bottled_a01/NodeGraphs/node_004.outputs:out>
+                prepend float2 inputs:roughness.connect = </Materials/m_trans__water__riceWine_bottled_a01/NodeGraphs/node_003.outputs:out>
+                string inputs:scatter_mode = "RT"
+                float inputs:thinfilm_ior = 1.33
+                float inputs:thinfilm_thickness = 0
+                prepend color3f inputs:tint.connect = </Materials/m_trans__water__riceWine_bottled_a01/NodeGraphs/node.outputs:out>
+                token outputs:out (
+                    renderType = "BSDF"
+                )
+            }
+
+            def Shader "GlassTint"
+            {
+                uniform token info:id = "ND_image_color3"
+                asset inputs:file = @../Textures/t_riceWine_bottled_a01_alb.png@ (
+                    colorSpace = "srgb_texture"
+                )
+                float2 inputs:texcoord.connect = </Materials/m_trans__water__riceWine_bottled_a01/NodeGraphs/node_texcoord.outputs:out>
+                color3f outputs:out
+            }
+
+            def Shader "GlassRoughness"
+            {
+                uniform token info:id = "ND_image_float"
+                asset inputs:file = @../Textures/t_riceWine_bottled_a01_rou.png@ (
+                    colorSpace = "raw"
+                )
+                float2 inputs:texcoord.connect = </Materials/m_trans__water__riceWine_bottled_a01/NodeGraphs/node_texcoord.outputs:out>
+                float outputs:out
+            }
+
+            def Shader "GlassNormalPixels"
+            {
+                uniform token info:id = "ND_image_vector3"
+                asset inputs:file = @../Textures/t_riceWine_bottled_a01_nor.png@ (
+                    colorSpace = "raw"
+                )
+                float2 inputs:texcoord.connect = </Materials/m_trans__water__riceWine_bottled_a01/NodeGraphs/node_texcoord.outputs:out>
+                float3 outputs:out
+            }
+
+            def Shader "GlassNormal"
+            {
+                uniform token info:id = "ND_normalmap_float"
+                float3 inputs:in.connect = </Materials/m_trans__water__riceWine_bottled_a01/NodeGraphs/GlassNormalPixels.outputs:out>
+                float3 outputs:out
+            }
+        }
+
+        def Shader "OmniGlass_Shader" (
+            apiSchemas = ["NodeDefAPI"]
+        )
+        {
+            token info:id = "mdl:OmniGlass"
+            token info:implementationSource = "sourceAsset"
+            asset info:mdl:sourceAsset = @./materials/OmniGlass.mdl@
+            token info:mdl:sourceAsset:subIdentifier = "OmniGlass"
+            bool inputs:enable_ORM_texture = 0
+            bool inputs:flip_tangent_u = 0
+            bool inputs:flip_tangent_v = 0
+            asset inputs:glass_color_texture = @../Textures/t_riceWine_bottled_a01_alb.png@ (
+                colorSpace = "sRGB"
+            )
+            float inputs:glass_ior = 2
+            asset inputs:normal_map_texture = @../Textures/t_riceWine_bottled_a01_nor.png@ (
+                colorSpace = "raw"
+            )
+            float inputs:reflection_roughness_texture_influence = 1
+            asset inputs:roughness_texture = @../Textures/t_riceWine_bottled_a01_rou.png@ (
+                colorSpace = "raw"
+            )
+            float inputs:roughness_texture_influence = 1
+            token outputs:out
+        }
+
+        def Shader "PreviewSurface" (
+            apiSchemas = ["NodeDefAPI"]
+        )
+        {
+            token info:id = "UsdPreviewSurface"
+            color3f inputs:diffuseColor = (1, 1, 1)
+            float inputs:ior = 2
+            float inputs:metallic = 0
+            float inputs:opacity = 0.1
+            float inputs:opacityThreshold = 0
+            float inputs:roughness = 0
+            int inputs:useSpecularWorkflow = 0
+            token outputs:surface
+        }
+
+        def Shader "OpenPBR_Shader"
+        {
+            uniform token info:id = "ND_open_pbr_surface_surfaceshader"
+            color3f inputs:base_color.connect = </Materials/m_trans__water__riceWine_bottled_a01/NodeGraphs.outputs:Tint>
+            float inputs:base_weight = 1
+            float3 inputs:geometry_normal.connect = </Materials/m_trans__water__riceWine_bottled_a01/NodeGraphs.outputs:Normal>
+            float inputs:geometry_opacity = 1
+            bool inputs:geometry_thin_walled = 0
+            float inputs:specular_ior = 2
+            float inputs:specular_roughness.connect = </Materials/m_trans__water__riceWine_bottled_a01/NodeGraphs.outputs:Roughness>
+            float inputs:specular_weight = 1
+            color3f inputs:transmission_color.connect = </Materials/m_trans__water__riceWine_bottled_a01/NodeGraphs.outputs:Tint>
+            float inputs:transmission_weight = 1
+            token outputs:surface
+        }
+    }
+
+    def Material "m_opaque__paper__riceWine_bottled_a01" (
+        apiSchemas = ["ColorSpaceAPI", "SemanticsLabelsAPI:material"]
+    )
+    {
+        token colorSpace:name = "lin_rec709_scene"
+        string config:mtlx:version = "1.39"
+        custom token[] omni:simready:nonvisual:attributes = ["none"]
+        custom token omni:simready:nonvisual:base = "paper"
+        custom token omni:simready:nonvisual:coating = "none"
+        token outputs:displacement (
+            displayGroup = "Outputs"
+        )
+        prepend token outputs:mdl:surface.connect = </Materials/m_opaque__paper__riceWine_bottled_a01/OmniPBR_Shader.outputs:out>
+        prepend token outputs:mtlx:surface.connect = </Materials/m_opaque__paper__riceWine_bottled_a01/OpenPBR_Shader.outputs:surface>
+        token outputs:surface (
+            displayGroup = "Outputs"
+        )
+        prepend token outputs:surface.connect = </Materials/m_opaque__paper__riceWine_bottled_a01/Principled_BSDF.outputs:surface>
+        token outputs:volume (
+            displayGroup = "Outputs"
+        )
+        custom bool pbr_needs_sync = 1
+        custom int pxr:usd:physics_density = 900
+        custom double pxr:usd:physics_dynamicFriction = 0.45
+        custom double pxr:usd:physics_fillRatio = 0.3
+        custom double pxr:usd:physics_restitution = 0.12
+        custom double pxr:usd:physics_staticFriction = 0.5
+        custom double pxr:usd:physics_thickness = 0.00125
+        custom string pxr:usd:physics_type = "paper"
+        token[] semantics:labels:material = ["paper"]
+
+        def Shader "Principled_BSDF" (
+            apiSchemas = ["NodeDefAPI"]
+        )
+        {
+            token info:id = "UsdPreviewSurface"
+            float inputs:clearcoat = 0
+            float inputs:clearcoatRoughness = 0.03
+            prepend color3f inputs:diffuseColor.connect = </Materials/m_opaque__paper__riceWine_bottled_a01/Albedo.outputs:rgb>
+            float inputs:ior = 1.5
+            prepend float inputs:metallic.connect = </Materials/m_opaque__paper__riceWine_bottled_a01/ORM.outputs:b>
+            prepend normal3f inputs:normal.connect = </Materials/m_opaque__paper__riceWine_bottled_a01/Normal.outputs:rgb>
+            float inputs:opacity = 1
+            prepend float inputs:roughness.connect = </Materials/m_opaque__paper__riceWine_bottled_a01/ORM.outputs:g>
+            float inputs:specular = 0.5
+            token outputs:surface
+        }
+
+        def Shader "Albedo" (
+            apiSchemas = ["NodeDefAPI", "ColorSpaceAPI"]
+        )
+        {
+            token colorSpace:name = "srgb_rec709_display"
+            token info:id = "UsdUVTexture"
+            asset inputs:file = @../Textures/t_riceWine_bottled_a01_alb.png@
+            token inputs:sourceColorSpace = "sRGB"
+            prepend float2 inputs:st.connect = </Materials/m_opaque__paper__riceWine_bottled_a01/Mapping.outputs:result>
+            token inputs:wrapS = "repeat"
+            token inputs:wrapT = "repeat"
+            float3 outputs:rgb
+        }
+
+        def Shader "Mapping" (
+            apiSchemas = ["NodeDefAPI"]
+        )
+        {
+            token info:id = "UsdTransform2d"
+            prepend float2 inputs:in.connect = </Materials/m_opaque__paper__riceWine_bottled_a01/uvmap.outputs:result>
+            float inputs:rotation = 0
+            float2 inputs:scale = (1, 1)
+            float2 inputs:translation = (0, 0)
+            float2 outputs:result
+        }
+
+        def Shader "uvmap" (
+            apiSchemas = ["NodeDefAPI"]
+        )
+        {
+            token info:id = "UsdPrimvarReader_float2"
+            string inputs:varname = "st"
+            float2 outputs:result
+        }
+
+        def Shader "ORM" (
+            apiSchemas = ["NodeDefAPI", "ColorSpaceAPI"]
+        )
+        {
+            token colorSpace:name = "data"
+            token info:id = "UsdUVTexture"
+            asset inputs:file = @../Textures/t_riceWine_bottled_a01_orm.png@
+            token inputs:sourceColorSpace = "raw"
+            prepend float2 inputs:st.connect = </Materials/m_opaque__paper__riceWine_bottled_a01/Mapping.outputs:result>
+            token inputs:wrapS = "repeat"
+            token inputs:wrapT = "repeat"
+            float outputs:b
+            float outputs:g
+        }
+
+        def Shader "Normal" (
+            apiSchemas = ["NodeDefAPI", "ColorSpaceAPI"]
+        )
+        {
+            token colorSpace:name = "data"
+            token info:id = "UsdUVTexture"
+            float4 inputs:bias = (-1, -1, -1, -1)
+            asset inputs:file = @../Textures/t_riceWine_bottled_a01_nor.png@
+            float4 inputs:scale = (2, 2, 2, 2)
+            token inputs:sourceColorSpace = "raw"
+            prepend float2 inputs:st.connect = </Materials/m_opaque__paper__riceWine_bottled_a01/Mapping.outputs:result>
+            token inputs:wrapS = "repeat"
+            token inputs:wrapT = "repeat"
+            float3 outputs:rgb
+        }
+
+        def NodeGraph "NodeGraphs"
+        {
+            prepend float3 outputs:bnode__Normal_Map_out.connect = </Materials/m_opaque__paper__riceWine_bottled_a01/NodeGraphs/bnode__Normal_Map.outputs:out>
+            prepend float outputs:bnode__Separate_ORM_Blue_out.connect = </Materials/m_opaque__paper__riceWine_bottled_a01/NodeGraphs/bnode__Separate_ORM_Blue.outputs:out>
+            prepend float outputs:bnode__Separate_ORM_Green_out.connect = </Materials/m_opaque__paper__riceWine_bottled_a01/NodeGraphs/bnode__Separate_ORM_Green.outputs:out>
+            prepend color3f outputs:node_006_out.connect = </Materials/m_opaque__paper__riceWine_bottled_a01/NodeGraphs/node_006.outputs:out>
+            prepend float3 outputs:node_024_out.connect = </Materials/m_opaque__paper__riceWine_bottled_a01/NodeGraphs/node_024.outputs:out>
+
+            def Shader "bnode__Texture_Coordinate_UV" (
+                apiSchemas = ["NodeDefAPI"]
+            )
+            {
+                token info:id = "ND_texcoord_vector2"
+                float2 outputs:out
+            }
+
+            def Shader "node" (
+                apiSchemas = ["NodeDefAPI"]
+            )
+            {
+                token info:id = "ND_convert_vector2_vector3"
+                prepend float2 inputs:in.connect = </Materials/m_opaque__paper__riceWine_bottled_a01/NodeGraphs/bnode__Texture_Coordinate_UV.outputs:out>
+                float3 outputs:out
+            }
+
+            def Shader "node_001" (
+                apiSchemas = ["NodeDefAPI"]
+            )
+            {
+                token info:id = "ND_multiply_vector3"
+                prepend float3 inputs:in1.connect = </Materials/m_opaque__paper__riceWine_bottled_a01/NodeGraphs/node.outputs:out>
+                float3 inputs:in2 = (1, 1, 1)
+                float3 outputs:out
+            }
+
+            def Shader "node_002" (
+                apiSchemas = ["NodeDefAPI"]
+            )
+            {
+                token info:id = "ND_rotate3d_vector3"
+                float inputs:amount = 0
+                float3 inputs:axis = (1, 0, 0)
+                prepend float3 inputs:in.connect = </Materials/m_opaque__paper__riceWine_bottled_a01/NodeGraphs/node_001.outputs:out>
+                float3 outputs:out
+            }
+
+            def Shader "node_003" (
+                apiSchemas = ["NodeDefAPI"]
+            )
+            {
+                token info:id = "ND_rotate3d_vector3"
+                float inputs:amount = 0
+                float3 inputs:axis = (0, 1, 0)
+                prepend float3 inputs:in.connect = </Materials/m_opaque__paper__riceWine_bottled_a01/NodeGraphs/node_002.outputs:out>
+                float3 outputs:out
+            }
+
+            def Shader "node_004" (
+                apiSchemas = ["NodeDefAPI"]
+            )
+            {
+                token info:id = "ND_rotate3d_vector3"
+                float inputs:amount = 0
+                float3 inputs:axis = (0, 0, 1)
+                prepend float3 inputs:in.connect = </Materials/m_opaque__paper__riceWine_bottled_a01/NodeGraphs/node_003.outputs:out>
+                float3 outputs:out
+            }
+
+            def Shader "bnode__Mapping" (
+                apiSchemas = ["NodeDefAPI"]
+            )
+            {
+                token info:id = "ND_add_vector3"
+                prepend float3 inputs:in1.connect = </Materials/m_opaque__paper__riceWine_bottled_a01/NodeGraphs/node_004.outputs:out>
+                float3 inputs:in2 = (0, 0, 0)
+                float3 outputs:out
+            }
+
+            def Shader "node_005" (
+                apiSchemas = ["NodeDefAPI"]
+            )
+            {
+                token info:id = "ND_convert_vector3_vector2"
+                prepend float3 inputs:in.connect = </Materials/m_opaque__paper__riceWine_bottled_a01/NodeGraphs/bnode__Mapping.outputs:out>
+                float2 outputs:out
+            }
+
+            def Shader "bnode_0_Albedo_Color" (
+                apiSchemas = ["NodeDefAPI"]
+            )
+            {
+                token info:id = "ND_image_color4"
+                asset inputs:file = @../Textures/t_riceWine_bottled_a01_alb.png@ (
+                    colorSpace = "srgb_texture"
+                )
+                string inputs:filtertype = "linear"
+                prepend float2 inputs:texcoord.connect = </Materials/m_opaque__paper__riceWine_bottled_a01/NodeGraphs/node_005.outputs:out>
+                string inputs:uaddressmode = "periodic"
+                string inputs:vaddressmode = "periodic"
+                color4f outputs:out
+            }
+
+            def Shader "node_006" (
+                apiSchemas = ["NodeDefAPI"]
+            )
+            {
+                token info:id = "ND_convert_color4_color3"
+                prepend color4f inputs:in.connect = </Materials/m_opaque__paper__riceWine_bottled_a01/NodeGraphs/bnode_0_Albedo_Color.outputs:out>
+                color3f outputs:out
+            }
+
+            def Shader "node_007" (
+                apiSchemas = ["NodeDefAPI"]
+            )
+            {
+                token info:id = "ND_convert_vector3_vector2"
+                prepend float3 inputs:in.connect = </Materials/m_opaque__paper__riceWine_bottled_a01/NodeGraphs/bnode__Mapping.outputs:out>
+                float2 outputs:out
+            }
+
+            def Shader "bnode__ORM_Color" (
+                apiSchemas = ["NodeDefAPI"]
+            )
+            {
+                token info:id = "ND_image_vector4"
+                asset inputs:file = @../Textures/t_riceWine_bottled_a01_orm.png@
+                string inputs:filtertype = "linear"
+                prepend float2 inputs:texcoord.connect = </Materials/m_opaque__paper__riceWine_bottled_a01/NodeGraphs/node_007.outputs:out>
+                string inputs:uaddressmode = "periodic"
+                string inputs:vaddressmode = "periodic"
+                float4 outputs:out
+            }
+
+            def Shader "node_008" (
+                apiSchemas = ["NodeDefAPI"]
+            )
+            {
+                token info:id = "ND_convert_vector4_vector3"
+                prepend float4 inputs:in.connect = </Materials/m_opaque__paper__riceWine_bottled_a01/NodeGraphs/bnode__ORM_Color.outputs:out>
+                float3 outputs:out
+            }
+
+            def Shader "node_009" (
+                apiSchemas = ["NodeDefAPI"]
+            )
+            {
+                token info:id = "ND_convert_vector3_color3"
+                prepend float3 inputs:in.connect = </Materials/m_opaque__paper__riceWine_bottled_a01/NodeGraphs/node_008.outputs:out>
+                color3f outputs:out
+            }
+
+            def Shader "bnode__Separate_ORM_Blue" (
+                apiSchemas = ["NodeDefAPI"]
+            )
+            {
+                token info:id = "ND_extract_color3"
+                prepend color3f inputs:in.connect = </Materials/m_opaque__paper__riceWine_bottled_a01/NodeGraphs/node_009.outputs:out>
+                int inputs:index = 2
+                float outputs:out
+            }
+
+            def Shader "node_010" (
+                apiSchemas = ["NodeDefAPI"]
+            )
+            {
+                token info:id = "ND_convert_vector4_vector3"
+                prepend float4 inputs:in.connect = </Materials/m_opaque__paper__riceWine_bottled_a01/NodeGraphs/bnode__ORM_Color.outputs:out>
+                float3 outputs:out
+            }
+
+            def Shader "node_011" (
+                apiSchemas = ["NodeDefAPI"]
+            )
+            {
+                token info:id = "ND_convert_vector3_color3"
+                prepend float3 inputs:in.connect = </Materials/m_opaque__paper__riceWine_bottled_a01/NodeGraphs/node_010.outputs:out>
+                color3f outputs:out
+            }
+
+            def Shader "bnode__Separate_ORM_Green" (
+                apiSchemas = ["NodeDefAPI"]
+            )
+            {
+                token info:id = "ND_extract_color3"
+                prepend color3f inputs:in.connect = </Materials/m_opaque__paper__riceWine_bottled_a01/NodeGraphs/node_011.outputs:out>
+                int inputs:index = 1
+                float outputs:out
+            }
+
+            def Shader "node_012" (
+                apiSchemas = ["NodeDefAPI"]
+            )
+            {
+                token info:id = "ND_convert_vector3_vector2"
+                prepend float3 inputs:in.connect = </Materials/m_opaque__paper__riceWine_bottled_a01/NodeGraphs/bnode__Mapping.outputs:out>
+                float2 outputs:out
+            }
+
+            def Shader "bnode__Normal_Color" (
+                apiSchemas = ["NodeDefAPI"]
+            )
+            {
+                token info:id = "ND_image_vector4"
+                asset inputs:file = @../Textures/t_riceWine_bottled_a01_nor.png@
+                string inputs:filtertype = "linear"
+                prepend float2 inputs:texcoord.connect = </Materials/m_opaque__paper__riceWine_bottled_a01/NodeGraphs/node_012.outputs:out>
+                string inputs:uaddressmode = "periodic"
+                string inputs:vaddressmode = "periodic"
+                float4 outputs:out
+            }
+
+            def Shader "node_013" (
+                apiSchemas = ["NodeDefAPI"]
+            )
+            {
+                token info:id = "ND_convert_vector4_vector3"
+                prepend float4 inputs:in.connect = </Materials/m_opaque__paper__riceWine_bottled_a01/NodeGraphs/bnode__Normal_Color.outputs:out>
+                float3 outputs:out
+            }
+
+            def Shader "node_014" (
+                apiSchemas = ["NodeDefAPI"]
+            )
+            {
+                token info:id = "ND_convert_vector3_color3"
+                prepend float3 inputs:in.connect = </Materials/m_opaque__paper__riceWine_bottled_a01/NodeGraphs/node_013.outputs:out>
+                color3f outputs:out
+            }
+
+            def Shader "bnode__Separate_Normal_Red" (
+                apiSchemas = ["NodeDefAPI"]
+            )
+            {
+                token info:id = "ND_extract_color3"
+                prepend color3f inputs:in.connect = </Materials/m_opaque__paper__riceWine_bottled_a01/NodeGraphs/node_014.outputs:out>
+                int inputs:index = 0
+                float outputs:out
+            }
+
+            def Shader "node_015" (
+                apiSchemas = ["NodeDefAPI"]
+            )
+            {
+                token info:id = "ND_convert_vector4_vector3"
+                prepend float4 inputs:in.connect = </Materials/m_opaque__paper__riceWine_bottled_a01/NodeGraphs/bnode__Normal_Color.outputs:out>
+                float3 outputs:out
+            }
+
+            def Shader "node_016" (
+                apiSchemas = ["NodeDefAPI"]
+            )
+            {
+                token info:id = "ND_convert_vector3_color3"
+                prepend float3 inputs:in.connect = </Materials/m_opaque__paper__riceWine_bottled_a01/NodeGraphs/node_015.outputs:out>
+                color3f outputs:out
+            }
+
+            def Shader "bnode__Separate_Normal_Green" (
+                apiSchemas = ["NodeDefAPI"]
+            )
+            {
+                token info:id = "ND_extract_color3"
+                prepend color3f inputs:in.connect = </Materials/m_opaque__paper__riceWine_bottled_a01/NodeGraphs/node_016.outputs:out>
+                int inputs:index = 1
+                float outputs:out
+            }
+
+            def Shader "node_017" (
+                apiSchemas = ["NodeDefAPI"]
+            )
+            {
+                token info:id = "ND_convert_float_color3"
+                prepend float inputs:in.connect = </Materials/m_opaque__paper__riceWine_bottled_a01/NodeGraphs/bnode__Separate_Normal_Green.outputs:out>
+                color3f outputs:out
+            }
+
+            def Shader "node_018" (
+                apiSchemas = ["NodeDefAPI"]
+            )
+            {
+                token info:id = "ND_subtract_color3"
+                color3f inputs:in1 = (1, 1, 1)
+                prepend color3f inputs:in2.connect = </Materials/m_opaque__paper__riceWine_bottled_a01/NodeGraphs/node_017.outputs:out>
+                color3f outputs:out
+            }
+
+            def Shader "bnode__Invert_Green" (
+                apiSchemas = ["NodeDefAPI"]
+            )
+            {
+                token info:id = "ND_mix_color3"
+                prepend color3f inputs:bg.connect = </Materials/m_opaque__paper__riceWine_bottled_a01/NodeGraphs/node_017.outputs:out>
+                prepend color3f inputs:fg.connect = </Materials/m_opaque__paper__riceWine_bottled_a01/NodeGraphs/node_018.outputs:out>
+                float inputs:mix = 1
+                color3f outputs:out
+            }
+
+            def Shader "node_019" (
+                apiSchemas = ["NodeDefAPI"]
+            )
+            {
+                token info:id = "ND_extract_color3"
+                prepend color3f inputs:in.connect = </Materials/m_opaque__paper__riceWine_bottled_a01/NodeGraphs/bnode__Invert_Green.outputs:out>
+                int inputs:index = 0
+                float outputs:out
+            }
+
+            def Shader "node_020" (
+                apiSchemas = ["NodeDefAPI"]
+            )
+            {
+                token info:id = "ND_convert_vector4_vector3"
+                prepend float4 inputs:in.connect = </Materials/m_opaque__paper__riceWine_bottled_a01/NodeGraphs/bnode__Normal_Color.outputs:out>
+                float3 outputs:out
+            }
+
+            def Shader "node_021" (
+                apiSchemas = ["NodeDefAPI"]
+            )
+            {
+                token info:id = "ND_convert_vector3_color3"
+                prepend float3 inputs:in.connect = </Materials/m_opaque__paper__riceWine_bottled_a01/NodeGraphs/node_020.outputs:out>
+                color3f outputs:out
+            }
+
+            def Shader "bnode__Separate_Normal_Blue" (
+                apiSchemas = ["NodeDefAPI"]
+            )
+            {
+                token info:id = "ND_extract_color3"
+                prepend color3f inputs:in.connect = </Materials/m_opaque__paper__riceWine_bottled_a01/NodeGraphs/node_021.outputs:out>
+                int inputs:index = 2
+                float outputs:out
+            }
+
+            def Shader "bnode__Combine_Normal" (
+                apiSchemas = ["NodeDefAPI"]
+            )
+            {
+                token info:id = "ND_combine3_color3"
+                prepend float inputs:in1.connect = </Materials/m_opaque__paper__riceWine_bottled_a01/NodeGraphs/bnode__Separate_Normal_Red.outputs:out>
+                prepend float inputs:in2.connect = </Materials/m_opaque__paper__riceWine_bottled_a01/NodeGraphs/node_019.outputs:out>
+                prepend float inputs:in3.connect = </Materials/m_opaque__paper__riceWine_bottled_a01/NodeGraphs/bnode__Separate_Normal_Blue.outputs:out>
+                color3f outputs:out
+            }
+
+            def Shader "node_022" (
+                apiSchemas = ["NodeDefAPI"]
+            )
+            {
+                token info:id = "ND_convert_color3_vector3"
+                prepend color3f inputs:in.connect = </Materials/m_opaque__paper__riceWine_bottled_a01/NodeGraphs/bnode__Combine_Normal.outputs:out>
+                float3 outputs:out
+            }
+
+            def Shader "bnode__Normal_Map" (
+                apiSchemas = ["NodeDefAPI"]
+            )
+            {
+                token info:id = "ND_normalmap_float"
+                prepend float3 inputs:in.connect = </Materials/m_opaque__paper__riceWine_bottled_a01/NodeGraphs/node_022.outputs:out>
+                float inputs:scale = 1
+                float3 outputs:out
+            }
+
+            def Shader "node_023" (
+                apiSchemas = ["NodeDefAPI"]
+            )
+            {
+                token info:id = "ND_tangent_vector3"
+                string inputs:space = "world"
+                float3 outputs:out
+            }
+
+            def Shader "node_024" (
+                apiSchemas = ["NodeDefAPI"]
+            )
+            {
+                token info:id = "ND_normalize_vector3"
+                prepend float3 inputs:in.connect = </Materials/m_opaque__paper__riceWine_bottled_a01/NodeGraphs/node_023.outputs:out>
+                float3 outputs:out
+            }
+
+            def Shader "node_025" (
+                apiSchemas = ["NodeDefAPI"]
+            )
+            {
+                token info:id = "ND_rotate3d_vector3"
+                float inputs:amount = -90
+                prepend float3 inputs:axis.connect = </Materials/m_opaque__paper__riceWine_bottled_a01/NodeGraphs/bnode__Normal_Map.outputs:out>
+                prepend float3 inputs:in.connect = </Materials/m_opaque__paper__riceWine_bottled_a01/NodeGraphs/node_024.outputs:out>
+                float3 outputs:out
+            }
+
+            def Shader "node_026" (
+                apiSchemas = ["NodeDefAPI"]
+            )
+            {
+                token info:id = "ND_normalize_vector3"
+                prepend float3 inputs:in.connect = </Materials/m_opaque__paper__riceWine_bottled_a01/NodeGraphs/node_025.outputs:out>
+                float3 outputs:out
+            }
+        }
+
+        def Shader "OmniPBR_Shader" (
+            apiSchemas = ["NodeDefAPI"]
+        )
+        {
+            token info:id = "mdl:OmniPBR"
+            token info:implementationSource = "sourceAsset"
+            asset info:mdl:sourceAsset = @./materials/OmniPBR.mdl@
+            token info:mdl:sourceAsset:subIdentifier = "OmniPBR"
+            float inputs:bump_factor = 1
+            asset inputs:diffuse_texture = @../Textures/t_riceWine_bottled_a01_alb.png@ (
+                colorSpace = "sRGB"
+            )
+            color3f inputs:emissive_color = (1, 1, 1)
+            float inputs:emissive_intensity = 0
+            bool inputs:enable_ORM_texture = 1
+            bool inputs:flip_tangent_u = 0
+            bool inputs:flip_tangent_v = 1
+            float inputs:metallic_texture_influence = 1
+            asset inputs:normalmap_texture = @../Textures/t_riceWine_bottled_a01_nor.png@ (
+                colorSpace = "raw"
+            )
+            float inputs:opacity_constant = 1
+            asset inputs:ORM_texture = @../Textures/t_riceWine_bottled_a01_orm.png@ (
+                colorSpace = "raw"
+            )
+            float inputs:reflection_roughness_texture_influence = 1
+            float inputs:specular_level = 0.5
+            float2 inputs:texture_scale = (1, 1)
+            token outputs:out
+        }
+
+        def Shader "OpenPBR_Shader" (
+            apiSchemas = ["NodeDefAPI"]
+        )
+        {
+            token info:id = "ND_open_pbr_surface_surfaceshader"
+            prepend color3f inputs:base_color.connect = </Materials/m_opaque__paper__riceWine_bottled_a01/NodeGraphs.outputs:node_006_out>
+            float inputs:base_diffuse_roughness = 0
+            prepend float inputs:base_metalness.connect = </Materials/m_opaque__paper__riceWine_bottled_a01/NodeGraphs.outputs:bnode__Separate_ORM_Blue_out>
+            float inputs:base_weight = 1
+            color3f inputs:coat_color = (1, 1, 1)
+            float inputs:coat_ior = 1.5
+            float inputs:coat_roughness = 0.03
+            float inputs:coat_weight = 0
+            color3f inputs:emission_color = (1, 1, 1)
+            float inputs:emission_luminance = 0
+            color3f inputs:fuzz_color = (1, 1, 1)
+            float inputs:fuzz_roughness = 0.5
+            float inputs:fuzz_weight = 0
+            prepend float3 inputs:geometry_normal.connect = </Materials/m_opaque__paper__riceWine_bottled_a01/NodeGraphs.outputs:bnode__Normal_Map_out>
+            float inputs:geometry_opacity = 1
+            prepend float3 inputs:geometry_tangent.connect = </Materials/m_opaque__paper__riceWine_bottled_a01/NodeGraphs.outputs:node_024_out>
+            bool inputs:geometry_thin_walled = 0
+            color3f inputs:specular_color = (1, 1, 1)
+            float inputs:specular_ior = 1.5
+            prepend float inputs:specular_roughness.connect = </Materials/m_opaque__paper__riceWine_bottled_a01/NodeGraphs.outputs:bnode__Separate_ORM_Green_out>
+            float inputs:specular_roughness_anisotropy = 0
+            float inputs:specular_weight = 1
+            prepend color3f inputs:subsurface_color.connect = </Materials/m_opaque__paper__riceWine_bottled_a01/NodeGraphs.outputs:node_006_out>
+            float inputs:subsurface_radius = 0.05
+            color3f inputs:subsurface_radius_scale = (1, 0.2, 0.1)
+            float inputs:subsurface_scatter_anisotropy = 0
+            float inputs:subsurface_weight = 0
+            float inputs:thin_film_ior = 1.33
+            float inputs:thin_film_thickness = 0
+            float inputs:thin_film_weight = 0
+            prepend color3f inputs:transmission_color.connect = </Materials/m_opaque__paper__riceWine_bottled_a01/NodeGraphs.outputs:node_006_out>
+            float inputs:transmission_weight = 0
+            token outputs:surface
+        }
+    }
+
+    def Material "m_opaque__metal__riceWine_bottled_a01" (
+        apiSchemas = ["ColorSpaceAPI", "SemanticsLabelsAPI:material"]
+    )
+    {
+        token colorSpace:name = "lin_rec709_scene"
+        string config:mtlx:version = "1.39"
+        custom token[] omni:simready:nonvisual:attributes = ["none"]
+        custom token omni:simready:nonvisual:base = "aluminum"
+        custom token omni:simready:nonvisual:coating = "none"
+        token outputs:displacement (
+            displayGroup = "Outputs"
+        )
+        prepend token outputs:mdl:surface.connect = </Materials/m_opaque__metal__riceWine_bottled_a01/OmniPBR_Shader.outputs:out>
+        prepend token outputs:mtlx:surface.connect = </Materials/m_opaque__metal__riceWine_bottled_a01/OpenPBR_Shader.outputs:surface>
+        token outputs:surface (
+            displayGroup = "Outputs"
+        )
+        prepend token outputs:surface.connect = </Materials/m_opaque__metal__riceWine_bottled_a01/Principled_BSDF.outputs:surface>
+        token outputs:volume (
+            displayGroup = "Outputs"
+        )
+        custom bool pbr_needs_sync = 1
+        custom int pxr:usd:physics_density = 2700
+        custom double pxr:usd:physics_dynamicFriction = 0.47
+        custom double pxr:usd:physics_fillRatio = 0.1
+        custom double pxr:usd:physics_restitution = 0.1
+        custom double pxr:usd:physics_staticFriction = 0.61
+        custom double pxr:usd:physics_thickness = 0.005
+        custom string pxr:usd:physics_type = "aluminum"
+        token[] semantics:labels:material = ["aluminum"]
+
+        def Shader "Principled_BSDF" (
+            apiSchemas = ["NodeDefAPI"]
+        )
+        {
+            token info:id = "UsdPreviewSurface"
+            float inputs:clearcoat = 0
+            float inputs:clearcoatRoughness = 0.03
+            prepend color3f inputs:diffuseColor.connect = </Materials/m_opaque__metal__riceWine_bottled_a01/Albedo.outputs:rgb>
+            float inputs:ior = 1.5
+            prepend float inputs:metallic.connect = </Materials/m_opaque__metal__riceWine_bottled_a01/ORM.outputs:b>
+            prepend normal3f inputs:normal.connect = </Materials/m_opaque__metal__riceWine_bottled_a01/Normal.outputs:rgb>
+            float inputs:opacity = 1
+            prepend float inputs:roughness.connect = </Materials/m_opaque__metal__riceWine_bottled_a01/ORM.outputs:g>
+            float inputs:specular = 0.5
+            token outputs:surface
+        }
+
+        def Shader "Albedo" (
+            apiSchemas = ["NodeDefAPI", "ColorSpaceAPI"]
+        )
+        {
+            token colorSpace:name = "srgb_rec709_display"
+            token info:id = "UsdUVTexture"
+            asset inputs:file = @../Textures/t_riceWine_bottled_a01_alb.png@
+            token inputs:sourceColorSpace = "sRGB"
+            prepend float2 inputs:st.connect = </Materials/m_opaque__metal__riceWine_bottled_a01/Mapping.outputs:result>
+            token inputs:wrapS = "repeat"
+            token inputs:wrapT = "repeat"
+            float3 outputs:rgb
+        }
+
+        def Shader "Mapping" (
+            apiSchemas = ["NodeDefAPI"]
+        )
+        {
+            token info:id = "UsdTransform2d"
+            prepend float2 inputs:in.connect = </Materials/m_opaque__metal__riceWine_bottled_a01/uvmap.outputs:result>
+            float inputs:rotation = 0
+            float2 inputs:scale = (1, 1)
+            float2 inputs:translation = (0, 0)
+            float2 outputs:result
+        }
+
+        def Shader "uvmap" (
+            apiSchemas = ["NodeDefAPI"]
+        )
+        {
+            token info:id = "UsdPrimvarReader_float2"
+            string inputs:varname = "st"
+            float2 outputs:result
+        }
+
+        def Shader "ORM" (
+            apiSchemas = ["NodeDefAPI", "ColorSpaceAPI"]
+        )
+        {
+            token colorSpace:name = "data"
+            token info:id = "UsdUVTexture"
+            asset inputs:file = @../Textures/t_riceWine_bottled_a01_orm.png@
+            token inputs:sourceColorSpace = "raw"
+            prepend float2 inputs:st.connect = </Materials/m_opaque__metal__riceWine_bottled_a01/Mapping.outputs:result>
+            token inputs:wrapS = "repeat"
+            token inputs:wrapT = "repeat"
+            float outputs:b
+            float outputs:g
+        }
+
+        def Shader "Normal" (
+            apiSchemas = ["NodeDefAPI", "ColorSpaceAPI"]
+        )
+        {
+            token colorSpace:name = "data"
+            token info:id = "UsdUVTexture"
+            float4 inputs:bias = (-1, -1, -1, -1)
+            asset inputs:file = @../Textures/t_riceWine_bottled_a01_nor.png@
+            float4 inputs:scale = (2, 2, 2, 2)
+            token inputs:sourceColorSpace = "raw"
+            prepend float2 inputs:st.connect = </Materials/m_opaque__metal__riceWine_bottled_a01/Mapping.outputs:result>
+            token inputs:wrapS = "repeat"
+            token inputs:wrapT = "repeat"
+            float3 outputs:rgb
+        }
+
+        def NodeGraph "NodeGraphs"
+        {
+            prepend float3 outputs:bnode__Normal_Map_out.connect = </Materials/m_opaque__metal__riceWine_bottled_a01/NodeGraphs/bnode__Normal_Map.outputs:out>
+            prepend float outputs:bnode__Separate_ORM_Blue_out.connect = </Materials/m_opaque__metal__riceWine_bottled_a01/NodeGraphs/bnode__Separate_ORM_Blue.outputs:out>
+            prepend float outputs:bnode__Separate_ORM_Green_out.connect = </Materials/m_opaque__metal__riceWine_bottled_a01/NodeGraphs/bnode__Separate_ORM_Green.outputs:out>
+            prepend color3f outputs:node_006_out.connect = </Materials/m_opaque__metal__riceWine_bottled_a01/NodeGraphs/node_006.outputs:out>
+            prepend float3 outputs:node_024_out.connect = </Materials/m_opaque__metal__riceWine_bottled_a01/NodeGraphs/node_024.outputs:out>
+
+            def Shader "bnode__Texture_Coordinate_UV" (
+                apiSchemas = ["NodeDefAPI"]
+            )
+            {
+                token info:id = "ND_texcoord_vector2"
+                float2 outputs:out
+            }
+
+            def Shader "node" (
+                apiSchemas = ["NodeDefAPI"]
+            )
+            {
+                token info:id = "ND_convert_vector2_vector3"
+                prepend float2 inputs:in.connect = </Materials/m_opaque__metal__riceWine_bottled_a01/NodeGraphs/bnode__Texture_Coordinate_UV.outputs:out>
+                float3 outputs:out
+            }
+
+            def Shader "node_001" (
+                apiSchemas = ["NodeDefAPI"]
+            )
+            {
+                token info:id = "ND_multiply_vector3"
+                prepend float3 inputs:in1.connect = </Materials/m_opaque__metal__riceWine_bottled_a01/NodeGraphs/node.outputs:out>
+                float3 inputs:in2 = (1, 1, 1)
+                float3 outputs:out
+            }
+
+            def Shader "node_002" (
+                apiSchemas = ["NodeDefAPI"]
+            )
+            {
+                token info:id = "ND_rotate3d_vector3"
+                float inputs:amount = 0
+                float3 inputs:axis = (1, 0, 0)
+                prepend float3 inputs:in.connect = </Materials/m_opaque__metal__riceWine_bottled_a01/NodeGraphs/node_001.outputs:out>
+                float3 outputs:out
+            }
+
+            def Shader "node_003" (
+                apiSchemas = ["NodeDefAPI"]
+            )
+            {
+                token info:id = "ND_rotate3d_vector3"
+                float inputs:amount = 0
+                float3 inputs:axis = (0, 1, 0)
+                prepend float3 inputs:in.connect = </Materials/m_opaque__metal__riceWine_bottled_a01/NodeGraphs/node_002.outputs:out>
+                float3 outputs:out
+            }
+
+            def Shader "node_004" (
+                apiSchemas = ["NodeDefAPI"]
+            )
+            {
+                token info:id = "ND_rotate3d_vector3"
+                float inputs:amount = 0
+                float3 inputs:axis = (0, 0, 1)
+                prepend float3 inputs:in.connect = </Materials/m_opaque__metal__riceWine_bottled_a01/NodeGraphs/node_003.outputs:out>
+                float3 outputs:out
+            }
+
+            def Shader "bnode__Mapping" (
+                apiSchemas = ["NodeDefAPI"]
+            )
+            {
+                token info:id = "ND_add_vector3"
+                prepend float3 inputs:in1.connect = </Materials/m_opaque__metal__riceWine_bottled_a01/NodeGraphs/node_004.outputs:out>
+                float3 inputs:in2 = (0, 0, 0)
+                float3 outputs:out
+            }
+
+            def Shader "node_005" (
+                apiSchemas = ["NodeDefAPI"]
+            )
+            {
+                token info:id = "ND_convert_vector3_vector2"
+                prepend float3 inputs:in.connect = </Materials/m_opaque__metal__riceWine_bottled_a01/NodeGraphs/bnode__Mapping.outputs:out>
+                float2 outputs:out
+            }
+
+            def Shader "bnode_0_Albedo_Color" (
+                apiSchemas = ["NodeDefAPI"]
+            )
+            {
+                token info:id = "ND_image_color4"
+                asset inputs:file = @../Textures/t_riceWine_bottled_a01_alb.png@ (
+                    colorSpace = "srgb_texture"
+                )
+                string inputs:filtertype = "linear"
+                prepend float2 inputs:texcoord.connect = </Materials/m_opaque__metal__riceWine_bottled_a01/NodeGraphs/node_005.outputs:out>
+                string inputs:uaddressmode = "periodic"
+                string inputs:vaddressmode = "periodic"
+                color4f outputs:out
+            }
+
+            def Shader "node_006" (
+                apiSchemas = ["NodeDefAPI"]
+            )
+            {
+                token info:id = "ND_convert_color4_color3"
+                prepend color4f inputs:in.connect = </Materials/m_opaque__metal__riceWine_bottled_a01/NodeGraphs/bnode_0_Albedo_Color.outputs:out>
+                color3f outputs:out
+            }
+
+            def Shader "node_007" (
+                apiSchemas = ["NodeDefAPI"]
+            )
+            {
+                token info:id = "ND_convert_vector3_vector2"
+                prepend float3 inputs:in.connect = </Materials/m_opaque__metal__riceWine_bottled_a01/NodeGraphs/bnode__Mapping.outputs:out>
+                float2 outputs:out
+            }
+
+            def Shader "bnode__ORM_Color" (
+                apiSchemas = ["NodeDefAPI"]
+            )
+            {
+                token info:id = "ND_image_vector4"
+                asset inputs:file = @../Textures/t_riceWine_bottled_a01_orm.png@
+                string inputs:filtertype = "linear"
+                prepend float2 inputs:texcoord.connect = </Materials/m_opaque__metal__riceWine_bottled_a01/NodeGraphs/node_007.outputs:out>
+                string inputs:uaddressmode = "periodic"
+                string inputs:vaddressmode = "periodic"
+                float4 outputs:out
+            }
+
+            def Shader "node_008" (
+                apiSchemas = ["NodeDefAPI"]
+            )
+            {
+                token info:id = "ND_convert_vector4_vector3"
+                prepend float4 inputs:in.connect = </Materials/m_opaque__metal__riceWine_bottled_a01/NodeGraphs/bnode__ORM_Color.outputs:out>
+                float3 outputs:out
+            }
+
+            def Shader "node_009" (
+                apiSchemas = ["NodeDefAPI"]
+            )
+            {
+                token info:id = "ND_convert_vector3_color3"
+                prepend float3 inputs:in.connect = </Materials/m_opaque__metal__riceWine_bottled_a01/NodeGraphs/node_008.outputs:out>
+                color3f outputs:out
+            }
+
+            def Shader "bnode__Separate_ORM_Blue" (
+                apiSchemas = ["NodeDefAPI"]
+            )
+            {
+                token info:id = "ND_extract_color3"
+                prepend color3f inputs:in.connect = </Materials/m_opaque__metal__riceWine_bottled_a01/NodeGraphs/node_009.outputs:out>
+                int inputs:index = 2
+                float outputs:out
+            }
+
+            def Shader "node_010" (
+                apiSchemas = ["NodeDefAPI"]
+            )
+            {
+                token info:id = "ND_convert_vector4_vector3"
+                prepend float4 inputs:in.connect = </Materials/m_opaque__metal__riceWine_bottled_a01/NodeGraphs/bnode__ORM_Color.outputs:out>
+                float3 outputs:out
+            }
+
+            def Shader "node_011" (
+                apiSchemas = ["NodeDefAPI"]
+            )
+            {
+                token info:id = "ND_convert_vector3_color3"
+                prepend float3 inputs:in.connect = </Materials/m_opaque__metal__riceWine_bottled_a01/NodeGraphs/node_010.outputs:out>
+                color3f outputs:out
+            }
+
+            def Shader "bnode__Separate_ORM_Green" (
+                apiSchemas = ["NodeDefAPI"]
+            )
+            {
+                token info:id = "ND_extract_color3"
+                prepend color3f inputs:in.connect = </Materials/m_opaque__metal__riceWine_bottled_a01/NodeGraphs/node_011.outputs:out>
+                int inputs:index = 1
+                float outputs:out
+            }
+
+            def Shader "node_012" (
+                apiSchemas = ["NodeDefAPI"]
+            )
+            {
+                token info:id = "ND_convert_vector3_vector2"
+                prepend float3 inputs:in.connect = </Materials/m_opaque__metal__riceWine_bottled_a01/NodeGraphs/bnode__Mapping.outputs:out>
+                float2 outputs:out
+            }
+
+            def Shader "bnode__Normal_Color" (
+                apiSchemas = ["NodeDefAPI"]
+            )
+            {
+                token info:id = "ND_image_vector4"
+                asset inputs:file = @../Textures/t_riceWine_bottled_a01_nor.png@
+                string inputs:filtertype = "linear"
+                prepend float2 inputs:texcoord.connect = </Materials/m_opaque__metal__riceWine_bottled_a01/NodeGraphs/node_012.outputs:out>
+                string inputs:uaddressmode = "periodic"
+                string inputs:vaddressmode = "periodic"
+                float4 outputs:out
+            }
+
+            def Shader "node_013" (
+                apiSchemas = ["NodeDefAPI"]
+            )
+            {
+                token info:id = "ND_convert_vector4_vector3"
+                prepend float4 inputs:in.connect = </Materials/m_opaque__metal__riceWine_bottled_a01/NodeGraphs/bnode__Normal_Color.outputs:out>
+                float3 outputs:out
+            }
+
+            def Shader "node_014" (
+                apiSchemas = ["NodeDefAPI"]
+            )
+            {
+                token info:id = "ND_convert_vector3_color3"
+                prepend float3 inputs:in.connect = </Materials/m_opaque__metal__riceWine_bottled_a01/NodeGraphs/node_013.outputs:out>
+                color3f outputs:out
+            }
+
+            def Shader "bnode__Separate_Normal_Red" (
+                apiSchemas = ["NodeDefAPI"]
+            )
+            {
+                token info:id = "ND_extract_color3"
+                prepend color3f inputs:in.connect = </Materials/m_opaque__metal__riceWine_bottled_a01/NodeGraphs/node_014.outputs:out>
+                int inputs:index = 0
+                float outputs:out
+            }
+
+            def Shader "node_015" (
+                apiSchemas = ["NodeDefAPI"]
+            )
+            {
+                token info:id = "ND_convert_vector4_vector3"
+                prepend float4 inputs:in.connect = </Materials/m_opaque__metal__riceWine_bottled_a01/NodeGraphs/bnode__Normal_Color.outputs:out>
+                float3 outputs:out
+            }
+
+            def Shader "node_016" (
+                apiSchemas = ["NodeDefAPI"]
+            )
+            {
+                token info:id = "ND_convert_vector3_color3"
+                prepend float3 inputs:in.connect = </Materials/m_opaque__metal__riceWine_bottled_a01/NodeGraphs/node_015.outputs:out>
+                color3f outputs:out
+            }
+
+            def Shader "bnode__Separate_Normal_Green" (
+                apiSchemas = ["NodeDefAPI"]
+            )
+            {
+                token info:id = "ND_extract_color3"
+                prepend color3f inputs:in.connect = </Materials/m_opaque__metal__riceWine_bottled_a01/NodeGraphs/node_016.outputs:out>
+                int inputs:index = 1
+                float outputs:out
+            }
+
+            def Shader "node_017" (
+                apiSchemas = ["NodeDefAPI"]
+            )
+            {
+                token info:id = "ND_convert_float_color3"
+                prepend float inputs:in.connect = </Materials/m_opaque__metal__riceWine_bottled_a01/NodeGraphs/bnode__Separate_Normal_Green.outputs:out>
+                color3f outputs:out
+            }
+
+            def Shader "node_018" (
+                apiSchemas = ["NodeDefAPI"]
+            )
+            {
+                token info:id = "ND_subtract_color3"
+                color3f inputs:in1 = (1, 1, 1)
+                prepend color3f inputs:in2.connect = </Materials/m_opaque__metal__riceWine_bottled_a01/NodeGraphs/node_017.outputs:out>
+                color3f outputs:out
+            }
+
+            def Shader "bnode__Invert_Green" (
+                apiSchemas = ["NodeDefAPI"]
+            )
+            {
+                token info:id = "ND_mix_color3"
+                prepend color3f inputs:bg.connect = </Materials/m_opaque__metal__riceWine_bottled_a01/NodeGraphs/node_017.outputs:out>
+                prepend color3f inputs:fg.connect = </Materials/m_opaque__metal__riceWine_bottled_a01/NodeGraphs/node_018.outputs:out>
+                float inputs:mix = 1
+                color3f outputs:out
+            }
+
+            def Shader "node_019" (
+                apiSchemas = ["NodeDefAPI"]
+            )
+            {
+                token info:id = "ND_extract_color3"
+                prepend color3f inputs:in.connect = </Materials/m_opaque__metal__riceWine_bottled_a01/NodeGraphs/bnode__Invert_Green.outputs:out>
+                int inputs:index = 0
+                float outputs:out
+            }
+
+            def Shader "node_020" (
+                apiSchemas = ["NodeDefAPI"]
+            )
+            {
+                token info:id = "ND_convert_vector4_vector3"
+                prepend float4 inputs:in.connect = </Materials/m_opaque__metal__riceWine_bottled_a01/NodeGraphs/bnode__Normal_Color.outputs:out>
+                float3 outputs:out
+            }
+
+            def Shader "node_021" (
+                apiSchemas = ["NodeDefAPI"]
+            )
+            {
+                token info:id = "ND_convert_vector3_color3"
+                prepend float3 inputs:in.connect = </Materials/m_opaque__metal__riceWine_bottled_a01/NodeGraphs/node_020.outputs:out>
+                color3f outputs:out
+            }
+
+            def Shader "bnode__Separate_Normal_Blue" (
+                apiSchemas = ["NodeDefAPI"]
+            )
+            {
+                token info:id = "ND_extract_color3"
+                prepend color3f inputs:in.connect = </Materials/m_opaque__metal__riceWine_bottled_a01/NodeGraphs/node_021.outputs:out>
+                int inputs:index = 2
+                float outputs:out
+            }
+
+            def Shader "bnode__Combine_Normal" (
+                apiSchemas = ["NodeDefAPI"]
+            )
+            {
+                token info:id = "ND_combine3_color3"
+                prepend float inputs:in1.connect = </Materials/m_opaque__metal__riceWine_bottled_a01/NodeGraphs/bnode__Separate_Normal_Red.outputs:out>
+                prepend float inputs:in2.connect = </Materials/m_opaque__metal__riceWine_bottled_a01/NodeGraphs/node_019.outputs:out>
+                prepend float inputs:in3.connect = </Materials/m_opaque__metal__riceWine_bottled_a01/NodeGraphs/bnode__Separate_Normal_Blue.outputs:out>
+                color3f outputs:out
+            }
+
+            def Shader "node_022" (
+                apiSchemas = ["NodeDefAPI"]
+            )
+            {
+                token info:id = "ND_convert_color3_vector3"
+                prepend color3f inputs:in.connect = </Materials/m_opaque__metal__riceWine_bottled_a01/NodeGraphs/bnode__Combine_Normal.outputs:out>
+                float3 outputs:out
+            }
+
+            def Shader "bnode__Normal_Map" (
+                apiSchemas = ["NodeDefAPI"]
+            )
+            {
+                token info:id = "ND_normalmap_float"
+                prepend float3 inputs:in.connect = </Materials/m_opaque__metal__riceWine_bottled_a01/NodeGraphs/node_022.outputs:out>
+                float inputs:scale = 1
+                float3 outputs:out
+            }
+
+            def Shader "node_023" (
+                apiSchemas = ["NodeDefAPI"]
+            )
+            {
+                token info:id = "ND_tangent_vector3"
+                string inputs:space = "world"
+                float3 outputs:out
+            }
+
+            def Shader "node_024" (
+                apiSchemas = ["NodeDefAPI"]
+            )
+            {
+                token info:id = "ND_normalize_vector3"
+                prepend float3 inputs:in.connect = </Materials/m_opaque__metal__riceWine_bottled_a01/NodeGraphs/node_023.outputs:out>
+                float3 outputs:out
+            }
+
+            def Shader "node_025" (
+                apiSchemas = ["NodeDefAPI"]
+            )
+            {
+                token info:id = "ND_rotate3d_vector3"
+                float inputs:amount = -90
+                prepend float3 inputs:axis.connect = </Materials/m_opaque__metal__riceWine_bottled_a01/NodeGraphs/bnode__Normal_Map.outputs:out>
+                prepend float3 inputs:in.connect = </Materials/m_opaque__metal__riceWine_bottled_a01/NodeGraphs/node_024.outputs:out>
+                float3 outputs:out
+            }
+
+            def Shader "node_026" (
+                apiSchemas = ["NodeDefAPI"]
+            )
+            {
+                token info:id = "ND_normalize_vector3"
+                prepend float3 inputs:in.connect = </Materials/m_opaque__metal__riceWine_bottled_a01/NodeGraphs/node_025.outputs:out>
+                float3 outputs:out
+            }
+        }
+
+        def Shader "OmniPBR_Shader" (
+            apiSchemas = ["NodeDefAPI"]
+        )
+        {
+            token info:id = "mdl:OmniPBR"
+            token info:implementationSource = "sourceAsset"
+            asset info:mdl:sourceAsset = @./materials/OmniPBR.mdl@
+            token info:mdl:sourceAsset:subIdentifier = "OmniPBR"
+            float inputs:bump_factor = 1
+            asset inputs:diffuse_texture = @../Textures/t_riceWine_bottled_a01_alb.png@ (
+                colorSpace = "sRGB"
+            )
+            color3f inputs:emissive_color = (1, 1, 1)
+            float inputs:emissive_intensity = 0
+            bool inputs:enable_ORM_texture = 1
+            bool inputs:flip_tangent_u = 0
+            bool inputs:flip_tangent_v = 1
+            float inputs:metallic_texture_influence = 1
+            asset inputs:normalmap_texture = @../Textures/t_riceWine_bottled_a01_nor.png@ (
+                colorSpace = "raw"
+            )
+            float inputs:opacity_constant = 1
+            asset inputs:ORM_texture = @../Textures/t_riceWine_bottled_a01_orm.png@ (
+                colorSpace = "raw"
+            )
+            float inputs:reflection_roughness_texture_influence = 1
+            float inputs:specular_level = 0.5
+            float2 inputs:texture_scale = (1, 1)
+            token outputs:out
+        }
+
+        def Shader "OpenPBR_Shader" (
+            apiSchemas = ["NodeDefAPI"]
+        )
+        {
+            token info:id = "ND_open_pbr_surface_surfaceshader"
+            prepend color3f inputs:base_color.connect = </Materials/m_opaque__metal__riceWine_bottled_a01/NodeGraphs.outputs:node_006_out>
+            float inputs:base_diffuse_roughness = 0
+            prepend float inputs:base_metalness.connect = </Materials/m_opaque__metal__riceWine_bottled_a01/NodeGraphs.outputs:bnode__Separate_ORM_Blue_out>
+            float inputs:base_weight = 1
+            color3f inputs:coat_color = (1, 1, 1)
+            float inputs:coat_ior = 1.5
+            float inputs:coat_roughness = 0.03
+            float inputs:coat_weight = 0
+            color3f inputs:emission_color = (1, 1, 1)
+            float inputs:emission_luminance = 0
+            color3f inputs:fuzz_color = (1, 1, 1)
+            float inputs:fuzz_roughness = 0.5
+            float inputs:fuzz_weight = 0
+            prepend float3 inputs:geometry_normal.connect = </Materials/m_opaque__metal__riceWine_bottled_a01/NodeGraphs.outputs:bnode__Normal_Map_out>
+            float inputs:geometry_opacity = 1
+            prepend float3 inputs:geometry_tangent.connect = </Materials/m_opaque__metal__riceWine_bottled_a01/NodeGraphs.outputs:node_024_out>
+            bool inputs:geometry_thin_walled = 0
+            color3f inputs:specular_color = (1, 1, 1)
+            float inputs:specular_ior = 1.5
+            prepend float inputs:specular_roughness.connect = </Materials/m_opaque__metal__riceWine_bottled_a01/NodeGraphs.outputs:bnode__Separate_ORM_Green_out>
+            float inputs:specular_roughness_anisotropy = 0
+            float inputs:specular_weight = 1
+            prepend color3f inputs:subsurface_color.connect = </Materials/m_opaque__metal__riceWine_bottled_a01/NodeGraphs.outputs:node_006_out>
+            float inputs:subsurface_radius = 0.05
+            color3f inputs:subsurface_radius_scale = (1, 0.2, 0.1)
+            float inputs:subsurface_scatter_anisotropy = 0
+            float inputs:subsurface_weight = 0
+            float inputs:thin_film_ior = 1.33
+            float inputs:thin_film_thickness = 0
+            float inputs:thin_film_weight = 0
+            prepend color3f inputs:transmission_color.connect = </Materials/m_opaque__metal__riceWine_bottled_a01/NodeGraphs.outputs:node_006_out>
+            float inputs:transmission_weight = 0
+            token outputs:surface
+        }
+    }
+}
+

@@ -211,6 +211,18 @@ python3 -m benchmarks.eb_alfred_omniverse.scripts.compare_replays \
 
 `isaac_sim/` の `kitchen.usda`、`bathroom.usda`、`living_room.usda`、`bedroom.usda` が室内シェルを定義する。同名の JSON が対応フロア、対象の ID、カテゴリ、配置、サイズ、操作能力を定義する。外観には取得済みの USD アセットを優先し、Isaac Sim で物体ごとに USD prim と衝突形状を生成する。可搬物には 0.2 kg の質量属性を付与する。新規シーンでは公式タスクの初期配置と加工状態を対照実行で調べ、初期状態を更新し、再生列と検証結果を互換性仕様に記録する。
 
+公式130軌跡の初期メタデータから補完した物体は `isaac_sim/reference_additions.json` に、公式到達可能範囲を基にした全73フロアの室内寸法は `isaac_sim/reference_room_bounds.json` に保持する。補完物体には既存の公開モデルを再利用し、収納時の空き位置探索と Cup/Mug の内底の配置を適用する。取得・再生成方法、検証結果、公式環境との残存差は [食材以外の品質改善計画・実施結果](docs/asset_quality_improvement_plan.md#実施結果2026-12-18) に記録した。
+
+追加の `isaac_sim/reference_refinements.json` には、公式の不足個体、独立した収納部、窓開口、公式に対応する初期カメラ姿勢を保存する。描画は既存モデルを再利用し、収納の部品ごとの表示形状も共有する。[追加実装と再生成方法](docs/asset_quality_improvement_plan.md)
+
+`isaac_sim/reference_completion.json` には、公式 Unity シーンから測定した出入口、追加の物体補完、家具と収納物の配置更新を保存する。[物体不足・出入口・重なりの追加改善](docs/asset_quality_improvement_plan.md#物体不足出入口収納物の追加改善)
+
+`isaac_sim/reference_finished.json` は残存不足個体の全補完、測定壁区間からの間仕切り開口、外周壁位置と家具の調整を保持する。[全補完と出入口の干渉解消](docs/asset_quality_improvement_plan.md#残存不足の全補完と出入口の干渉解消)
+
+`isaac_sim/reference_entrance_refinement.json` と `isaac_sim/reference_storage_refinement.json` は出入口の位置誤差を1.5m以内に調整し、残存していた54個の公式収納先カテゴリを復元する。[出入口・収納先の追加修正](docs/asset_quality_improvement_plan.md#出入口の位置誤差上限と収納先の追加修正)
+
+`isaac_sim/reference_entrance_alignment.json` は、公式位置からの誤差0.8m超の出入口73箇所を追加調整する。全174箇所の位置誤差は0.8m以下である。[出入口の追加整合](docs/asset_quality_improvement_plan.md#出入口の位置誤差を08m以下に調整)
+
 ## NVIDIA SimReady アセットで描画する
 
 NVIDIA の **SimReady Furniture & Misc Assets Pack** を展開し、展開先のルートを `--simready-root` または環境変数 `EB_ALFRED_SIMREADY_ROOT` で指定する。ルートの直下に `Assets/simready_content/common_assets/props/` と `Assets/simready_content/materials/` を含める。共有材料を含めて展開し、フォルダ構成を維持する。検証には既存の `SimReady_Furniture_Misc_01_NVD_10010.zip` の展開物を使った。[Isaac Sim 5.1 アセットの概要](https://docs.isaacsim.omniverse.nvidia.com/5.1.0/assets/usd_assets_overview.html)・[NVIDIA ダウンロードページ](https://docs.omniverse.nvidia.com/usd/latest/usd_content_samples/downloadable_packs.html#simready-furniture-misc-assets-pack)
@@ -312,7 +324,7 @@ unzip 'Residential_NVD@10012.zip' \
 
 寝室の机は SimReady Furniture & Misc の `desk_01` を参照する。引き出し、CD、腕時計には Grab3D のモデルを使用する。FloorPlan304 では下段の `Drawer_3` を開けると引き出しと内容物が手前に移動する。
 
-切った食材は切片ごとに把持・配置・加工する。リンゴ、パン、レタス、トマトには切断後の見た目を変える既存のモデルを使う。ジャガイモの切片は SimReady のジャガイモを寸法調整して表示する。電子レンジ、冷蔵庫、金庫では、論理開閉状態を扉のヒンジ回転へ反映する。
+切った食材は切片ごとに把持・配置・加工する。レタスは Grab3D の元モデルから分離した葉を使用する。リンゴ、パン、トマト、ジャガイモは NVIDIA SimReady の元メッシュを切断し、元の外皮テクスチャと断面の写真テクスチャを使用する。電子レンジ、冷蔵庫、金庫では、論理開閉状態を扉のヒンジ回転へ反映する。
 
 バット、テニスラケット、ラバーカップ、ティッシュ箱、コーヒーメーカーには同梱した Grab3D の CC0 USDZ を使用する。出典とファイルの SHA-256 は `isaac_sim/props/grab3d_*/README.md` に記載する。
 
@@ -325,9 +337,9 @@ unzip 'Residential_NVD@10012.zip' \
 | --- | --- |
 | カウンター | Grab3D のキッチンカウンターから、床置き用の収納付きモデルと既存の収納に載せる天板を取り出す。 |
 | 金庫、CD、引き出し | Grab3D の金庫の扉を開閉する。CD はディスクを、引き出しは可動部分を取り出して使用する。 |
-| クレジットカード、タオル掛け | Mint のカードと Quaternius のタオル掛けを USD に変換して同梱する。 [カードの出典](isaac_sim/props/mint_credit_card/README.md) · [タオル掛けの出典](isaac_sim/props/quaternius_towel_rack/README.md) |
+| クレジットカード、タオル掛け | Mint のカードと Kator Legaz のタオル掛けを USD に変換して同梱する。 [カードの出典](isaac_sim/props/mint_credit_card/README.md) · [タオル掛けの出典](isaac_sim/props/katorlegaz_towel_rack/README.md) |
 
-切断後の外観には [Mint のリンゴ](isaac_sim/props/mint_apple_slice/README.md) と [Quaternius の食材](isaac_sim/props/quaternius_food_slices/README.md) を使う。
+切断後の外観には、既存モデルの元メッシュから生成した [食材切片](isaac_sim/props/derived_food_slices/README.md) を使う。
 
 配布パックを省略した場合は Grab3D やスミソニアンの公開モデルを含む同梱アセットを使う。便器はタンク付きの同梱モデルを使い、タンクのふたに配置する。壁・床の輪郭は室内シェルで保持し、表面には既存の Poly Haven テクスチャを使う。[同梱アセットの出典](isaac_sim/props/fallback/README.md)
 
@@ -360,3 +372,34 @@ env -u CUDA_VISIBLE_DEVICES PYTHONPATH="$PWD" "$ISAAC_SIM_ROOT/python.sh" \
 ```
 
 Isaac Sim のアセットルートが利用できる環境では `--robot-usd` を省略できる。ローカルアセットでは Franka USD の相対依存パスを維持する。`robot-episodes.jsonl` に行動・接触・失敗コード・ステップ数・位置誤差、`robot-summary.json` に物理ロボットの成功率と失敗件数を記録する。障害物で塞がれた負例は期待した拒否の有無を確認し、通常ケースの成功率から除く。[Franka USD と制御 API](https://docs.isaacsim.omniverse.nvidia.com/5.1.0/robot_simulation/articulation_controller.html) · [RMPflow の障害物回避](https://docs.isaacsim.omniverse.nvidia.com/5.1.0/manipulators/manipulators_rmpflow.html)
+
+## EmbodiedBench からの GPT 評価
+
+`embodiedbench.main` に `env=eb-alf-omniverse` を登録すると、EmbodiedBench の VLMPlanner から移植版を評価できる。公式固定セットのタスク指示・行動語彙・一人称 RGB・行動結果を使い、Isaac Sim を別の Python プロセスで GPU 2 に起動する。公式上流のプロンプトと few-shot 例を使用する。既存の AI2-THOR 用 `env=eb-alf` も利用できる。
+
+### 登録
+
+EmbodiedBench-AIST のローカルチェックアウトに対し、リポジトリのルートで一度実行する。公式の固定リビジョンから splits、軌跡データ、`embodiedbench/evaluator/config` を準備する。
+
+```bash
+python3 -m benchmarks.eb_alfred_omniverse.scripts.install_embodiedbench \
+  --checkout "$EB_CHECKOUT" --splits-file "$EB_SPLITS_FILE" \
+  --data-root "$EB_DATASET" --isaac-python "$ISAAC_SIM_ROOT/python.sh" \
+  --prompt-root "$EB_UPSTREAM/embodiedbench/evaluator/config" \
+  --simready-root "$SIMREADY_ROOT" --simready-central-root "$CENTRAL_ROOT" \
+  --residential-root "$RESIDENTIAL_ROOT"
+```
+
+最後の3つのアセット指定は任意。インストーラーは EmbodiedBench の環境レジストリと専用 evaluator/config を追加する。同一設定での再実行が可能。環境変数 `OPENAI_API_KEY` を EmbodiedBench の実行環境に設定し、必要に応じて `OPENAI_BASE_URL` で API の接続先を指定する。
+
+### 実行
+
+```bash
+cd "$EB_CHECKOUT"
+source .venv/bin/activate
+python -m embodiedbench.main env=eb-alf-omniverse model_name=gpt-5.6-luna exp_name=baseline
+```
+
+既定は公式6サブセットの300試行、500×500 RGB、GPU 2、seed 0。1試行を確認する場合は同じコマンドに `eval_sets='[base]' '+selected_indexes=[0]'` を追加する。Hydra では `+gpu=2`、`+seed=0`、`+output=/path/to/empty-directory` などで専用設定を指定できる。住人を含む AIST 独自タスク、物体検出枠、複数視点は対象外。
+
+既定出力は本リポジトリの `benchmarks/eb_alfred_omniverse/results/embodiedbench/run-*/`。各試行の SR/GC と行動履歴を `episodes.jsonl`、集計を `summary.json`、モデル出力とトークン使用量を `planner.jsonl`、観測を `observations/`、Isaac Sim ログを `isaac.log` に保存する。

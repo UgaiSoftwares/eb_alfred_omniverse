@@ -1,0 +1,129 @@
+#usda 1.0
+(
+    customLayerData = {
+        dictionary SimReady_Metadata = {
+            dictionary Variants = {
+                dictionary Physics = {
+                    dictionary MuJoCo = {
+                        string activateOption = "Enabled"
+                        string prim = "/RootNode"
+                        string variantSetName = "MuJoCo"
+                    }
+                    dictionary Newton = {
+                        string activateOption = "Enabled"
+                        string prim = "/RootNode"
+                        string variantSetName = "Newton"
+                    }
+                    dictionary PhysX = {
+                        string activateOption = "Enabled"
+                        string prim = "/RootNode"
+                        string variantSetName = "PhysX"
+                    }
+                }
+            }
+            string asset_license = "CC-BY 4.0"
+            string asset_location = "Props/grocery_riceWine_bottled_a01/simready_usd/sm_grocery_riceWine_bottled_a01_01.usda"
+            string asset_name = "grocery_riceWine_bottled_a01"
+            string asset_type = "prop"
+            string author = "NVIDIA"
+            string category = "rice wine"
+            string qcode = "Q1142986"
+            string source_file = "../dcc_source/working/model/blender/grocery_riceWine_bottled_a01.blend"
+            string usd_date_generated = "2026-12-02"
+            dictionary validation = {
+                string profile = "Robotics-Prop"
+                string profile_version = "4.0.0"
+            }
+        }
+    }
+    metersPerUnit = 1
+    upAxis = "Z"
+)
+
+def Scope "Instances"
+{
+    def Xform "bottle_01_mesh_00" (
+        prepend references = @./geometries.usd@</Geometries/bottle_01_mesh_00>
+    )
+    {
+        over "bottle_01_mesh_00" (
+            prepend apiSchemas = ["ColorSpaceAPI", "MaterialBindingAPI", "PhysicsCollisionAPI", "PhysicsMassAPI", "PhysxCollisionAPI", "PhysxSDFMeshCollisionAPI", "PhysicsMeshCollisionAPI"]
+        )
+        {
+            token colorSpace:name = "lin_rec709_scene"
+            custom rel material:binding
+            prepend rel material:binding = </Instances/bottle_01_mesh_00/VisualMaterials/m_trans__glass__riceWine_bottled_a01>
+            token physics:approximation = "sdf"
+            point3f physics:centerOfMass = (3.82935e-7, 9.0301555e-8, 0.13093387)
+            float3 physics:diagonalInertia = (0.028203607, 0.028244833, 0.0030181909)
+            float physics:mass = 4.694619
+            quatf physics:principalAxes = (1, -1.01866376e-10, -4.5460533e-9, -1.3435567e-7)
+            token subsetFamily:materialBind:familyType = "nonOverlapping"
+
+            over "m_trans__glass__riceWine_bottled_a01" (
+                active = false
+                apiSchemas = ["MaterialBindingAPI"]
+            )
+            {
+                custom rel material:binding
+                prepend rel material:binding = </Instances/bottle_01_mesh_00/VisualMaterials/m_trans__glass__riceWine_bottled_a01>
+            }
+
+            over "m_opaque__paper__riceWine_bottled_a01" (
+                apiSchemas = ["MaterialBindingAPI"]
+            )
+            {
+                custom rel material:binding
+                prepend rel material:binding = </Instances/bottle_01_mesh_00/VisualMaterials/m_opaque__paper__riceWine_bottled_a01>
+            }
+
+            over "m_opaque__metal__riceWine_bottled_a01" (
+                apiSchemas = ["MaterialBindingAPI"]
+            )
+            {
+                custom rel material:binding
+                prepend rel material:binding = </Instances/bottle_01_mesh_00/VisualMaterials/m_opaque__metal__riceWine_bottled_a01>
+            }
+
+            over "m_trans__water__riceWine_bottled_a01" (
+                apiSchemas = ["MaterialBindingAPI"]
+            )
+            {
+                custom rel material:binding
+                prepend rel material:binding = </Instances/bottle_01_mesh_00/VisualMaterials/m_trans__water__riceWine_bottled_a01>
+            }
+        }
+
+        def Scope "VisualMaterials"
+        {
+            def Material "m_trans__glass__riceWine_bottled_a01" (
+                instanceable = true
+                prepend references = @./materials.usda@</Materials/m_trans__glass__riceWine_bottled_a01>
+            )
+            {
+            }
+
+            def Material "m_opaque__paper__riceWine_bottled_a01" (
+                instanceable = true
+                prepend references = @./materials.usda@</Materials/m_opaque__paper__riceWine_bottled_a01>
+            )
+            {
+            }
+
+            def Material "m_opaque__metal__riceWine_bottled_a01" (
+                instanceable = true
+                prepend references = @./materials.usda@</Materials/m_opaque__metal__riceWine_bottled_a01>
+            )
+            {
+            }
+
+            def Material "m_trans__water__riceWine_bottled_a01" (
+                instanceable = true
+                prepend references = @./materials.usda@</Materials/m_trans__water__riceWine_bottled_a01>
+            )
+            {
+            }
+        }
+    }
+}
+

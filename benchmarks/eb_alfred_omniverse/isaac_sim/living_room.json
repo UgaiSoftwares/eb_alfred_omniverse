@@ -44,10 +44,10 @@
     "FloorPlan202": {
       "objects": [
         {"object_id":"tv_stand","category":"TVStand","position":[0.76,1.82,0.54],"size":[0.43,0.75,0.19],"color":[0.32,0.27,0.24],"receptacle":true},
-        {"object_id":"keys_floor","category":"KeyChain","position":[0.66,-1.10,0.022],"size":[0.09,0.061,0.044],"color":[0.59,0.62,0.72],"pickupable":true},
-        {"object_id":"keys_table","category":"KeyChain","position":[0.58,-1.09,0.582],"size":[0.09,0.061,0.044],"color":[0.59,0.62,0.72],"pickupable":true,"parent":"side_table"},
-        {"object_id":"keys_floor_second","category":"KeyChain","position":[0.74,-1.43,0.022],"size":[0.09,0.061,0.044],"color":[0.59,0.62,0.72],"pickupable":true},
-        {"object_id":"keys_stand","category":"KeyChain","position":[0.72,1.83,0.657],"size":[0.09,0.061,0.044],"color":[0.59,0.62,0.72],"pickupable":true,"parent":"tv_stand"}
+        {"object_id":"keys_floor","category":"KeyChain","position":[0.66,-1.1,0.022],"size":[0.09,0.061,0.044],"color":[0.59,0.62,0.72],"pickupable":true,"reference_index":1},
+        {"object_id":"keys_table","category":"KeyChain","position":[0.58,-1.09,0.582],"size":[0.09,0.061,0.044],"color":[0.59,0.62,0.72],"pickupable":true,"parent":"side_table","reference_index":2},
+        {"object_id":"keys_floor_second","category":"KeyChain","position":[0.74,-1.43,0.022],"size":[0.09,0.061,0.044],"color":[0.59,0.62,0.72],"pickupable":true,"reference_index":3},
+        {"object_id":"keys_stand","category":"KeyChain","position":[0.72,1.83,0.657],"size":[0.09,0.061,0.044],"color":[0.59,0.62,0.72],"pickupable":true,"parent":"tv_stand","reference_index":4}
       ],
       "placements": {
         "sofa": {"placement_z_offset":0.052},
@@ -84,7 +84,7 @@
     "FloorPlan212": {
       "objects": [
         {"object_id":"shelf","category":"Shelf","position":[0.78,-1.82,0.58],"size":[0.50,0.55,1.16],"color":[0.45,0.35,0.24],"receptacle":true},
-        {"object_id":"watering_can","category":"WateringCan","position":[0.76,-1.82,0.16],"size":[0.28,0.11,0.20],"color":[0.31,0.42,0.62],"pickupable":true,"parent":"shelf"}
+        {"object_id":"watering_can","category":"WateringCan","position":[0.76,-1.82,0.1256],"size":[0.28,0.11,0.20],"color":[0.31,0.42,0.62],"pickupable":true,"parent":"shelf"}
       ]
     },
     "FloorPlan213": {

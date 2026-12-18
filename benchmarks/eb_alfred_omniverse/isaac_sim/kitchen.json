@@ -163,16 +163,21 @@
         {"object_id":"butter_knife","category":"ButterKnife","position":[0.48,0.84,0.784],"size":[0.16,0.024,0.028],"color":[0.67,0.71,0.77],"pickupable":true,"parent":"table"},
         {"object_id":"butter_knife_second","category":"ButterKnife","position":[0.50,1.02,0.784],"size":[0.16,0.024,0.028],"color":[0.67,0.71,0.77],"pickupable":true,"parent":"table"},
         {"object_id":"butter_knife_third","category":"ButterKnife","position":[0.61,1.18,0.784],"size":[0.16,0.024,0.028],"color":[0.67,0.71,0.77],"pickupable":true,"parent":"table"},
-        {"object_id":"cup","category":"Cup","position":[0.50,-0.80,0.92],"size":[0.10,0.10,0.14],"color":[0.37,0.64,0.75],"pickupable":true,"receptacle":true,"parent":"counter"}
-      ]
+        {"object_id":"cup","category":"Cup","position":[0.5,-0.8,0.92],"size":[0.1,0.1,0.14],"color":[0.37,0.64,0.75],"pickupable":true,"receptacle":true,"parent":"counter","placement_capacity":1,"placement_z_offset":-0.0676,"placement_inner_size":[0.07,0.07]},
+        {"object_id":"dining_chair_1","category":"Chair","position":[-0.05,0.72,0.43],"size":[0.4,0.38,0.86],"color":[0.4,0.4,0.4],"yaw":180},
+        {"object_id":"dining_chair_2","category":"Chair","position":[-0.05,1.21,0.43],"size":[0.4,0.38,0.86],"color":[0.4,0.4,0.4],"yaw":180}
+      ],
+      "placements": {"table":{"visual_asset":"props/fallback/dining_table.usda"}}
     },
     "FloorPlan24": {
       "objects": [
-        {"object_id":"stove","category":"StoveBurner","position":[0.78,-0.69,0.892],"size":[0.34,0.63,0.084],"color":[0.18,0.18,0.19],"receptacle":true,"parent":"counter"},
+        {"object_id":"stove","category":"StoveBurner","position":[0.65,-0.69,0.892],"size":[0.62,0.63,0.084],"color":[0.18,0.18,0.19],"receptacle":true,"parent":"counter"},
         {"object_id":"pot","category":"Pot","position":[0.75,-0.85,0.994],"size":[0.24,0.24,0.12],"color":[0.47,0.34,0.25],"pickupable":true,"receptacle":true,"parent":"stove","placement_z_offset":-0.048},
         {"object_id":"pot_second","category":"Pot","position":[0.82,-0.51,0.994],"size":[0.24,0.24,0.12],"color":[0.47,0.34,0.25],"pickupable":true,"receptacle":true,"parent":"stove","placement_z_offset":-0.048},
         {"object_id":"apple_table","category":"Apple","position":[0.43,1.06,0.815],"size":[0.09,0.09,0.09],"color":[0.85,0.13,0.07],"pickupable":true,"sliceable":true,"parent":"table"},
-        {"object_id":"apple_counter","category":"Apple","position":[0.42,-0.44,0.895],"size":[0.09,0.09,0.09],"color":[0.85,0.13,0.07],"pickupable":true,"sliceable":true,"parent":"counter"}
+        {"object_id":"apple_counter","category":"Apple","position":[0.42,-0.44,0.895],"size":[0.09,0.09,0.09],"color":[0.85,0.13,0.07],"pickupable":true,"sliceable":true,"parent":"counter"},
+        {"object_id":"pan","category":"Pan","position":[0.43,-0.69,0.9549],"size":[0.28,0.16,0.078],"color":[0.4,0.4,0.4],"pickupable":true,"receptacle":true,"placement_z_offset":-0.028,"parent":"stove"},
+        {"object_id":"pan_second","category":"Pan","position":[0.46,-0.24,0.889],"size":[0.28,0.16,0.078],"color":[0.4,0.4,0.4],"pickupable":true,"receptacle":true,"placement_z_offset":-0.028,"parent":"counter"}
       ],
       "placements": {
         "apple": {"position":[0.67,-1.30,0.985],"parent":"microwave"}

@@ -1,6 +1,6 @@
 """Isaac Sim 5.1 USD and RGB adapter for authored indoor scenes."""
 
-from math import hypot
+from math import cos, hypot, radians, sin, tan
 from pathlib import Path
 from time import monotonic
 
@@ -35,7 +35,7 @@ ROOM_PROPS = {
     "CellPhone": "cell_phone",
     "CreditCard": "credit_card",
     "Drawer": "drawer",
-    "HandTowelHolder": "hand_towel_holder",
+    "HandTowelHolder": "hand_towel_holder_katorlegaz",
     "Watch": "wristwatch",
     "FloorLamp": "floor_lamp",
     "KeyChain": "key_chain",
@@ -53,11 +53,21 @@ ROOM_PROPS = {
     "TissueBox": "tissue_box",
 }
 
+BUNDLED_CENTRAL_MODELS = {"Egg", "Glassbottle", "WineBottle", "PaperTowelRoll", "SaltShaker",
+                          "PepperShaker", "ScrubBrush"}
+
+REFERENCE_PROPS = {
+    "AlarmClock", "BasketBall", "Blinds", "Boots", "Chair", "Kettle", "Laptop",
+    "LaundryHamper", "LightSwitch", "ShowerCurtain", "ShowerHead", "TeddyBear",
+    "Television", "Toaster", "HousePlant", "Mirror", "Window", "Curtains",
+}
+
 SLICED_PROPS = {
-    "Apple": "apple_slice",
-    "Bread": "bread_slice",
-    "Lettuce": "lettuce_leaf",
-    "Tomato": "tomato_slice",
+    "Apple": "apple_slice.usdc",
+    "Bread": "bread_slice.usdc",
+    "Lettuce": "lettuce_slice.usdc",
+    "Tomato": "tomato_slice.usdc",
+    "Potato": "potato_slice.usdc",
 }
 
 FALLBACK_PROPS = {
@@ -154,6 +164,9 @@ class IsaacBackend:
             self.camera.initialize()
             self.resolution = resolution
             self.scene_asset = None
+            self.room_bounds = None
+            self.room_openings = ()
+            self.camera_fov = 90.0
             self.rgb_needs_settling = False
             self.capture = rep.orchestrator
             core, prerelease, *_, build = get_version()
@@ -167,10 +180,13 @@ class IsaacBackend:
             raise
 
     def visual_reference(self, category, *, sliced=False, countertop_slab=False,
-                         sink_fixture=None, cabinet_lower=False):
+                         sink_fixture=None, cabinet_lower=False, visual_asset=None):
+        if visual_asset:
+            relative = Path(visual_asset)
+            return SCENE_DIRECTORY / relative, relative.as_posix()
         slice_model = SLICED_PROPS.get(category) if sliced else None
         if slice_model is not None:
-            relative = Path("props", f"{slice_model}.usda")
+            relative = Path("props", "derived_food_slices", slice_model)
             return SCENE_DIRECTORY / relative, relative.as_posix()
         if category == "Toilet":
             relative = Path("props/fallback/toilet.usda")
@@ -192,6 +208,9 @@ class IsaacBackend:
             if asset.is_file():
                 dataset, revision = model_source(central_name)
                 return asset, f"{dataset}@{revision}/{relative.as_posix()}"
+        if category in BUNDLED_CENTRAL_MODELS:
+            relative = Path("props/reference_inventory/nvidia") / model_path(central_name)
+            return SCENE_DIRECTORY / relative, relative.as_posix()
         name = SIMREADY_MODELS.get(category)
         if name and self.props_root is not None:
             relative = Path(name, f"{name}.usd")
@@ -212,6 +231,9 @@ class IsaacBackend:
         if category == "CounterTop":
             model = "countertop_slab" if countertop_slab else "countertop_cabinet"
             relative = Path("props", f"{model}.usdc")
+            return SCENE_DIRECTORY / relative, relative.as_posix()
+        if category in REFERENCE_PROPS:
+            relative = Path("props/reference_inventory", f"{category}.usda")
             return SCENE_DIRECTORY / relative, relative.as_posix()
         if name := ROOM_PROPS.get(category):
             relative = Path("props", f"{name}.usda")
@@ -315,6 +337,7 @@ class IsaacBackend:
         reference = self.visual_reference(
             obj.category, sliced=obj.sliced, countertop_slab=countertop_slab, sink_fixture=sink_fixture,
             cabinet_lower=(obj.placement_z_offset or 0) < -obj.size[2] * 0.4,
+            visual_asset=obj.visual_asset,
         )
         if reference is None:
             return False
@@ -337,8 +360,13 @@ class IsaacBackend:
             if variants.HasVariantSet(name):
                 variants.GetVariantSet(name).SetVariantSelection("Disabled")
         central = self.central_root is not None and asset.is_relative_to(self.central_root)
-        if central or residential:
+        if central or residential or obj.category in BUNDLED_CENTRAL_MODELS:
             self.strip_visual_physics(model)
+        if central and obj.category == "Cart":
+            # The official rack has open tiers and no tool pegboard.
+            panel = self.stage.GetPrimAtPath(model.GetPath().AppendPath("Geometry/panel_01_obj_00"))
+            if panel:
+                panel.SetActive(False)
         if residential and obj.category == "Bed":
             # Keep the mattress clear for objects placed by the benchmark.
             pillows = self.stage.GetPrimAtPath(model.GetPath().AppendPath("Daybed/PIllows"))
@@ -362,6 +390,9 @@ class IsaacBackend:
             return False
 
         size = list(obj.size)
+        if obj.sliced and obj.category in SLICED_PROPS:
+            # Leave a small visible gap between adjacent cut portions while retaining their proxies.
+            size[1] *= 0.85
         center = [0, 0, 0]
         if sink_fixture or obj.category in {"DiningTable", "TVStand"} or (
             obj.category == "CounterTop" and not countertop_slab
@@ -409,12 +440,19 @@ class IsaacBackend:
             self.physics.MassAPI.Apply(prim).CreateMassAttr(0.2)
         translate = pose.AddTranslateOp()
         rotate = pose.AddRotateZOp()
+        pitch = pose.AddRotateYOp()
         scale = cube.AddScaleOp()
-        if self.attach_simready_visual(path, obj, countertop_slab, sink_fixture):
+        if obj.component_of:
+            # The parent asset already contains this physical component.
             cube.MakeInvisible()
-        self.objects[obj.object_id] = pose, cube, translate, rotate, scale
+            self.visual_assets[obj.object_id] = (
+                f"{self.visual_assets[obj.component_of]}#component:{obj.category}"
+            )
+        elif self.attach_simready_visual(path, obj, countertop_slab, sink_fixture):
+            cube.MakeInvisible()
+        self.objects[obj.object_id] = pose, cube, translate, rotate, pitch, scale
         self.object_shapes[obj.object_id] = (
-            obj.score_category, obj.size, countertop_slab, sink_fixture, obj.placement_z_offset,
+            obj.score_category, obj.size, countertop_slab, sink_fixture, obj.placement_z_offset, obj.visual_asset, obj.component_of,
         )
         if obj.category in {"FloorLamp", "DeskLamp"} and obj.toggleable:
             emitter = self.lux.SphereLight.Define(self.stage, f"{path}/Emitter")
@@ -440,6 +478,107 @@ class IsaacBackend:
             for support in objects.values()
         )
 
+    def wall_with_openings(self, name, side, fixed, low, high, openings, material):
+        """Build tiled wall quads around window rectangles, with continuous UVs."""
+        holes = [(max(low, o["along"]-o["width"]/2), min(high, o["along"]+o["width"]/2),
+                  max(0, o["center_z"]-o["height"]/2), min(2.5, o["center_z"]+o["height"]/2))
+                 for o in openings if o["side"] == side]
+        horizontal = sorted({low, high, *(v for h in holes for v in h[:2])})
+        vertical = sorted({0, 2.5, *(v for h in holes for v in h[2:])})
+        points, uv = [], []
+        for a,b in zip(horizontal,horizontal[1:]):
+            for c,d in zip(vertical,vertical[1:]):
+                if any(x0 <= (a+b)/2 <= x1 and z0 <= (c+d)/2 <= z1
+                       for x0,x1,z0,z1 in holes):
+                    continue
+                corners=[(a,c),(b,c),(b,d),(a,d)]
+                if side in {"back","left"}:
+                    corners.reverse()
+                for along,z in corners:
+                    point=(fixed,along,z) if side in {"back","front"} else (along,fixed,z)
+                    points.append(self.gf.Vec3f(*point))
+                    uv.append(self.gf.Vec2f((along-low)/2,z/2))
+        mesh=self.geom.Mesh.Define(self.stage,f"/World/{name}")
+        mesh.CreateFaceVertexCountsAttr([4]*(len(points)//4))
+        mesh.CreateFaceVertexIndicesAttr(list(range(len(points))))
+        mesh.CreatePointsAttr(points)
+        mesh.CreateSubdivisionSchemeAttr("none")
+        mesh.CreateDoubleSidedAttr(True)
+        self.geom.PrimvarsAPI(mesh).CreatePrimvar(
+            "st", self.sdf.ValueTypeNames.TexCoord2fArray, self.geom.Tokens.vertex).Set(uv)
+        mesh.GetPrim().CreateRelationship("material:binding").SetTargets([material])
+
+    def adjust_room_shell(self, bounds, openings=()):
+        # Preserve the rear fixture wall and texture scale while adapting
+        # the floor and side wall to the reference's navigable footprint.
+        xmin, xmax, ymin, ymax = bounds or (-2.5, 1.278, -2.5, 2.348)
+        width, depth = xmax-xmin, ymax-ymin
+        cx, cy = (xmin+xmax)/2, (ymin+ymax)/2
+        for name, translation, scale in (
+            ("Floor", (cx,cy,-.06), (width+.10,depth+.10,.12)),
+            ("BackWall", (xmax+.052,cy,1.25), (.1,depth,2.5)),
+            ("SideWall", (cx,ymax+.052,1.25), (width,.1,2.5)),
+        ):
+            prim = self.stage.GetPrimAtPath(f"/World/{name}")
+            prim.GetAttribute("xformOp:translate").Set(self.gf.Vec3d(*translation))
+            prim.GetAttribute("xformOp:scale").Set(self.gf.Vec3d(*scale))
+        wall_material = self.sdf.Path("/World/RoomMaterials/" +
+            ("BathroomWall" if self.scene_asset=="bathroom.usda" else "KitchenWall"))
+        for name, points, u, v, material in (
+            ("NearSideWallSurface", [(xmax,ymin,0),(xmin,ymin,0),(xmin,ymin,2.5),(xmax,ymin,2.5)],
+             width/2,1.25,wall_material),
+            ("FrontWallSurface", [(xmin,ymin,0),(xmin,ymax,0),(xmin,ymax,2.5),(xmin,ymin,2.5)],
+             depth/2,1.25,wall_material),
+            ("CeilingSurface", [(xmin,ymax,2.5),(xmax,ymax,2.5),(xmax,ymin,2.5),(xmin,ymin,2.5)],
+             width/2,depth/2,self.sdf.Path("/World/RoomMaterials/KitchenWall")),
+        ):
+            mesh = self.geom.Mesh.Define(self.stage, f"/World/{name}")
+            mesh.CreateFaceVertexCountsAttr([4])
+            mesh.CreateFaceVertexIndicesAttr([0,1,2,3])
+            mesh.CreateSubdivisionSchemeAttr("none")
+            mesh.CreatePointsAttr([self.gf.Vec3f(*point) for point in points])
+            uv = self.geom.PrimvarsAPI(mesh).CreatePrimvar(
+                "st", self.sdf.ValueTypeNames.TexCoord2fArray, self.geom.Tokens.vertex)
+            uv.Set([self.gf.Vec2f(*point) for point in ((0,0),(u,0),(u,v),(0,v))])
+            mesh.GetPrim().CreateRelationship("material:binding").SetTargets([material])
+        # The original solid cube walls would obscure the apertures in the mesh.
+        for name in ("BackWall", "SideWall"):
+            self.geom.Imageable(self.stage.GetPrimAtPath(f"/World/{name}")).MakeInvisible()
+        light = self.lux.RectLight.Define(self.stage, "/World/RoomCeilingLight")
+        light.CreateIntensityAttr(16000)
+        light.CreateWidthAttr(1.1)
+        light.CreateHeightAttr(1.1)
+        light.CreateColorAttr((1.0,.95,.88))
+        light_xform = self.geom.Xformable(light)
+        light_xform.ClearXformOpOrder()
+        light_xform.AddTranslateOp().Set(self.gf.Vec3d(cx,cy,2.43))
+        for name, points, u, v in (
+            ("FloorSurface", [(xmin,ymin,.002),(xmax,ymin,.002),(xmax,ymax,.002),(xmin,ymax,.002)],width/1.7,depth/1.7),
+            ("BackWallSurface", [(xmax,ymax,0),(xmax,ymin,0),(xmax,ymin,2.5),(xmax,ymax,2.5)],depth/2,1.25),
+            ("SideWallSurface", [(xmin,ymax,0),(xmax,ymax,0),(xmax,ymax,2.5),(xmin,ymax,2.5)],width/2,1.25),
+        ):
+            prim = self.stage.GetPrimAtPath(f"/World/{name}")
+            self.geom.Mesh(prim).GetPointsAttr().Set([self.gf.Vec3f(*point) for point in points])
+            prim.GetAttribute("primvars:st").Set([self.gf.Vec2f(*uv) for uv in
+                    ((0,0),(u,0),(u,v),(0,v))])
+        for name, side, fixed, low, high in (
+            ("BackWallSurface","back",xmax,ymin,ymax),
+            ("FrontWallSurface","front",xmin,ymin,ymax),
+            ("SideWallSurface","right",ymax,xmin,xmax),
+            ("NearSideWallSurface","left",ymin,xmin,xmax),
+        ):
+            self.wall_with_openings(name, side, fixed, low, high, openings, wall_material)
+        # Each measured internal wall segment has its own opening and extent.
+        self.stage.RemovePrim("/World/EntrancePartitions")
+        for index, opening in enumerate(openings):
+            partition = opening.get("partition")
+            if not partition:
+                continue
+            side = "back" if partition["axis"] == 0 else "right"
+            self.wall_with_openings(f"EntrancePartitions/Wall_{index}", side,
+                                    partition["fixed"], partition["low"], partition["high"],
+                                    [{**opening, "side": side}], wall_material)
+
     def sync(self, state):
         scene_changed = state.scene_asset != self.scene_asset
         if scene_changed:
@@ -449,15 +588,22 @@ class IsaacBackend:
             self.stage.GetRootLayer().subLayerPaths = [str(path)]
             self.scene_asset = state.scene_asset
 
+        shell_changed = (scene_changed or state.room_bounds != self.room_bounds
+                         or state.openings != self.room_openings)
+        if shell_changed:
+            self.adjust_room_shell(state.room_bounds, state.openings)
+            self.room_bounds = state.room_bounds
+            self.room_openings = state.openings
+
         removed = self.objects.keys() - state.objects.keys()
         room = state.scene_asset.removesuffix(".usda")
         shapes = {obj.object_id: (obj.score_category, obj.size, self.countertop_has_support(obj, state.objects),
-                                  sink_fixture(obj, room, state.objects), obj.placement_z_offset)
+                                  sink_fixture(obj, room, state.objects), obj.placement_z_offset, obj.visual_asset, obj.component_of)
                   for obj in state.objects.values()}
         resized = {obj_id for obj_id in self.objects.keys() & state.objects.keys()
                    if self.object_shapes[obj_id] != shapes[obj_id]}
         added = state.objects.keys() - self.objects.keys()
-        self.rgb_needs_settling |= bool(scene_changed or added or removed or resized)
+        self.rgb_needs_settling |= bool(shell_changed or added or removed or resized)
         for obj_id in removed | resized:
             self.stage.RemovePrim(f"/World/Objects/{obj_id}")
             del self.objects[obj_id]
@@ -466,6 +612,10 @@ class IsaacBackend:
             self.lights.pop(obj_id, None)
             self.appliance_doors.pop(obj_id, None)
 
+        if state.camera_fov != self.camera_fov:
+            camera = self.geom.Camera(self.stage.GetPrimAtPath("/World/HeadCamera"))
+            camera.GetFocalLengthAttr().Set(12.0 / tan(radians(state.camera_fov)/2))
+            self.camera_fov = state.camera_fov
         eye = self.gf.Vec3d(*state.eye)
         look = self.gf.Vec3d(*state.look)
         self.camera_pose.Set(self.gf.Matrix4d(1).SetLookAt(
@@ -481,10 +631,16 @@ class IsaacBackend:
                              eye[2] - 0.30)
             offset = tuple(new - old for new, old in zip(held_position, held.position))
 
-        for obj in state.objects.values():
+        # Components can refer to a later-authored furniture record. Create the
+        # owning visual first so the component can reference its existing asset.
+        for obj in sorted(state.objects.values(), key=lambda obj: bool(obj.component_of)):
             if obj.object_id not in self.objects:
                 self.create_object(obj, *shapes[obj.object_id][2:4])
-            pose, cube, translate, rotate, scale = self.objects[obj.object_id]
+            if obj.component_of:
+                self.visual_assets[obj.object_id] = (
+                    f"{self.visual_assets[obj.component_of]}#component:{obj.category}"
+                )
+            pose, cube, translate, rotate, pitch, scale = self.objects[obj.object_id]
             position = obj.position
             ancestors = tuple(state.ancestors(obj))
             if offset is not None and (obj is held or any(parent is held for parent in ancestors)):
@@ -494,11 +650,24 @@ class IsaacBackend:
             doors = self.appliance_doors.get(obj.object_id, ())
             for operation, closed, opened in doors:
                 operation.Set(opened if obj.opened else closed)
-            rotate_as_door = obj.opened and not obj.slide_on_open and not doors
+            rotate_as_door = (obj.category in {"Cabinet", "Drawer", "Fridge", "Microwave", "Safe", "Box"}
+                              and obj.opened and not obj.slide_on_open and not doors)
             if rotate_as_door:
                 translate.Set(self.gf.Vec3d(position[0] + obj.size[0] / 2,
                                              position[1] + obj.size[1] / 2, position[2]))
-            rotate.Set(68 if rotate_as_door else 0)
+            if obj.category == "ShowerDoor" and obj.opened:
+                angle=radians(obj.yaw)
+                swing=radians(75)
+                radius=obj.size[1]/2
+                # Rotate the door about the outer edge rather than its center.
+                hx,hy=-radius*sin(angle),radius*cos(angle)
+                dx= hx*(1-cos(swing))+hy*sin(swing)
+                dy= hy*(1-cos(swing))-hx*sin(swing)
+                translate.Set(self.gf.Vec3d(position[0]+dx,position[1]+dy,position[2]))
+                rotate.Set(obj.yaw+75)
+            else:
+                rotate.Set(obj.yaw + (68 if rotate_as_door else 0))
+            pitch.Set(obj.pitch)
             scale.Set(self.gf.Vec3f(*obj.size))
             color = tuple(min(1.0, channel + 0.28) for channel in obj.color) if obj.toggled else obj.color
             cube.CreateDisplayColorAttr().Set([self.gf.Vec3f(*color)])
@@ -511,7 +680,7 @@ class IsaacBackend:
                 ",".join(sorted(obj.processes | ({"sliced"} if obj.sliced else set())))
             )
 
-        if scene_changed:
+        if shell_changed:
             self.context.reset_renderer_accumulation()
         frame = self.capture_rgb(self.rgb_needs_settling)
         self.rgb_needs_settling = False
@@ -520,7 +689,8 @@ class IsaacBackend:
     def capture_rgb(self, settle):
         # RGB shape can be valid while RTX is still streaming newly referenced assets.
         required_frames = 3 if settle else 1
-        deadline = monotonic() + 30
+        # Cold material compilation for external USD packs can exceed 30 seconds.
+        deadline = monotonic() + (120 if settle else 30)
         settled_frames = 0
         attempts = 0
         while True:

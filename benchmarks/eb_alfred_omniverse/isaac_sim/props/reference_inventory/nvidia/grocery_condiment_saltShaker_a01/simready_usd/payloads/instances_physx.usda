@@ -1,0 +1,120 @@
+#usda 1.0
+(
+    customLayerData = {
+        dictionary SimReady_Metadata = {
+            dictionary Variants = {
+                dictionary Physics = {
+                    dictionary MuJoCo = {
+                        string activateOption = "Enabled"
+                        string prim = "/RootNode"
+                        string variantSetName = "MuJoCo"
+                    }
+                    dictionary Newton = {
+                        string activateOption = "Enabled"
+                        string prim = "/RootNode"
+                        string variantSetName = "Newton"
+                    }
+                    dictionary PhysX = {
+                        string activateOption = "Enabled"
+                        string prim = "/RootNode"
+                        string variantSetName = "PhysX"
+                    }
+                }
+            }
+            string asset_location = "simready_content/props/grocery_condiment_saltShaker_a01/simready_usd/sm_grocery_condiment_saltShaker_a01_01.usda"
+            string asset_type = "prop"
+            dictionary validation = {
+                string profile = "Robotics-Prop"
+                string profile_version = "4.0.0"
+            }
+        }
+    }
+    metersPerUnit = 1
+    upAxis = "Z"
+)
+
+def Scope "Instances"
+{
+    def Xform "glass_01_mesh_00" (
+        prepend references = @./geometries.usd@</Geometries/glass_01_mesh_00>
+    )
+    {
+        over "glass_01_mesh_00" (
+            prepend apiSchemas = ["ColorSpaceAPI", "MaterialBindingAPI", "PhysicsCollisionAPI", "PhysicsMassAPI", "PhysxCollisionAPI", "PhysxSDFMeshCollisionAPI", "PhysicsMeshCollisionAPI"]
+        )
+        {
+            token colorSpace:name = "lin_rec709_scene"
+            custom rel material:binding
+            prepend rel material:binding = </Instances/glass_01_mesh_00/VisualMaterials/m_trans__glass__condiment_a01>
+            token physics:approximation = "sdf"
+            point3f physics:centerOfMass = (0.00017663013, -0.0000017524587, 0.03965154)
+            float3 physics:diagonalInertia = (0.00030440209, 0.0003044553, 0.00013743967)
+            float physics:mass = 0.151442
+            quatf physics:principalAxes = (1, 0, 0, 0)
+        }
+
+        def Scope "VisualMaterials"
+        {
+            def Material "m_trans__glass__condiment_a01" (
+                instanceable = true
+                prepend references = @./materials.usda@</Materials/m_trans__glass__condiment_a01>
+            )
+            {
+            }
+        }
+    }
+
+    def Xform "base_01_mesh_00" (
+        prepend references = @./geometries.usd@</Geometries/base_01_mesh_00>
+    )
+    {
+        over "base_01_mesh_00" (
+            prepend apiSchemas = ["ColorSpaceAPI", "MaterialBindingAPI", "PhysicsCollisionAPI", "PhysicsMassAPI", "PhysxCollisionAPI", "PhysxSDFMeshCollisionAPI", "PhysicsMeshCollisionAPI"]
+        )
+        {
+            token colorSpace:name = "lin_rec709_scene"
+            custom rel material:binding
+            prepend rel material:binding = </Instances/base_01_mesh_00/VisualMaterials/m_opaque__stone__condiment_a01>
+            token physics:approximation = "sdf"
+            point3f physics:centerOfMass = (0.00014671996, 0.000102912854, 0.0694478)
+            float3 physics:diagonalInertia = (0.005103323, 0.0051025213, 0.0008910275)
+            float physics:mass = 0.49197
+            quatf physics:principalAxes = (1, 0, 0, 0)
+            token subsetFamily:materialBind:familyType = "nonOverlapping"
+
+            over "m_opaque__stone__condiment_a01" (
+                apiSchemas = ["MaterialBindingAPI"]
+            )
+            {
+                custom rel material:binding
+                prepend rel material:binding = </Instances/base_01_mesh_00/VisualMaterials/m_opaque__stone__condiment_a01>
+            }
+
+            over "m_opaque__metal__condiment_a01" (
+                apiSchemas = ["MaterialBindingAPI"]
+            )
+            {
+                custom rel material:binding
+                prepend rel material:binding = </Instances/base_01_mesh_00/VisualMaterials/m_opaque__metal__condiment_a01>
+            }
+        }
+
+        def Scope "VisualMaterials"
+        {
+            def Material "m_opaque__stone__condiment_a01" (
+                instanceable = true
+                prepend references = @./materials.usda@</Materials/m_opaque__stone__condiment_a01>
+            )
+            {
+            }
+
+            def Material "m_opaque__metal__condiment_a01" (
+                instanceable = true
+                prepend references = @./materials.usda@</Materials/m_opaque__metal__condiment_a01>
+            )
+            {
+            }
+        }
+    }
+}
+

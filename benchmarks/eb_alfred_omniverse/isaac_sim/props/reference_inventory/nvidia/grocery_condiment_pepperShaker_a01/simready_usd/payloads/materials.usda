@@ -1,0 +1,419 @@
+#usda 1.0
+(
+    customLayerData = {
+        dictionary SimReady_Metadata = {
+            dictionary Variants = {
+                dictionary Physics = {
+                    dictionary MuJoCo = {
+                        string activateOption = "Enabled"
+                        string prim = "/RootNode"
+                        string variantSetName = "MuJoCo"
+                    }
+                    dictionary Newton = {
+                        string activateOption = "Enabled"
+                        string prim = "/RootNode"
+                        string variantSetName = "Newton"
+                    }
+                    dictionary PhysX = {
+                        string activateOption = "Enabled"
+                        string prim = "/RootNode"
+                        string variantSetName = "PhysX"
+                    }
+                }
+            }
+            string asset_location = "simready_content/props/grocery_condiment_pepperShaker_a01/simready_usd/sm_grocery_condiment_pepperShaker_a01_01.usda"
+            string asset_type = "prop"
+            dictionary validation = {
+                string profile = "Robotics-Prop"
+                string profile_version = "4.0.0"
+            }
+        }
+    }
+    metersPerUnit = 1
+    upAxis = "Z"
+)
+
+def Scope "Materials"
+{
+    def Material "m_opaque__metal__condiment_a01" (
+        apiSchemas = ["ColorSpaceAPI", "SemanticsLabelsAPI:material"]
+    )
+    {
+        token colorSpace:name = "lin_rec709_scene"
+        custom token[] omni:simready:nonvisual:attributes = ["none"]
+        custom token omni:simready:nonvisual:base = "aluminum"
+        custom token omni:simready:nonvisual:coating = "none"
+        token outputs:displacement (
+            displayGroup = "Outputs"
+        )
+        prepend token outputs:mdl:surface.connect = </Materials/m_opaque__metal__condiment_a01/OmniPBR_Shader.outputs:out>
+        token outputs:surface (
+            displayGroup = "Outputs"
+        )
+        prepend token outputs:surface.connect = </Materials/m_opaque__metal__condiment_a01/Principled_BSDF.outputs:surface>
+        token outputs:volume (
+            displayGroup = "Outputs"
+        )
+        custom bool pbr_needs_sync = 1
+        custom int pxr:usd:physics_density = 2700
+        custom double pxr:usd:physics_dynamicFriction = 0.47
+        custom double pxr:usd:physics_fillRatio = 0.1
+        custom double pxr:usd:physics_restitution = 0.1
+        custom double pxr:usd:physics_staticFriction = 0.61
+        custom double pxr:usd:physics_thickness = 0.005
+        custom string pxr:usd:physics_type = "aluminum"
+        token[] semantics:labels:material = ["aluminum"]
+
+        def Shader "Principled_BSDF" (
+            apiSchemas = ["NodeDefAPI"]
+        )
+        {
+            token info:id = "UsdPreviewSurface"
+            float inputs:clearcoat = 0
+            float inputs:clearcoatRoughness = 0.03
+            prepend color3f inputs:diffuseColor.connect = </Materials/m_opaque__metal__condiment_a01/Albedo.outputs:rgb>
+            float inputs:ior = 1.5
+            prepend float inputs:metallic.connect = </Materials/m_opaque__metal__condiment_a01/ORM.outputs:b>
+            prepend normal3f inputs:normal.connect = </Materials/m_opaque__metal__condiment_a01/Normal.outputs:rgb>
+            float inputs:opacity = 1
+            prepend float inputs:roughness.connect = </Materials/m_opaque__metal__condiment_a01/ORM.outputs:g>
+            float inputs:specular = 0.5
+            token outputs:surface
+        }
+
+        def Shader "Albedo" (
+            apiSchemas = ["NodeDefAPI", "ColorSpaceAPI"]
+        )
+        {
+            token colorSpace:name = "srgb_rec709_display"
+            token info:id = "UsdUVTexture"
+            asset inputs:file = @../Textures/t_grocery_condiment_pepperShaker_a01_alb.png@
+            token inputs:sourceColorSpace = "sRGB"
+            prepend float2 inputs:st.connect = </Materials/m_opaque__metal__condiment_a01/Mapping.outputs:result>
+            token inputs:wrapS = "repeat"
+            token inputs:wrapT = "repeat"
+            float3 outputs:rgb
+        }
+
+        def Shader "Mapping" (
+            apiSchemas = ["NodeDefAPI"]
+        )
+        {
+            token info:id = "UsdTransform2d"
+            prepend float2 inputs:in.connect = </Materials/m_opaque__metal__condiment_a01/uvmap.outputs:result>
+            float inputs:rotation = 0
+            float2 inputs:scale = (1, 1)
+            float2 inputs:translation = (0, 0)
+            float2 outputs:result
+        }
+
+        def Shader "uvmap" (
+            apiSchemas = ["NodeDefAPI"]
+        )
+        {
+            token info:id = "UsdPrimvarReader_float2"
+            string inputs:varname = "st"
+            float2 outputs:result
+        }
+
+        def Shader "ORM" (
+            apiSchemas = ["NodeDefAPI", "ColorSpaceAPI"]
+        )
+        {
+            token colorSpace:name = "data"
+            token info:id = "UsdUVTexture"
+            asset inputs:file = @../Textures/t_grocery_condiment_pepperShaker_a01_orm.png@
+            token inputs:sourceColorSpace = "raw"
+            prepend float2 inputs:st.connect = </Materials/m_opaque__metal__condiment_a01/Mapping.outputs:result>
+            token inputs:wrapS = "repeat"
+            token inputs:wrapT = "repeat"
+            float outputs:b
+            float outputs:g
+        }
+
+        def Shader "Normal" (
+            apiSchemas = ["NodeDefAPI", "ColorSpaceAPI"]
+        )
+        {
+            token colorSpace:name = "data"
+            token info:id = "UsdUVTexture"
+            float4 inputs:bias = (-1, -1, -1, -1)
+            asset inputs:file = @../Textures/t_grocery_condiment_pepperShaker_a01_nor.png@
+            float4 inputs:scale = (2, 2, 2, 2)
+            token inputs:sourceColorSpace = "raw"
+            prepend float2 inputs:st.connect = </Materials/m_opaque__metal__condiment_a01/Mapping.outputs:result>
+            token inputs:wrapS = "repeat"
+            token inputs:wrapT = "repeat"
+            float3 outputs:rgb
+        }
+
+        def Shader "OmniPBR_Shader" (
+            apiSchemas = ["NodeDefAPI"]
+        )
+        {
+            token info:id = "mdl:OmniPBR"
+            token info:implementationSource = "sourceAsset"
+            asset info:mdl:sourceAsset = @./materials/OmniPBR.mdl@
+            token info:mdl:sourceAsset:subIdentifier = "OmniPBR"
+            float inputs:bump_factor = 1
+            asset inputs:diffuse_texture = @../Textures/t_grocery_condiment_pepperShaker_a01_alb.png@ (
+                colorSpace = "sRGB"
+            )
+            color3f inputs:emissive_color = (1, 1, 1)
+            float inputs:emissive_intensity = 0
+            bool inputs:enable_ORM_texture = 1
+            bool inputs:flip_tangent_u = 0
+            bool inputs:flip_tangent_v = 1
+            float inputs:metallic_texture_influence = 1
+            asset inputs:normalmap_texture = @../Textures/t_grocery_condiment_pepperShaker_a01_nor.png@ (
+                colorSpace = "raw"
+            )
+            float inputs:opacity_constant = 1
+            asset inputs:ORM_texture = @../Textures/t_grocery_condiment_pepperShaker_a01_orm.png@ (
+                colorSpace = "raw"
+            )
+            float inputs:reflection_roughness_texture_influence = 1
+            float inputs:specular_level = 0.5
+            float2 inputs:texture_scale = (1, 1)
+            token outputs:out
+        }
+    }
+
+    def Material "m_opaque__organic__condiment_a01" (
+        apiSchemas = ["ColorSpaceAPI", "SemanticsLabelsAPI:material"]
+    )
+    {
+        token colorSpace:name = "lin_rec709_scene"
+        custom token[] omni:simready:nonvisual:attributes = ["none"]
+        custom token omni:simready:nonvisual:base = "leaf_grass"
+        custom token omni:simready:nonvisual:coating = "none"
+        token outputs:displacement (
+            displayGroup = "Outputs"
+        )
+        prepend token outputs:mdl:surface.connect = </Materials/m_opaque__organic__condiment_a01/OmniPBR_Shader.outputs:out>
+        token outputs:surface (
+            displayGroup = "Outputs"
+        )
+        prepend token outputs:surface.connect = </Materials/m_opaque__organic__condiment_a01/Principled_BSDF.outputs:surface>
+        token outputs:volume (
+            displayGroup = "Outputs"
+        )
+        custom bool paused = 0
+        custom bool pbr_needs_sync = 1
+        custom int pxr:usd:physics_density = 100
+        custom double pxr:usd:physics_dynamicFriction = 0.5
+        custom double pxr:usd:physics_fillRatio = 0.15
+        custom double pxr:usd:physics_restitution = 0.2
+        custom double pxr:usd:physics_staticFriction = 0.5
+        custom double pxr:usd:physics_thickness = 0.001
+        custom string pxr:usd:physics_type = "leaf"
+        token[] semantics:labels:material = ["leaf_grass"]
+
+        def Shader "Principled_BSDF" (
+            apiSchemas = ["NodeDefAPI"]
+        )
+        {
+            token info:id = "UsdPreviewSurface"
+            float inputs:clearcoat = 0
+            float inputs:clearcoatRoughness = 0.03
+            prepend color3f inputs:diffuseColor.connect = </Materials/m_opaque__organic__condiment_a01/Albedo.outputs:rgb>
+            float inputs:ior = 1.5
+            prepend float inputs:metallic.connect = </Materials/m_opaque__organic__condiment_a01/ORM.outputs:b>
+            prepend normal3f inputs:normal.connect = </Materials/m_opaque__organic__condiment_a01/Normal.outputs:rgb>
+            float inputs:opacity = 1
+            prepend float inputs:roughness.connect = </Materials/m_opaque__organic__condiment_a01/ORM.outputs:g>
+            float inputs:specular = 0.5
+            token outputs:surface
+        }
+
+        def Shader "Albedo" (
+            apiSchemas = ["NodeDefAPI", "ColorSpaceAPI"]
+        )
+        {
+            token colorSpace:name = "srgb_rec709_display"
+            token info:id = "UsdUVTexture"
+            asset inputs:file = @../Textures/t_grocery_condiment_pepperShaker_a01_alb.png@
+            token inputs:sourceColorSpace = "sRGB"
+            prepend float2 inputs:st.connect = </Materials/m_opaque__organic__condiment_a01/Mapping.outputs:result>
+            token inputs:wrapS = "repeat"
+            token inputs:wrapT = "repeat"
+            float3 outputs:rgb
+        }
+
+        def Shader "Mapping" (
+            apiSchemas = ["NodeDefAPI"]
+        )
+        {
+            token info:id = "UsdTransform2d"
+            prepend float2 inputs:in.connect = </Materials/m_opaque__organic__condiment_a01/uvmap.outputs:result>
+            float inputs:rotation = 0
+            float2 inputs:scale = (1, 1)
+            float2 inputs:translation = (0, 0)
+            float2 outputs:result
+        }
+
+        def Shader "uvmap" (
+            apiSchemas = ["NodeDefAPI"]
+        )
+        {
+            token info:id = "UsdPrimvarReader_float2"
+            string inputs:varname = "st"
+            float2 outputs:result
+        }
+
+        def Shader "ORM" (
+            apiSchemas = ["NodeDefAPI", "ColorSpaceAPI"]
+        )
+        {
+            token colorSpace:name = "data"
+            token info:id = "UsdUVTexture"
+            asset inputs:file = @../Textures/t_grocery_condiment_pepperShaker_a01_orm.png@
+            token inputs:sourceColorSpace = "raw"
+            prepend float2 inputs:st.connect = </Materials/m_opaque__organic__condiment_a01/Mapping.outputs:result>
+            token inputs:wrapS = "repeat"
+            token inputs:wrapT = "repeat"
+            float outputs:b
+            float outputs:g
+        }
+
+        def Shader "Normal" (
+            apiSchemas = ["NodeDefAPI", "ColorSpaceAPI"]
+        )
+        {
+            token colorSpace:name = "data"
+            token info:id = "UsdUVTexture"
+            float4 inputs:bias = (-1, -1, -1, -1)
+            asset inputs:file = @../Textures/t_grocery_condiment_pepperShaker_a01_nor.png@
+            float4 inputs:scale = (2, 2, 2, 2)
+            token inputs:sourceColorSpace = "raw"
+            prepend float2 inputs:st.connect = </Materials/m_opaque__organic__condiment_a01/Mapping.outputs:result>
+            token inputs:wrapS = "repeat"
+            token inputs:wrapT = "repeat"
+            float3 outputs:rgb
+        }
+
+        def Shader "OmniPBR_Shader" (
+            apiSchemas = ["NodeDefAPI"]
+        )
+        {
+            token info:id = "mdl:OmniPBR"
+            token info:implementationSource = "sourceAsset"
+            asset info:mdl:sourceAsset = @./materials/OmniPBR.mdl@
+            token info:mdl:sourceAsset:subIdentifier = "OmniPBR"
+            float inputs:bump_factor = 1
+            asset inputs:diffuse_texture = @../Textures/t_grocery_condiment_pepperShaker_a01_alb.png@ (
+                colorSpace = "sRGB"
+            )
+            color3f inputs:emissive_color = (1, 1, 1)
+            float inputs:emissive_intensity = 0
+            bool inputs:enable_ORM_texture = 1
+            bool inputs:flip_tangent_u = 0
+            bool inputs:flip_tangent_v = 1
+            float inputs:metallic_texture_influence = 1
+            asset inputs:normalmap_texture = @../Textures/t_grocery_condiment_pepperShaker_a01_nor.png@ (
+                colorSpace = "raw"
+            )
+            float inputs:opacity_constant = 1
+            asset inputs:ORM_texture = @../Textures/t_grocery_condiment_pepperShaker_a01_orm.png@ (
+                colorSpace = "raw"
+            )
+            float inputs:reflection_roughness_texture_influence = 1
+            float inputs:specular_level = 0.5
+            float2 inputs:texture_scale = (1, 1)
+            token outputs:out
+        }
+    }
+
+    def Material "m_trans__glass__condiment_a01" (
+        apiSchemas = ["ColorSpaceAPI", "SemanticsLabelsAPI:material"]
+    )
+    {
+        token colorSpace:name = "lin_rec709_scene"
+        custom token[] omni:simready:nonvisual:attributes = ["visually_transparent"]
+        custom token omni:simready:nonvisual:base = "clear_glass"
+        custom token omni:simready:nonvisual:coating = "none"
+        token outputs:displacement (
+            displayGroup = "Outputs"
+        )
+        prepend token outputs:mdl:surface.connect = </Materials/m_trans__glass__condiment_a01/OmniGlass_Shader.outputs:out>
+        token outputs:surface (
+            displayGroup = "Outputs"
+        )
+        prepend token outputs:surface.connect = </Materials/m_trans__glass__condiment_a01/Principled_BSDF.outputs:surface>
+        token outputs:volume (
+            displayGroup = "Outputs"
+        )
+        custom bool paused = 0
+        custom bool pbr_needs_sync = 1
+        custom int pxr:usd:physics_density = 2500
+        custom double pxr:usd:physics_dynamicFriction = 0.4
+        custom double pxr:usd:physics_fillRatio = 0.9
+        custom double pxr:usd:physics_restitution = 0.05
+        custom double pxr:usd:physics_staticFriction = 0.4
+        custom double pxr:usd:physics_thickness = 0.006
+        custom string pxr:usd:physics_type = "glass"
+        token[] semantics:labels:material = ["clear_glass"]
+
+        def Shader "Principled_BSDF" (
+            apiSchemas = ["NodeDefAPI"]
+        )
+        {
+            token info:id = "UsdPreviewSurface"
+            float inputs:clearcoat = 0
+            float inputs:clearcoatRoughness = 0.03
+            color3f inputs:diffuseColor = (0.8, 0.8, 0.8)
+            float inputs:ior = 1.5
+            float inputs:metallic = 0
+            float inputs:opacity = 1
+            prepend float inputs:roughness.connect = </Materials/m_trans__glass__condiment_a01/Image_Texture.outputs:r>
+            float inputs:specular = 0.5
+            token outputs:surface
+        }
+
+        def Shader "Image_Texture" (
+            apiSchemas = ["NodeDefAPI", "ColorSpaceAPI"]
+        )
+        {
+            token colorSpace:name = "srgb_rec709_display"
+            token info:id = "UsdUVTexture"
+            asset inputs:file = @../Textures/t_grocery_condiment_pepperShaker_a01_rou.png@
+            token inputs:sourceColorSpace = "sRGB"
+            prepend float2 inputs:st.connect = </Materials/m_trans__glass__condiment_a01/uvmap.outputs:result>
+            token inputs:wrapS = "repeat"
+            token inputs:wrapT = "repeat"
+            float outputs:r
+        }
+
+        def Shader "uvmap" (
+            apiSchemas = ["NodeDefAPI"]
+        )
+        {
+            token info:id = "UsdPrimvarReader_float2"
+            string inputs:varname = "st"
+            float2 outputs:result
+        }
+
+        def Shader "OmniGlass_Shader" (
+            apiSchemas = ["NodeDefAPI"]
+        )
+        {
+            token info:id = "mdl:OmniGlass"
+            token info:implementationSource = "sourceAsset"
+            asset info:mdl:sourceAsset = @./materials/OmniGlass.mdl@
+            token info:mdl:sourceAsset:subIdentifier = "OmniGlass"
+            float inputs:cutout_opacity = 0.1
+            bool inputs:enable_ORM_texture = 0
+            bool inputs:flip_tangent_u = 0
+            bool inputs:flip_tangent_v = 0
+            color3f inputs:glass_color = (0.9063318, 0.9063318, 0.9063318)
+            float inputs:glass_ior = 1.5
+            float inputs:reflection_roughness_texture_influence = 1
+            asset inputs:roughness_texture = @../Textures/t_grocery_condiment_pepperShaker_a01_rou.png@ (
+                colorSpace = "raw"
+            )
+            float inputs:roughness_texture_influence = 1
+            token outputs:out
+        }
+    }
+}
+

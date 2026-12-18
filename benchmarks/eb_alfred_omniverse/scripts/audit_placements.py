@@ -17,30 +17,51 @@ EPSILON = 1e-6
 
 def placement_bounds(state, object_id):
     obj = state.objects[object_id]
+    extent = obj.proxy_extent
     if obj.parent is None:
-        return {"parent": None, "floor_gap_m": obj.position[2] - obj.size[2] / 2}
+        return {"parent": None, "floor_gap_m": obj.position[2] - extent[2] / 2}
 
     target = state.objects[obj.parent]
+    target_extent = target.proxy_extent
     margins = [
-        (target.size[i] - obj.size[i]) / 2 - abs(obj.position[i] - target.position[i])
+        (target_extent[i] - extent[i]) / 2 - abs(obj.position[i] - target.position[i])
         for i in range(3)
     ]
     surface = target.placement_z_offset
     if surface is None:
         surface = 0 if target.openable else target.size[2] / 2
+    bottom = obj.position[2] - extent[2] / 2 - target.position[2]
+    surfaces = set(target.placement_surfaces) or {surface}
+    if target.placement_regions:
+        surfaces = {region[4] for region in target.placement_regions}
+    # Flat objects can share a stack in the same logical receptacle.
+    for sibling in state.objects.values():
+        if sibling is obj or sibling.parent!=obj.parent or sibling.category not in {
+                "Newspaper","Book","CD","CreditCard","Cloth","HandTowel","Towel","Plate"}:
+            continue
+        if all(abs(obj.position[i]-sibling.position[i]) <= sibling.proxy_extent[i]/2
+               for i in range(2)):
+            top=sibling.position[2]+sibling.proxy_extent[2]/2-target.position[2]
+            if abs(bottom-top)<.005:surfaces.add(top)
+    support = min(surfaces, key=lambda height: abs(bottom-height))
+    # A shelf divides the cavity, so the next measured level limits headroom.
+    ceiling = min((height for height in surfaces if height > support+EPSILON),
+                  default=target.size[2]/2)
+    vertical_clearance = min(margins[2], ceiling-(bottom+extent[2]))
     overlap_ids = [
         other.object_id for other in state.objects.values()
         if other.parent == obj.parent and other.object_id != object_id
         and all(
-            (obj.size[i] + other.size[i]) / 2 - abs(obj.position[i] - other.position[i]) > EPSILON
+            (extent[i] + other.proxy_extent[i]) / 2 - abs(obj.position[i] - other.position[i]) > EPSILON
             for i in range(3)
         )
     ]
     return {
         "parent": target.object_id,
         "horizontal_clearance_m": margins[:2],
-        "vertical_clearance_m": margins[2] if target.category in ENCLOSED_RECEPTACLES else None,
-        "support_gap_m": obj.position[2] - obj.size[2] / 2 - target.position[2] - surface,
+        "vertical_clearance_m": vertical_clearance if target.category in ENCLOSED_RECEPTACLES else None,
+        "support_gap_m": bottom - support,
+        "selected_support_z_m": target.position[2] + support,
         "overlapping_sibling_proxies": overlap_ids,
     }
 

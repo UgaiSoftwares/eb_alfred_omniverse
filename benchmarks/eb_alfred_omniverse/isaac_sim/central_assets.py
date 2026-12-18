@@ -36,13 +36,22 @@ MODELS = {
     "ToiletPaperHanger": "fixture_toiletPaperHolder_double_a01",
     "SoapBar": "cleaning_barSoap_a01",
     "SoapBottle": "cleaning_soapDispenser_a01",
-    "Cart": "equipment_mechanic_work_tray_cart_i01",
+    "Cart": "equipment_tool_organizer_cart_j01",
     "DishSponge": "cleaning_sponge_b01",
     "Cloth": "cleaning_cloth_crumpled_a01",
     "Pencil": "stationery_pencil_watercolor_yellow_a01",
     "Pan": "cookware_saucePan_aged_a01",
     "Pot": "cookware_pot_copper_c01",
     "StoveBurner": "appliance_gasStove_table_a01",
+    "Egg": "food_egg_chicken_a01",
+    "Glassbottle": "container_bottle_glass_a01",
+    "WineBottle": "grocery_riceWine_bottled_a01",
+    "PaperTowelRoll": "consumable_paperTowel_roll_a01",
+    "SaltShaker": "grocery_condiment_saltShaker_a01",
+    "PepperShaker": "grocery_condiment_pepperShaker_a01",
+    "ScrubBrush": "cleaning_brush_a01",
+    "Chair": "furniture_chair_wooden_old_a01",
+    "Toaster": "appliance_toaster_a01",
 }
 
 
@@ -59,6 +68,7 @@ def model_path(name):
         "Fridge", "SprayBottle", "Sofa", "Mug", "Shelf", "Apple", "Bread",
         "Tomato", "Knife", "Cup", "GarbageCan", "ToiletPaperHanger",
         "SoapBar", "SoapBottle", "Cart", "DishSponge", "Pencil", "Box", "Candle", "Potato",
+        "Egg", "Glassbottle", "PaperTowelRoll", "ScrubBrush", "Toaster",
     )
     suffix = "usd" if name in {MODELS[key] for key in binary_categories} else "usda"
     return Path(name, "simready_usd", f"sm_{name}_01.{suffix}")

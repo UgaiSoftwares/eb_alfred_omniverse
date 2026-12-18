@@ -270,3 +270,92 @@
 - 公式固定セットの73フロア・130軌跡を再監査した。外部の NVIDIA パックを指定しない場合に簡易形状へ落ちていた冷蔵庫、電子レンジ、机、ソファ、食器、食材などに既存モデルを同梱し、48カテゴリを補完した。NVIDIA パックが利用できる場合は、タンク付き便器を除いて既存の参照優先順位を維持する。[同梱モデルの出典](benchmarks/eb_alfred_omniverse/isaac_sim/props/fallback/README.md)
 - 全浴室の便器を Grab3D のタンク付きモデルに差し替え、タンクのふたへ配置する。代表シーンで紙ロール・ティッシュ箱と描画メッシュの支持面との差を4.5 mm以内と確認した。同梱の冷蔵庫、電子レンジ、戸棚では、扉が開き閉じた位置に戻ることを確認した。
 - 外部アセットパックを指定せずに、Isaac Sim 5.1.0（GPU 2、256×256、シード0）で公式全300試行を再生した。全試行で初期配置の全オブジェクトに描画アセットが割り当てられた。初期 GC、行動応答、途中採点、終了理由は公式 AI2-THOR と一致し、SR 99.67%、GC 99.83%。ユニットテスト48件が通過し、全73フロアの RGB を保存した。[試行別の使用アセット、RGB、比較結果](benchmarks/eb_alfred_omniverse/results/bundled-asset-audit/)
+
+## 2026-12-18 EmbodiedBench 評価ランナーとの接続
+
+- EmbodiedBench-AIST の `embodiedbench.main` に `env=eb-alf-omniverse` を追加するインストーラーを実装した。既存の Python 3.9 の VLMPlanner と Isaac Sim 5.1.0 の Python 3.11 を別プロセスで接続する。公式の固定セット300試行、公式プロンプトと few-shot 例、RGB・行動 ID・フィードバックの交換、複数行動計画と失敗時の再計画、SR/GC・モデル応答・トークン使用量の保存に対応した。
+- このマシンの `/home/ugai/AOI/EmbodiedBench-AIST` に登録し、公式データと既存 NVIDIA アセット3パックを `/home/ugai/.local/share/eb-alfred-omniverse/` に保存した。既定の GPU は2、seed は0、RGB は500×500。起動時の外部 USD 材質コンパイルを考慮し、描画安定待ちの上限を120秒に延長した。
+- 模擬 Chat Completions API を用いた実機統合テストで、`base[0]` のおたま洗浄試行が10行動で成功し、SR/GC = 1/1。500×500 RGB が API リクエストに含まれ、モデル名 `gpt-5.6-luna` が送信された。初回の256×256・外部アセット試行では描画安定待ちタイムアウトを観測した。ユニットテストは50件成功。モデル一覧 API でも `gpt-5.6-luna` が利用可能であることを確認した。
+- 実 API でも `env=eb-alf-omniverse model_name=gpt-5.6-luna exp_name=baseline eval_sets=[base] +selected_indexes=[0] n_shots=0` を実行した。GPU 2、seed 0、500×500 RGB で全30行動を完走し、API 応答とシミュレーターの終了、集計ファイルを確認した。試行結果は SR=0、GC=1/3（step_limit）。結果は `benchmarks/eb_alfred_omniverse/results/embodiedbench/live-8it6lysk/` に保存した。公式300試行の GPT 評価は未実施。
+
+## 2026-12-18 GPT-6-luna 接続・評価
+
+- モデル API で `gpt-6-luna` を確認した。従来の `max_tokens` が HTTP 400 で拒否されたため、EmbodiedBench-AIST の `embodiedbench/planner/remote_model.py` の GPT-6 系にも GPT-5 系と同じ `max_completion_tokens` と温度引数の省略を適用した。
+- GPT-5.6-luna と同じ条件（公式 `base[0]`、FloorPlan4、GPU 2、seed 0、500×500 RGB、`n_shots=0`）で実評価を完了した。7行動後に空の計画を返して終了し、SR=0、GC=1/3。API と環境の例外はなく、ユニットテスト50件が成功した。結果は `benchmarks/eb_alfred_omniverse/results/embodiedbench/gpt-6-luna-kfzzf185/` に保存した。
+
+## 2026-12-18 GPT-6-luna base 50試行
+
+- `model_name=gpt-6-luna exp_name=baseline eval_sets=[base]` で公式 base 全50試行の実評価を開始した（GPU 2、seed 0、500×500 RGB、few-shot 10、down_sample_ratio=1）。出力先は `benchmarks/eb_alfred_omniverse/results/embodiedbench/gpt-6-luna-base50-k0ddavo1/`。
+- 50試行すべてを完了し、固定セットとのタスク ID・repeat_idx の照合で欠落と重複がないことを確認した。SR 88.00%（成功44/50）、GC 90.67%、平均8.4行動。例外0件、API 69回、入力417,783トークン、出力51,791トークン、実行時間約10分56秒。失敗したのは base[19,25,34,37,44,48] で、5件が空の計画による終了、1件が30行動上限に到達した。[集計](benchmarks/eb_alfred_omniverse/results/embodiedbench/gpt-6-luna-base50-k0ddavo1/summary.json)
+
+## 2026-12-18 GPT-6-luna base 失敗分析
+
+- 失敗6試行の指示、モデル計画、行動応答、RGB、固定参照行動列を照合した。対象カテゴリの解釈違いが5件、同一鍵の再取得が1件。公式コードの AI2-THOR に生成済み行動列を再生し、全6試行の最終 SR/GC と終了理由が移植版と一致した。base[44] は500×500の初期化が停止したため300×300で再生した。
+- 自由行動での互換性差として、base[25] の Pen と base[34] の Pan の探索成否、base[37] の Cup への追加収納時の拒否・保持状態を確認した。元の50試行の成績は保持した。[失敗分析と改善優先順位](benchmarks/eb_alfred_omniverse/docs/gpt6_luna_base_failure_analysis.md)
+
+## 2026-12-18 全フロアプランの簡易アセット棚卸し
+
+- 73フロア、130軌跡、300試行の初期物体4,423件を既存の描画監査と照合し、現在の外部パックあり・なしの USD 参照選択も確認した。未割当の初期描画モデル0件。ローポリゴンの既存モデル・切片の近似として6カテゴリ（タオル掛け、パン・レタス・トマト・リンゴ・ジャガイモの切片）が23フロアに残る。全フロア別一覧と物体 ID・モデル出典の CSV を保存した。[棚卸し結果](benchmarks/eb_alfred_omniverse/docs/simplified_asset_inventory.md)
+
+## 2026-12-18 タオル掛けの既存アセット調査
+
+- 取得済み NVIDIA SimReady・Residential・Furniture & Misc の検索と SimReady の3,285モデルの名称索引を確認し、壁付けタオルバーに該当する専用モデルを確認できなかった。外部候補として Sweet Home 3D の Andrew Kator & Jennifer Legaz 製 Towel-rack を取得した。OBJ は3,164頂点・3,014面、タオルを含まないバーおよび支持部の2オブジェクトで、CC BY 3.0 US の帰属表示を条件に改変・再配布可能。FloorPlan408・419 の置き換え候補とした。[配布ページ](https://www.sweethome3d.com/free-3d-models/)・[取得ファイル](benchmarks/eb_alfred_omniverse/results/towel-rack-search/katorlegaz-towel-rack.zip)
+- Innerscene の CC0 クローム製タオルバーも候補として発見したが、直接の取得試行ではモデルの代わりにダウンロード制限の通知が返された。現時点は候補調査までで、シーンへの反映は実施していない。
+
+## 2026-12-18 タオル掛けの置き換え
+
+- Andrew Kator & Jennifer Legaz の壁付け Towel-rack（CC BY 3.0 US、3,014面）を Isaac Sim 5.1 Asset Converter で USD に変換し、出典・原本・ライセンスとともに同梱した。FloorPlan408・419 では取付部を浴室の壁面に合わせ、独立したタオルの位置をバーに合わせた。[モデル出典](benchmarks/eb_alfred_omniverse/isaac_sim/props/katorlegaz_towel_rack/README.md)
+- GPU 2、500×500 RGB、既存3パック指定で両フロアの全10固定試行を再生し、SR/GC=1/1、例外0件。初期 GC、行動応答、途中採点、終了理由は前回の参照照合済みの結果と一致した。ユニットテスト50件成功。簡易・近似アセット一覧からタオル掛けを除外し、残り5カテゴリ・21フロアとした。[描画・集計](benchmarks/eb_alfred_omniverse/results/towel-rack-replacement/)
+
+## 2026-12-18 切断食材5カテゴリの外観改善と次の改善案
+
+- レタスは Grab3D の元モデルの連結成分から外葉を分離した。トマト、パン、リンゴ、ジャガイモは NVIDIA SimReady の元メッシュを2平面でクリップし、元の外皮 UV・テクスチャを維持した切片を作成した。断面には CC0 写真をテクスチャとして使用し、すべてのモデルを USD として同梱した。隣接する切片の描画上の間隔を調整し、既存の論理切片数・採点・衝突プロキシを維持した。[モデルの出典と加工方法](benchmarks/eb_alfred_omniverse/isaac_sim/props/derived_food_slices/README.md)
+- GPU 2、500×500 RGB で5種類の切断後の画像を取得した。該当する公式固定67試行すべてで、参照照合済みの旧ログと初期GC、行動応答、途中採点、最終SR/GC・終了理由が一致した。SR=98.51%（66/67）、GC=99.25%、例外0件。既知のトマトの1件は旧環境と同じ部分達成で終了した。初回の描画プレビューではトマト切断時の描画安定待ちがタイムアウトしたが、別プロセスでの再描画と食材別の全67試行は完了した。ユニットテスト51件成功。[集計・RGB](benchmarks/eb_alfred_omniverse/results/food-slice-improvement/)
+- [食材以外の品質改善案](benchmarks/eb_alfred_omniverse/docs/asset_quality_improvement_plan.md) に、物体集合・カテゴリの視覚的識別性、収納・接触判定、壁・床・家具配置と視点の改善候補を優先順位付きで整理した。NVIDIA SimReady の島型家具・カート・シンク下収納などの既存モデル候補も記録した。
+
+## 2026-12-18 食材以外の品質改善
+
+- 公式 AI2-THOR の固定セット130軌跡・全73フロアの初期 RGB、物体 ID・カテゴリ・親容器・姿勢・到達可能位置を取得した。参照メタデータの物体総数は8,458件（構造部品を含む）。公式データから不足カテゴリを抽出し、既存の著作物・アセットパックを使って2,051個の非食材を補完した。既存の物体個体をアンカーに座標を整合させ、床・支持面・壁への配置候補に収まる物体を選んだ。実行時に目標カテゴリや参照行動列を使わず、軌跡 ID に対応した固定の補完データを読み込む。
+- FloorPlan311 に Pen とテレビ、FloorPlan24 に Pan 2個を追加した。FloorPlan23 は公式 RGB にある椅子付き食卓を採用した。FloorPlan401 には NVIDIA SimReady の金属製キャスター付きカートと Grab3D の白い棚を使用し、既存モデルから工具用パネル・棚の装飾物を除いた。FloorPlan202 の鍵4個の公式別名順を明示した。新規モデルの出典・ライセンスは [reference_inventory](benchmarks/eb_alfred_omniverse/isaac_sim/props/reference_inventory/) に記録した。
+- 実メッシュの中心線測定結果から、カートの支持面、ジョウロの底、Dresser 上のテレビ、コンロ上のフライパン、Cup の内底の高さを調整した。Cup/Mug に細長い食器・文房具を縦に収納し、FloorPlan23 の Cup に2個目を入れる場合の拒否と再試行後の落下を再現した。支持面の空き位置を探索することで、固定482回の配置操作に対する代理形状の重なりを、補完直後の207回から34回に減らした（従来の監査は84回）。横方向のはみ出しは従来46回から11回に減少し、全482回の配置応答は公式と一致した。
+- 参照到達可能範囲をアンカーに合わせて全73フロアの床・壁寸法を設定し、手前と反対側の壁、天井、室内照明を追加した。既存の床・壁テクスチャを再利用した。公式の開口部、全静的構造、視点の完全再現は引き続き差分が残る。
+- CPU 固定300試行は初期 GC、行動応答、途中採点、終了理由が以前の照合済み結果と一致し、SR=99.67%、GC=99.83%。ユニットテスト53件成功。既存の失敗6試行の生成行動再生では、Pen/Pan の探索成否と Cup の追加収納時の応答が公式と一致した。細部のメッセージ差は2件残った。[物体差分、配置監査、RGB、評価結果](benchmarks/eb_alfred_omniverse/results/nonfood-quality-improvement/)
+
+- 最終版のIsaac Sim 5.1.0（GPU 2、500×500、seed 0）固定300試行を完了した。公式 AI2-THOR との全300件の照合が一致し、SR=99.67%、GC=99.83%、例外0件。全9,129件の初期物体に描画アセットを割り当て、全73フロアの対照画像と対象操作のRGBを保存した。[最終集計・RGB](benchmarks/eb_alfred_omniverse/results/nonfood-quality-improvement/verified/)
+- GPT-6-luna の前回失敗したbase 6件を公式・改善版で同条件（10-shot、seed 0、5件500×500、base[44]のみ公式初期化停止により両環境300×300）で自由評価した。SR は両環境33.33%、GC は公式44.44%・改善版47.22%（改善前の同6件は SR=0%、GC=22.22%）。FloorPlan401・311（カート、Dresser）が成功に改善し、鍵の2個取得は公式のみ成功した。base全50件での改善後の自由評価は未実施。個別の結果と残る課題を [品質改善計画・実施結果](benchmarks/eb_alfred_omniverse/docs/asset_quality_improvement_plan.md) に記録した。[自由評価比較](benchmarks/eb_alfred_omniverse/results/nonfood-quality-improvement/gpt6-comparison.json)
+
+## 2026-12-18 個体数・収納部・開口部・初期カメラの再改善
+
+- 公式の130軌跡の初期スナップショットと前回の物体 ID 対応表を使用し、既存モデルが配置されていた物体の追加個体も含めて補完した。4,397個の状態レコードを追加し、軌跡単位の合計は4,047個から8,444個になった。公式8,458個に対するカテゴリ別不足数（個体数の差の正部分）は4,644から635へ減少した。既存カウンターの支持部や追加引き出し本体を含むため、カテゴリ別過剰数621件は残る。[カテゴリ別集計](benchmarks/eb_alfred_omniverse/results/reference-layout-refinement/category-counts.csv)
+- Grab3D の元モデルを加工した引き出し本体380件に独立して開閉可能な引き出しを組み合わせ、Drawer を26件から587件、Cabinet を97件から921件に増やした。コンロの4口レンジ・ノブ、棚の段、流しの外枠と盆を既存モデルの部品に対応付けた。卵、絵画、ポスター、シャワー扉やガラスも既存アセットで追加した。[素材と加工の出典](benchmarks/eb_alfred_omniverse/isaac_sim/props/reference_inventory/README.md)
+- Cabinet、Drawer、Fridge、Microwave の実メッシュ中心線を測定し、収納物の高さと使用可能な棚面を補正した。複数段を持つ容器では空きと上方余裕を持つ棚面を選択する。固定482回の配置操作は全件公式応答と一致した。横方向のはみ出し8回、収納内高さ超過0回、代理支持面の高さ差0回、兄弟物体の重なり42回。[配置監査](benchmarks/eb_alfred_omniverse/results/reference-layout-refinement/placement-audit-final.json)
+- 63フロアの公式 Window 全193個（130軌跡単位）に位置・向きを設定し、テクスチャ付き壁メッシュに矩形開口を設けた。公式メタデータの分離型シャワーには、既存のシャワー本体・独立した開閉扉8件・固定ガラス4件を配置した。公式の室内出入口の座標と実際の壁ポリゴンはメタデータから取得できていない。
+- 公式エージェントの初期水平位置・向き・カメラ俯角をアンカー座標変換で反映した。公式環境でカメラ高差0.675m・画角60度を確認し、移植版の初期カメラに適用した。移植版座標系に変換した公式位置との水平差の中央値は2.27mから0m、平均0.099m。98軌跡で変換後の座標と一致し、32軌跡は壁や家具との衝突回避位置を使用した。
+- CPU固定300試行の初期GC・行動応答・途中採点・終了理由は前回の照合済み結果とすべて一致した。SR=99.67%、GC=99.83%、ユニットテスト54件成功。最終版のGPU 2、500×500 RGBでの固定セット再検証を実施中。
+
+- 最終版のIsaac Sim 5.1.0（GPU 2、500×500 RGB、seed 0）で全300試行を再生した。並列実行の1プロセスで描画の安定待ちが長引いたため、未完了8試行を新しいプロセスで実行した。最終300件すべてで公式の初期GC、行動応答、途中採点、終了理由が一致し、SR=99.67%、GC=99.83%、例外0件。19,703件の初期物体に描画アセットを対応付けた（そのうち1,299件は既存モデルの部分形状を共有する構成部品）。全73フロアの比較RGBと収納・開口部の診断RGBを保存した。[固定評価](benchmarks/eb_alfred_omniverse/results/reference-layout-refinement/verified/)・[診断画像](benchmarks/eb_alfred_omniverse/results/reference-layout-refinement/details/)
+
+## 2026-12-18 不足個体・室内出入口・収納物の追加改善
+
+- 公式130軌跡の初期物体を再照合し、既存の公開モデルを用いた574レコード（うち扉・枠147件、共有モデル部品16件）を追加した。公式カテゴリ別の不足は635個から214個へ減少した。公式 Unity シーンのメッシュ・コライダー計測で、3,315件の名前付き物体の寸法を取得した。[残存不足一覧](benchmarks/eb_alfred_omniverse/results/reference-completion/remaining-objects.csv)
+- AI2-THOR のローカル Unity シーンから70フロアの97箇所の出入口を検出した（実際の扉・枠メッシュ81、壁断面による推定16）。既存の CC0 扉・枠アセットと壁開口を130軌跡の174箇所に適用した。窓193件を保持した。矩形室内への投影差の中央値0.981m、最大2.847mが残る。公式座標の根拠と変換結果を記録した。[出入口一覧](benchmarks/eb_alfred_omniverse/results/reference-completion/entrance-positions.csv)
+- 支持面の実寸を踏まえ、トイレのタンク上面・便座蓋への配置、補完物の空き領域探索、薄い物体の積み重ねを調整した。公式482回の配置操作の応答は全件一致し、重なり42→14件、横方向はみ出し8→6件、収納内高さ超過・支持面隙間0件。ユニットテスト55件成功。[配置監査](benchmarks/eb_alfred_omniverse/results/reference-completion/placement-audit.json)・[実施詳細](benchmarks/eb_alfred_omniverse/docs/asset_quality_improvement_plan.md#物体不足出入口収納物の追加改善)
+- 出入口の内側0.46mの代理領域を監査したところ、174箇所中59箇所は初期物体と重ならず、115箇所は既存家具等との重なりが残った。公式の壁・家具配置を再構成する際の残存課題として、[入口前の代理形状監査](benchmarks/eb_alfred_omniverse/results/reference-completion/entrance-clearance.json)に記録した。
+- 最終版のIsaac Sim 5.1.0、GPU 2、500×500 RGB、seed 0で公式固定300試行を再生し、全300件の初期GC・行動応答・途中採点・終了理由が公式と一致した。SR=99.67%、GC=99.83%、例外0件。描画アセットの割当は初期物体21,058/21,058件、うち共有メッシュ部品1,322件。補完データ・監査JSONの再生成一致を確認した。[全73フロア比較RGB](benchmarks/eb_alfred_omniverse/results/reference-completion/verified/all-floor-comparison.jpg)・[公式固定評価照合](benchmarks/eb_alfred_omniverse/results/reference-completion/verified/reference-comparison.json)
+
+## 2026-12-18 残存不足214個の追加と室内出入口の干渉解消
+
+- 残存していた公式カテゴリ不足214個を47フロア、86軌跡に全件追加した。既存公開モデルのカウンター・サイドテーブル等60レコードも支持面として追加し、130軌跡の初期物体は9,292レコードとなった。公式親カテゴリを持つ189個中135個は同じカテゴリに、残り54個は空いている代替支持面または床面に配置した。[復元個体一覧](benchmarks/eb_alfred_omniverse/results/reference-finished/restored-objects.csv)
+- 公式Unityの測定壁区間を利用して28フロアの48箇所を間仕切り開口として再構成した。その他の入口は室内外周壁面を調整し、公式変換位置との水平差の中央値0.981→0.643m、平均0.997→0.772m、最大2.847→2.229m。全174箇所の入口前の物体干渉を115→0件に削減し、扉枠相当領域の残存干渉21件も窓・壁付け家具等の微調整で全件解消した。窓開口193箇所を保持した。室内床面積の拡大率は中央値1.116倍、最大1.959倍である。[出入口位置](benchmarks/eb_alfred_omniverse/results/reference-finished/entrance-positions.csv)・[干渉監査](benchmarks/eb_alfred_omniverse/results/reference-finished/entrance-clearance.json)
+- CPU固定300試行の公式照合は全件一致。公式配置操作482件の成否一致、横方向はみ出し6件、開放面の物体同士の重なり14件、閉じた収納内高さ超過・支持面隙間0件を維持した。ユニットテスト56件成功。GPU 2で全300試行を再生し、扉枠の追加調整を行った21軌跡の50試行と比較画像用の代表2試行を最終データで追加再生した。全300試行の公式照合に成功し、SR=99.67%、GC=99.83%、例外0件。描画アセットは初期物体21,700/21,700件に割り当てた。補完データと監査JSONの再生成一致を確認した。[全73フロア比較RGB](benchmarks/eb_alfred_omniverse/results/reference-finished/verified/all-floor-comparison.jpg)・[公式固定評価照合](benchmarks/eb_alfred_omniverse/results/reference-finished/verified/reference-comparison.json)。[詳細](benchmarks/eb_alfred_omniverse/docs/asset_quality_improvement_plan.md#残存不足の全補完と出入口の干渉解消)
+
+## 2026-12-18 出入口の1.5m超の位置誤差と収納先54件の追加修正
+
+- 公式座標の移植版変換位置から1.5mを超えていた23箇所（14フロア・23軌跡）を再配置した。測定壁面の向きと寸法に沿って間仕切りを調整し、必要な家具・収納物・構成部品をまとめて移動した。FloorPlan203では同型の出入口の公式位置への割当を修正した。全174出入口で位置誤差1.5m超0件、中央値0.621m・平均0.648m・最大1.478m。入口前・扉枠の代理形状の物体干渉0件を維持した。[全174出入口の位置差](benchmarks/eb_alfred_omniverse/results/entrance-position-repair/entrance-positions.csv)・[最終干渉監査](benchmarks/eb_alfred_omniverse/results/entrance-position-repair/final-clearance.json)
+- 公式の収納先カテゴリが異なっていた54個（38軌跡）を全件修正した。調理器具29件は既存五徳21件・追加の既存CC0携帯コンロ8件を利用した。引き出し内の横倒し収納、家具の支持面再配置、12件の追加支持家具、FloorPlan412の実測寸法に合わせたシンク照明、浴槽カーテン・窓カーテン・TV台の公式部品関係を復元した。公式親カテゴリを持つ追加物体189/189件でカテゴリが一致した。不足カテゴリ0個、初期物体9,312レコード。[収納先修正一覧](benchmarks/eb_alfred_omniverse/results/storage-repair/corrected-receptacles.csv)・[最終監査](benchmarks/eb_alfred_omniverse/results/storage-repair/final-inventory.json)
+- CPU固定300試行は全件公式照合一致、公式配置操作482/482件一致、開放面の重なり14件、水平はみ出し6件、閉じた収納内高さ超過・支持面隙間0件を維持した。ユニットテスト58件成功。GPU 2、500×500 RGB、seed 0で最終300試行を再検証した。全300件公式照合一致、SR=99.67%、GC=99.83%、例外0件、初期描画アセット21,743/21,743件割当済み。両方の補正データ・監査JSONの再生成一致を確認した。[全73フロア比較RGB](benchmarks/eb_alfred_omniverse/results/storage-repair/verified/all-floor-comparison.jpg)・[公式固定評価照合](benchmarks/eb_alfred_omniverse/results/storage-repair/verified/reference-comparison.json)。
+
+## 2026-12-18 出入口の位置誤差0.8m超の修正
+
+- 全174出入口のうち位置誤差0.8mを超えていた33フロア・61軌跡の73箇所を再配置した。公式座標変換と測定壁面の向き・開口寸法を維持し、間仕切りと外周開口の候補探索、家具と収納物の一体移動を行った。位置誤差0.8m超73→0箇所、中央値0.621→0.352m、平均0.648→0.366m、最大1.478→0.788m。入口前・扉枠の代理形状干渉0件、窓開口193件、公式カテゴリ不足0件、追加物体の公式収納先カテゴリ189/189件の一致を維持した。初期カメラへの新たな物体の重なりは0件。475個の非出入口物体を移動し、最大移動量はFloorPlan309のベッドと収納物の2.592mであった。[位置誤差一覧](benchmarks/eb_alfred_omniverse/results/entrance-alignment/entrance-positions.csv)・[最終監査](benchmarks/eb_alfred_omniverse/results/entrance-alignment/final-clearance.json)
+- CPU固定300試行は全件公式照合一致。GPU 2で初回の修正データによる全300試行を再生し、家具の移動量を追加調整した3軌跡の9試行を最終配置で追加再生した。全300件で公式の初期GC・行動応答・途中採点・終了理由が一致し、SR=99.67%、GC=99.83%、例外0件。配置482回の成否一致、初期描画アセット21,743/21,743件割当済み、ユニットテスト58件成功。[全73フロア比較RGB](benchmarks/eb_alfred_omniverse/results/entrance-alignment/verified/all-floor-comparison.jpg)・[公式固定評価照合](benchmarks/eb_alfred_omniverse/results/entrance-alignment/verified/reference-comparison.json)。[詳細](benchmarks/eb_alfred_omniverse/docs/asset_quality_improvement_plan.md#出入口の位置誤差を08m以下に調整)

@@ -1,0 +1,4664 @@
+{
+  "trial_T20190906_181501_970690": {
+    "floor_plan": "FloorPlan1",
+    "updates": {},
+    "openings": [
+      {
+        "side": "back",
+        "along": -1.03925,
+        "center_z": 1.43,
+        "width": 0.6916,
+        "height": 0.7644,
+        "object_id": "reference_003_window",
+        "source_id": "Window|-02.23|+01.43|-01.20"
+      },
+      {
+        "side": "right",
+        "along": 1.5174566435665549,
+        "center_z": 1.0189799070358276,
+        "width": 0.91,
+        "height": 2.038,
+        "source": {
+          "name": "DoorFrame",
+          "game_object_id": 314,
+          "transform_id": 3447,
+          "mesh": "StandardDoorFrame1",
+          "center": [
+            -0.20000001788139343,
+            1.0189799070358276,
+            2.450000274926424
+          ],
+          "bounds": [
+            [
+              -0.6603500247001648,
+              0.0,
+              2.3732002712786198
+            ],
+            [
+              0.26034998893737793,
+              2.0379598140716553,
+              2.5268002785742283
+            ]
+          ],
+          "normal_axis": 2,
+          "width": 0.9099999642372132,
+          "height": 2.0379598140716553,
+          "bottom": 0.0,
+          "parents": [
+            "FloorPlan1",
+            "Structure"
+          ],
+          "evidence": "Unity scene mesh bounds",
+          "leaf": {
+            "name": "Door",
+            "game_object_id": 754,
+            "transform_id": 3886,
+            "mesh": "StandardDoor1",
+            "center": [
+              -0.19999998807907104,
+              1.0,
+              2.5
+            ],
+            "bounds": [
+              [
+                -0.6249999701976776,
+                0.0,
+                2.4719999693334103
+              ],
+              [
+                0.22499999403953552,
+                2.0,
+                2.5280000306665897
+              ]
+            ],
+            "normal_axis": 2,
+            "width": 0.8499999642372131,
+            "height": 2.0,
+            "bottom": 0.0,
+            "parents": [
+              "FloorPlan1",
+              "Structure"
+            ],
+            "evidence": "Unity scene mesh bounds"
+          },
+          "closed_leaf": true,
+          "source_wall_span": [
+            -2.4000100877549913,
+            2.4300001114606857
+          ]
+        },
+        "source_mapped_xy": [
+          1.5174566435665549,
+          2.084887794680074
+        ],
+        "projection_gap_m": 0.3061122053199261,
+        "is_entrance": true,
+        "object_id": "complete_001_doorway",
+        "mapped_xy": [
+          1.5174566435665549,
+          2.391
+        ]
+      },
+      {
+        "side": "back",
+        "along": 0.969265393161203,
+        "center_z": 1.0097999572753906,
+        "width": 0.91,
+        "height": 2.0196,
+        "source": {
+          "name": "DoorFrame",
+          "game_object_id": 572,
+          "transform_id": 3704,
+          "mesh": "StandardDoorFrame1 (2)",
+          "center": [
+            2.3974999599158697,
+            1.0097999572753906,
+            0.400000005960479
+          ],
+          "bounds": [
+            [
+              2.320699884097204,
+              -1.88105976798164e-17,
+              -0.06035007302915352
+            ],
+            [
+              2.4743000357345353,
+              2.0195999145507812,
+              0.8603500849501116
+            ]
+          ],
+          "normal_axis": 0,
+          "width": 0.9100001455710138,
+          "height": 2.0195999145507812,
+          "bottom": -1.88105976798164e-17,
+          "parents": [
+            "FloorPlan1",
+            "Structure"
+          ],
+          "evidence": "Unity scene mesh bounds",
+          "leaf": {
+            "name": "Door",
+            "game_object_id": 623,
+            "transform_id": 3756,
+            "mesh": "StandardDoor1 (2)",
+            "center": [
+              2.400000018998976,
+              1.0,
+              0.40000002086164194
+            ],
+            "bounds": [
+              [
+                2.371999851099357,
+                -6.858068013451708e-18,
+                -0.025000051923865008
+              ],
+              [
+                2.428000186898595,
+                2.0,
+                0.8250000936471489
+              ]
+            ],
+            "normal_axis": 0,
+            "width": 0.8500001455710139,
+            "height": 2.0,
+            "bottom": -6.858068013451708e-18,
+            "parents": [
+              "FloorPlan1",
+              "Structure"
+            ],
+            "evidence": "Unity scene mesh bounds"
+          },
+          "closed_leaf": true,
+          "source_wall_span": [
+            -2.8999997079372406,
+            2.499999910593033
+          ]
+        },
+        "source_mapped_xy": [
+          2.9310316596503876,
+          0.969265393161203
+        ],
+        "projection_gap_m": 0.0,
+        "is_entrance": true,
+        "object_id": "complete_002_doorway",
+        "mapped_xy": [
+          2.9310316596503876,
+          0.969265393161203
+        ]
+      },
+      {
+        "side": "partition",
+        "along": 1.18385,
+        "center_z": 1.05,
+        "width": 1.0777,
+        "height": 2.1,
+        "source": {
+          "name": "wall-lintel gap",
+          "center": [
+            -2.200132279168229,
+            1.05,
+            1.0391209125518799
+          ],
+          "normal_axis": 0,
+          "width": 1.0777419209480286,
+          "height": 2.1,
+          "bottom": 0.0,
+          "evidence": "wall cross-section (height estimated)",
+          "closed_leaf": false,
+          "source_wall_span": [
+            -0.3999999761581421,
+            2.4994997084140778
+          ]
+        },
+        "source_mapped_xy": [
+          0.42897270994358905,
+          1.317078811269716
+        ],
+        "projection_gap_m": 1.4471729567814848,
+        "is_entrance": true,
+        "mapped_xy": [
+          1.8699999999999999,
+          1.18385
+        ],
+        "partition": {
+          "axis": 0,
+          "fixed": 1.8699999999999999,
+          "low": 0.4006718091266417,
+          "high": 1.8860000000000001
+        }
+      }
+    ]
+  },
+  "trial_T20190906_182952_858723": {
+    "floor_plan": "FloorPlan203",
+    "updates": {
+      "complete_001_doorway": {
+        "position": [
+          -2.568,
+          -0.21164999999999967,
+          1.005143404006958
+        ],
+        "yaw": 180,
+        "approach_yaw": 180
+      },
+      "complete_002_doorway": {
+        "position": [
+          -2.048,
+          0.7383500000000001,
+          1.0051443576812744
+        ],
+        "yaw": 0,
+        "approach_yaw": 0
+      },
+      "complete_003_doorway": {
+        "position": [
+          -2.568,
+          -1.1116499999999998,
+          1.0051443576812744
+        ]
+      }
+    },
+    "openings": [
+      {
+        "side": "back",
+        "along": 0.7225,
+        "center_z": 1.712,
+        "width": 0.6916,
+        "height": 0.7644,
+        "object_id": "reference_009_window",
+        "source_id": "Window|+01.50|+01.71|+04.46"
+      },
+      {
+        "side": "left",
+        "along": -1.0433,
+        "center_z": 1.578,
+        "width": 0.6916,
+        "height": 0.7644,
+        "object_id": "reference_010_window",
+        "source_id": "Window|-04.21|+01.58|-01.98"
+      },
+      {
+        "side": "front",
+        "along": -0.21164999999999967,
+        "center_z": 1.005143404006958,
+        "width": 0.8367,
+        "height": 2.0103,
+        "source": {
+          "name": "FP203:Door.002",
+          "game_object_id": 342,
+          "transform_id": 2676,
+          "mesh": "FP203:Door.002",
+          "center": [
+            -6.537511978298426,
+            2.4896111488342285,
+            3.779010534286499
+          ],
+          "bounds": [
+            [
+              -6.5625119768083096,
+              1.4844677448272705,
+              3.3606633841991425
+            ],
+            [
+              -6.512511979788542,
+              3.4947545528411865,
+              4.197357684373856
+            ]
+          ],
+          "normal_axis": 0,
+          "width": 0.8366943001747131,
+          "height": 2.010286808013916,
+          "bottom": 1.4844677448272705,
+          "parents": [
+            "Structure"
+          ],
+          "evidence": "Unity scene mesh bounds",
+          "closed_leaf": true,
+          "source_wall_span": [
+            2.490041894360314,
+            5.375924742779711
+          ]
+        },
+        "source_mapped_xy": [
+          -1.8579699958044489,
+          0.4859221302002745
+        ],
+        "projection_gap_m": 0.9953639955765342,
+        "is_entrance": true,
+        "object_id": "complete_001_doorway",
+        "mapped_xy": [
+          -2.568,
+          -0.21164999999999967
+        ]
+      },
+      {
+        "side": "partition",
+        "along": 0.7383500000000001,
+        "center_z": 1.0051443576812744,
+        "width": 0.8367,
+        "height": 2.0103,
+        "source": {
+          "name": "FP203:Door.001",
+          "game_object_id": 344,
+          "transform_id": 2678,
+          "mesh": "FP203:Door.001",
+          "center": [
+            -6.538080044090748,
+            1.0095691084861755,
+            5.875907391309738
+          ],
+          "bounds": [
+            [
+              -6.55507986061275,
+              0.004424750804901123,
+              5.457559645175934
+            ],
+            [
+              -6.521080227568746,
+              2.01471346616745,
+              6.2942551374435425
+            ]
+          ],
+          "normal_axis": 0,
+          "width": 0.8366954922676086,
+          "height": 2.010288715362549,
+          "bottom": 0.004424750804901123,
+          "parents": [
+            "Structure"
+          ],
+          "evidence": "Unity scene mesh bounds",
+          "closed_leaf": true,
+          "source_wall_span": [
+            2.490041894360314,
+            7.250362953980803
+          ]
+        },
+        "source_mapped_xy": [
+          -1.8581688188317615,
+          1.2198360301584081
+        ],
+        "projection_gap_m": 0.5175564457925648,
+        "is_entrance": true,
+        "object_id": "complete_002_doorway",
+        "mapped_xy": [
+          -2.048,
+          0.7383500000000001
+        ],
+        "partition": {
+          "axis": 0,
+          "fixed": -2.048,
+          "low": 0.17000000000000007,
+          "high": 1.3067
+        }
+      },
+      {
+        "side": "front",
+        "along": -1.1116499999999998,
+        "center_z": 1.0051443576812744,
+        "width": 0.8367,
+        "height": 2.0103,
+        "source": {
+          "name": "FP203:Door",
+          "game_object_id": 346,
+          "transform_id": 2680,
+          "mesh": "FP203:Door",
+          "center": [
+            -6.511142086237669,
+            0.994534432888031,
+            1.9900228679180145
+          ],
+          "bounds": [
+            [
+              -6.528141904622316,
+              -0.010609924793243408,
+              1.571675717830658
+            ],
+            [
+              -6.494142267853022,
+              1.9996787905693054,
+              2.408370018005371
+            ]
+          ],
+          "normal_axis": 0,
+          "width": 0.8366943001747131,
+          "height": 2.010288715362549,
+          "bottom": -0.010609924793243408,
+          "parents": [
+            "Structure"
+          ],
+          "evidence": "Unity scene mesh bounds",
+          "closed_leaf": true,
+          "source_wall_span": [
+            -2.099637310349648,
+            5.375924742779711
+          ]
+        },
+        "source_mapped_xy": [
+          -1.8487405335831841,
+          -0.140223553028695
+        ],
+        "projection_gap_m": 1.2087197863464865,
+        "is_entrance": true,
+        "object_id": "complete_003_doorway",
+        "mapped_xy": [
+          -2.568,
+          -1.1116499999999998
+        ]
+      }
+    ]
+  },
+  "trial_T20190906_201007_149137": {
+    "floor_plan": "FloorPlan223",
+    "updates": {
+      "complete_001_doorway": {
+        "position": [
+          -1.0628,
+          0.5650000000000004,
+          1.0199999809265137
+        ],
+        "yaw": 0,
+        "approach_yaw": 0
+      },
+      "complete_005_armchair": {
+        "position": [
+          -1.6022,
+          -0.18500000000000005,
+          0.3533
+        ]
+      }
+    },
+    "openings": [
+      {
+        "side": "back",
+        "along": -0.2899,
+        "center_z": 1.507,
+        "width": 0.6916,
+        "height": 0.7644,
+        "object_id": "reference_004_window",
+        "source_id": "Window|+01.48|+01.51|-01.93"
+      },
+      {
+        "side": "back",
+        "along": -1.0899,
+        "center_z": 1.507,
+        "width": 0.6916,
+        "height": 0.7644,
+        "object_id": "refined_001_window",
+        "source_id": "Window|+03.48|+01.51|-01.93"
+      },
+      {
+        "side": "front",
+        "along": 0.5458000000000007,
+        "center_z": 1.507,
+        "width": 0.6916,
+        "height": 0.7644,
+        "object_id": "refined_002_window",
+        "source_id": "Window|-02.00|+01.51|-01.93"
+      },
+      {
+        "side": "partition",
+        "along": 0.5650000000000004,
+        "center_z": 1.0199999809265137,
+        "width": 0.91,
+        "height": 2.04,
+        "source": {
+          "name": "FP223:StandardDoorFrame1  1",
+          "game_object_id": 39,
+          "transform_id": 1970,
+          "mesh": "FP223:StandardDoorFrame1 ",
+          "center": [
+            -3.9499998092651367,
+            1.0199999809265137,
+            2.319999933242798
+          ],
+          "bounds": [
+            [
+              -4.024999804794788,
+              0.0,
+              1.8549999296665192
+            ],
+            [
+              -3.874999813735485,
+              2.0399999618530273,
+              2.7849999368190765
+            ]
+          ],
+          "normal_axis": 0,
+          "width": 0.9099999642372132,
+          "height": 2.0399999618530273,
+          "bottom": 0.0,
+          "parents": [
+            "FP223:StandardDoor1  1",
+            "Structure"
+          ],
+          "evidence": "Unity scene mesh bounds",
+          "leaf": {
+            "name": "FP223:StandardDoor1  1",
+            "game_object_id": 43,
+            "transform_id": 1973,
+            "mesh": "FP223:StandardDoor1 ",
+            "center": [
+              -3.9499998092651367,
+              1.0,
+              2.319999933242798
+            ],
+            "bounds": [
+              [
+                -3.9779999926686287,
+                0.0,
+                1.8949999511241913
+              ],
+              [
+                -3.9219996258616447,
+                2.0,
+                2.7449999153614044
+              ]
+            ],
+            "normal_axis": 0,
+            "width": 0.8499999642372131,
+            "height": 2.0,
+            "bottom": 0.0,
+            "parents": [
+              "Structure"
+            ],
+            "evidence": "Unity scene mesh bounds"
+          },
+          "closed_leaf": true,
+          "source_wall_span": [
+            -2.086363455948754,
+            3.1063637714740677
+          ]
+        },
+        "source_mapped_xy": [
+          -0.2199695582427979,
+          1.1965250016333124
+        ],
+        "projection_gap_m": 1.0531794629789337,
+        "is_entrance": true,
+        "object_id": "complete_001_doorway",
+        "mapped_xy": [
+          -1.0628,
+          0.5650000000000004
+        ],
+        "partition": {
+          "axis": 0,
+          "fixed": -1.0628,
+          "low": -0.11000000000000004,
+          "high": 1.1400000000000006
+        }
+      },
+      {
+        "side": "partition",
+        "along": 2.347530375,
+        "center_z": 1.0199999809265137,
+        "width": 0.91,
+        "height": 2.04,
+        "source": {
+          "name": "FP223:StandardDoorFrame1 ",
+          "game_object_id": 40,
+          "transform_id": 1971,
+          "mesh": "FP223:StandardDoorFrame1 ",
+          "center": [
+            3.5,
+            1.0199999809265137,
+            1.5
+          ],
+          "bounds": [
+            [
+              3.0349999964237213,
+              0.0,
+              1.4250000044703484
+            ],
+            [
+              3.9650000035762787,
+              2.0399999618530273,
+              1.5749999955296516
+            ]
+          ],
+          "normal_axis": 2,
+          "width": 0.9099999642372132,
+          "height": 2.0399999618530273,
+          "bottom": 0.0,
+          "parents": [
+            "FP223:StandardDoor1 ",
+            "Structure"
+          ],
+          "evidence": "Unity scene mesh bounds",
+          "leaf": {
+            "name": "FP223:StandardDoor1 ",
+            "game_object_id": 45,
+            "transform_id": 1975,
+            "mesh": "FP223:StandardDoor1 ",
+            "center": [
+              3.499999910593033,
+              1.0,
+              1.5
+            ],
+            "bounds": [
+              [
+                3.0749999284744263,
+                0.0,
+                1.4719999693334103
+              ],
+              [
+                3.9249998927116394,
+                2.0,
+                1.5280000306665897
+              ]
+            ],
+            "normal_axis": 2,
+            "width": 0.8499999642372131,
+            "height": 2.0,
+            "bottom": 0.0,
+            "parents": [
+              "Structure"
+            ],
+            "evidence": "Unity scene mesh bounds"
+          },
+          "closed_leaf": true,
+          "source_wall_span": [
+            0.09999990463256836,
+            4.286363854487069
+          ]
+        },
+        "source_mapped_xy": [
+          2.387530375,
+          0.9095250249983332
+        ],
+        "projection_gap_m": 0.040000000000000036,
+        "is_entrance": true,
+        "object_id": "complete_002_doorway",
+        "mapped_xy": [
+          2.347530375,
+          0.9095250249983332
+        ],
+        "partition": {
+          "axis": 1,
+          "fixed": 0.9095250249983332,
+          "low": 1.285,
+          "high": 2.952530375
+        }
+      },
+      {
+        "side": "partition",
+        "along": 2.037530406292438,
+        "center_z": 1.0199999809265137,
+        "width": 0.91,
+        "height": 2.04,
+        "source": {
+          "name": "FP223:StandardDoorFrame1",
+          "game_object_id": 41,
+          "transform_id": 1972,
+          "mesh": "FP223:StandardDoorFrame1",
+          "center": [
+            2.500000089406967,
+            1.0199999809265137,
+            -2.049999952316284
+          ],
+          "bounds": [
+            [
+              2.0350001752376556,
+              0.0,
+              -2.124999947845936
+            ],
+            [
+              2.9650000035762787,
+              2.0399999618530273,
+              -1.9749999567866325
+            ]
+          ],
+          "normal_axis": 2,
+          "width": 0.9099999642372132,
+          "height": 2.0399999618530273,
+          "bottom": 0.0,
+          "parents": [
+            "FP223:StandardDoor1",
+            "Structure"
+          ],
+          "evidence": "Unity scene mesh bounds",
+          "leaf": {
+            "name": "FP223:StandardDoor1",
+            "game_object_id": 47,
+            "transform_id": 1977,
+            "mesh": "FP223:StandardDoor1",
+            "center": [
+              2.4999999701976776,
+              1.0,
+              -2.049999952316284
+            ],
+            "bounds": [
+              [
+                2.074999988079071,
+                0.0,
+                -2.077999906614423
+              ],
+              [
+                2.924999952316284,
+                2.0,
+                -2.0219999980181456
+              ]
+            ],
+            "normal_axis": 2,
+            "width": 0.8499999642372131,
+            "height": 2.0,
+            "bottom": 0.0,
+            "parents": [
+              "Structure"
+            ],
+            "evidence": "Unity scene mesh bounds"
+          },
+          "closed_leaf": true,
+          "source_wall_span": [
+            1.9500000476837158,
+            3.049999713897705
+          ]
+        },
+        "source_mapped_xy": [
+          2.037530406292438,
+          -0.33297495831236634
+        ],
+        "projection_gap_m": 0.0,
+        "is_entrance": true,
+        "object_id": "complete_003_doorway",
+        "mapped_xy": [
+          2.037530406292438,
+          -0.33297495831236634
+        ],
+        "partition": {
+          "axis": 1,
+          "fixed": -0.33297495831236634,
+          "low": 1.4325304062924382,
+          "high": 2.642530406292438
+        }
+      }
+    ]
+  },
+  "trial_T20190906_202340_749336": {
+    "floor_plan": "FloorPlan423",
+    "updates": {
+      "complete_001_doorway": {
+        "position": [
+          -0.18700000000000006,
+          1.05,
+          1.0250057172775269
+        ]
+      },
+      "complete_004_showercabin": {
+        "position": [
+          -0.7889999999999999,
+          0.17000000000000004,
+          0.96
+        ]
+      },
+      "complete_005_showerdoor": {
+        "position": [
+          -1.1389999999999998,
+          0.17000000000000004,
+          1.02
+        ]
+      },
+      "complete_006_showerglass": {
+        "position": [
+          -0.7889999999999999,
+          -0.17999999999999994,
+          1.02
+        ]
+      }
+    },
+    "openings": [
+      {
+        "side": "left",
+        "along": -0.3387,
+        "center_z": 1.52,
+        "width": 0.6916,
+        "height": 0.7644,
+        "object_id": "refined_001_window",
+        "source_id": "Window|-04.13|+01.52|+01.50"
+      },
+      {
+        "side": "partition",
+        "along": -0.18700000000000006,
+        "center_z": 1.0250057172775269,
+        "width": 0.896,
+        "height": 2.05,
+        "source": {
+          "name": "FP423:DoorFrame.019",
+          "game_object_id": 388,
+          "transform_id": 1718,
+          "mesh": "FP423:DoorFrame.019",
+          "center": [
+            -1.403375118970871,
+            1.0495089041651227,
+            3.3234904184937477
+          ],
+          "bounds": [
+            [
+              -1.903375118970871,
+              -0.0005049956380389631,
+              3.2831275649368763
+            ],
+            [
+              -0.903375118970871,
+              2.0995228039682843,
+              3.363853272050619
+            ]
+          ],
+          "normal_axis": 2,
+          "width": 0.8960000252723694,
+          "height": 2.0500114345550537,
+          "bottom": -0.0005049956380389631,
+          "parents": [
+            "Structure"
+          ],
+          "evidence": "Unity scene mesh bounds",
+          "leaf": {
+            "name": "FP423:Door.019",
+            "game_object_id": 208,
+            "transform_id": 1542,
+            "mesh": "FP423:Door.019",
+            "center": [
+              -1.4033749997615814,
+              1.0085024284780957,
+              3.3419094551354647
+            ],
+            "bounds": [
+              [
+                -1.8213750123977661,
+                0.003496711200568825,
+                3.324562195688486
+              ],
+              [
+                -0.9853749871253967,
+                2.0135081457556225,
+                3.3592567145824432
+              ]
+            ],
+            "normal_axis": 2,
+            "width": 0.8360000252723694,
+            "height": 2.0100114345550537,
+            "bottom": 0.003496711200568825,
+            "parents": [
+              "FP423:DoorFrame.019",
+              "Structure"
+            ],
+            "evidence": "Unity scene mesh bounds"
+          },
+          "closed_leaf": true,
+          "source_wall_span": [
+            -3.3311595916748047,
+            0.11999999731779099
+          ]
+        },
+        "source_mapped_xy": [
+          1.1225639955732076,
+          0.5703088710366164
+        ],
+        "projection_gap_m": 1.3946545944096085,
+        "is_entrance": true,
+        "object_id": "complete_001_doorway",
+        "mapped_xy": [
+          -0.18700000000000006,
+          1.05
+        ],
+        "partition": {
+          "axis": 1,
+          "fixed": 1.05,
+          "low": -1.2209146072484593,
+          "high": 0.448
+        }
+      }
+    ]
+  },
+  "trial_T20190907_012519_974044": {
+    "floor_plan": "FloorPlan14",
+    "updates": {
+      "reference_001_chair": {
+        "position": [
+          0.585,
+          -2.11,
+          0.44
+        ]
+      },
+      "reference_002_chair": {
+        "position": [
+          0.18500000000000005,
+          -1.5243,
+          0.44
+        ]
+      },
+      "complete_001_doorway": {
+        "position": [
+          -0.12598804393089114,
+          -2.132368300818387,
+          1.0199998617172241
+        ],
+        "yaw": 0,
+        "approach_yaw": 0
+      }
+    },
+    "openings": [
+      {
+        "side": "back",
+        "along": 0.3936,
+        "center_z": 1.741,
+        "width": 0.6916,
+        "height": 0.7644,
+        "object_id": "reference_004_window",
+        "source_id": "Window|+00.78|+01.74|-01.89"
+      },
+      {
+        "side": "front",
+        "along": -1.2192,
+        "center_z": 1.588,
+        "width": 0.6916,
+        "height": 0.7644,
+        "object_id": "refined_001_window",
+        "source_id": "Window|-00.37|+01.59|+03.35"
+      },
+      {
+        "side": "partition",
+        "along": -2.132368300818387,
+        "center_z": 1.0199998617172241,
+        "width": 0.91,
+        "height": 2.04,
+        "source": {
+          "name": "StandardDoorFrame1 (2)",
+          "game_object_id": 299,
+          "transform_id": 2365,
+          "mesh": "StandardDoorFrame1",
+          "center": [
+            2.049999952316284,
+            1.0199998617172241,
+            2.5
+          ],
+          "bounds": [
+            [
+              1.9749998842328498,
+              -1.8369703617254827e-17,
+              2.0349999238699388
+            ],
+            [
+              2.1250000203997184,
+              2.0399997234344482,
+              2.9650000761300612
+            ]
+          ],
+          "normal_axis": 0,
+          "width": 0.9100000859663404,
+          "height": 2.0399997234344482,
+          "bottom": -1.8369703617254827e-17,
+          "parents": [
+            "StandardDoor1 (2)",
+            "FloorPlan14",
+            "Structure"
+          ],
+          "evidence": "Unity scene mesh bounds",
+          "leaf": {
+            "name": "StandardDoor1 (2)",
+            "game_object_id": 321,
+            "transform_id": 2386,
+            "mesh": "StandardDoor1",
+            "center": [
+              2.049999952316284,
+              1.0,
+              2.5
+            ],
+            "bounds": [
+              [
+                2.0219998607851304,
+                -6.8580306036944715e-18,
+                2.07499995701683
+              ],
+              [
+                2.0780000438474375,
+                2.0,
+                2.92500004298317
+              ]
+            ],
+            "normal_axis": 0,
+            "width": 0.8500000859663404,
+            "height": 2.0,
+            "bottom": -6.8580306036944715e-18,
+            "parents": [
+              "FloorPlan14",
+              "Structure"
+            ],
+            "evidence": "Unity scene mesh bounds"
+          },
+          "closed_leaf": true,
+          "source_wall_span": [
+            -1.9681817844879665,
+            3.318830989834261
+          ]
+        },
+        "source_mapped_xy": [
+          -0.12598804393089114,
+          -2.132368300818387
+        ],
+        "projection_gap_m": 0.0,
+        "is_entrance": true,
+        "object_id": "complete_001_doorway",
+        "mapped_xy": [
+          -0.12598804393089114,
+          -2.132368300818387
+        ],
+        "partition": {
+          "axis": 0,
+          "fixed": -0.12598804393089114,
+          "low": -2.7073683008183873,
+          "high": -1.11797516051936
+        }
+      },
+      {
+        "side": "back",
+        "along": -2.132368300818387,
+        "center_z": 1.0199998617172241,
+        "width": 0.91,
+        "height": 2.04,
+        "source": {
+          "name": "StandardDoorFrame1",
+          "game_object_id": 338,
+          "transform_id": 2403,
+          "mesh": "StandardDoorFrame1",
+          "center": [
+            -1.8499999046325686,
+            1.0199998617172241,
+            2.5
+          ],
+          "bounds": [
+            [
+              -1.9249999727160028,
+              -1.8369703617254827e-17,
+              2.0349999238699388
+            ],
+            [
+              -1.7749998365491344,
+              2.0399997234344482,
+              2.9650000761300612
+            ]
+          ],
+          "normal_axis": 0,
+          "width": 0.9100000859663404,
+          "height": 2.0399997234344482,
+          "bottom": -1.8369703617254827e-17,
+          "parents": [
+            "StandardDoor1",
+            "FloorPlan14",
+            "Structure"
+          ],
+          "evidence": "Unity scene mesh bounds",
+          "leaf": {
+            "name": "StandardDoor1",
+            "game_object_id": 244,
+            "transform_id": 2311,
+            "mesh": "StandardDoor1",
+            "center": [
+              -1.8499999046325686,
+              1.0,
+              2.5
+            ],
+            "bounds": [
+              [
+                -1.8779999961637222,
+                -6.8580306036944715e-18,
+                2.07499995701683
+              ],
+              [
+                -1.821999813101415,
+                2.0,
+                2.92500004298317
+              ]
+            ],
+            "normal_axis": 0,
+            "width": 0.8500000859663404,
+            "height": 2.0,
+            "bottom": -6.8580306036944715e-18,
+            "parents": [
+              "FloorPlan14",
+              "Structure"
+            ],
+            "evidence": "Unity scene mesh bounds"
+          },
+          "closed_leaf": true,
+          "source_wall_span": [
+            -1.2681819210368008,
+            3.349999785423279
+          ]
+        },
+        "source_mapped_xy": [
+          2.116541047902786,
+          -2.132368300818387
+        ],
+        "projection_gap_m": 0.0,
+        "is_entrance": true,
+        "object_id": "complete_002_doorway",
+        "mapped_xy": [
+          2.116541047902786,
+          -2.132368300818387
+        ]
+      }
+    ]
+  },
+  "trial_T20190907_054459_336922": {
+    "floor_plan": "FloorPlan6",
+    "updates": {
+      "table": {
+        "position": [
+          0.04499999999999993,
+          1.8050000000000002,
+          0.72
+        ]
+      },
+      "plate": {
+        "position": [
+          0.04499999999999993,
+          2.005,
+          0.785
+        ]
+      },
+      "lamp": {
+        "position": [
+          0.24499999999999988,
+          1.5350000000000001,
+          0.98
+        ]
+      },
+      "complete_002_doorway": {
+        "position": [
+          -0.025000000000000133,
+          0.8700000000000001,
+          1.0097999572753906
+        ]
+      }
+    },
+    "openings": [
+      {
+        "side": "back",
+        "along": 0.2468,
+        "center_z": 1.534,
+        "width": 0.6916,
+        "height": 0.7644,
+        "object_id": "reference_003_window",
+        "source_id": "Window|+01.51|+01.53|-01.50"
+      },
+      {
+        "side": "left",
+        "along": -0.1572,
+        "center_z": 1.521,
+        "width": 0.6916,
+        "height": 0.7644,
+        "object_id": "reference_004_window",
+        "source_id": "Window|+01.97|+01.52|+01.12"
+      },
+      {
+        "side": "partition",
+        "along": -0.685,
+        "center_z": 1.0097999572753906,
+        "width": 0.91,
+        "height": 2.0196,
+        "source": {
+          "name": "StandardDoorFrame1 (2)",
+          "game_object_id": 245,
+          "transform_id": 2804,
+          "mesh": "StandardDoorFrame1",
+          "center": [
+            1.9799998998642008,
+            1.0097999572753906,
+            2.2999999821186106
+          ],
+          "bounds": [
+            [
+              1.9049998324055346,
+              -1.8369703617254827e-17,
+              1.8396499033708251
+            ],
+            [
+              2.0549999673228667,
+              2.0195999145507812,
+              2.7603500608663962
+            ]
+          ],
+          "normal_axis": 0,
+          "width": 0.910000145571014,
+          "height": 2.0195999145507812,
+          "bottom": -1.8369703617254827e-17,
+          "parents": [
+            "StandardDoor1 (2)",
+            "FloorPlan6",
+            "Structure"
+          ],
+          "evidence": "Unity scene mesh bounds",
+          "leaf": {
+            "name": "StandardDoor1 (2)",
+            "game_object_id": 375,
+            "transform_id": 2931,
+            "mesh": "StandardDoor1",
+            "center": [
+              1.9799998234957412,
+              1.0,
+              2.2999999970197837
+            ],
+            "bounds": [
+              [
+                1.951999655596122,
+                -6.858068013451708e-18,
+                1.874999924234277
+              ],
+              [
+                2.0079999913953603,
+                2.0,
+                2.725000069805291
+              ]
+            ],
+            "normal_axis": 0,
+            "width": 0.850000145571014,
+            "height": 2.0,
+            "bottom": -6.858068013451708e-18,
+            "parents": [
+              "FloorPlan6",
+              "Structure"
+            ],
+            "evidence": "Unity scene mesh bounds"
+          },
+          "closed_leaf": true,
+          "source_wall_span": [
+            1.575000286102295,
+            3.049999713897705
+          ]
+        },
+        "source_mapped_xy": [
+          -0.1592669503274703,
+          -0.7621512406165137
+        ],
+        "projection_gap_m": 0.8243512920796803,
+        "is_entrance": true,
+        "object_id": "complete_001_doorway",
+        "mapped_xy": [
+          -0.98,
+          -0.685
+        ],
+        "partition": {
+          "axis": 0,
+          "fixed": -0.98,
+          "low": -1.27,
+          "high": -0.08000000000000004
+        }
+      },
+      {
+        "side": "partition",
+        "along": -0.025000000000000133,
+        "center_z": 1.0097999572753906,
+        "width": 0.91,
+        "height": 2.0196,
+        "source": {
+          "name": "StandardDoorFrame1",
+          "game_object_id": 540,
+          "transform_id": 3096,
+          "mesh": "StandardDoorFrame1",
+          "center": [
+            -1.5448000729084015,
+            1.0097999572753906,
+            -2.0
+          ],
+          "bounds": [
+            [
+              -2.005150079727173,
+              0.0,
+              -2.0749999955296516
+            ],
+            [
+              -1.0844500660896301,
+              2.0195999145507812,
+              -1.9250000044703484
+            ]
+          ],
+          "normal_axis": 2,
+          "width": 0.910000023841858,
+          "height": 2.0195999145507812,
+          "bottom": 0.0,
+          "parents": [
+            "StandardDoor1",
+            "FloorPlan6",
+            "Structure"
+          ],
+          "evidence": "Unity scene mesh bounds",
+          "leaf": {
+            "name": "StandardDoor1",
+            "game_object_id": 281,
+            "transform_id": 2838,
+            "mesh": "StandardDoor1",
+            "center": [
+              -1.5448000878095627,
+              1.0,
+              -2.000000076368451
+            ],
+            "bounds": [
+              [
+                -1.9698000997304916,
+                0.0,
+                -2.028000183403492
+              ],
+              [
+                -1.1198000758886337,
+                2.0,
+                -1.9719999693334103
+              ]
+            ],
+            "normal_axis": 2,
+            "width": 0.8500000238418579,
+            "height": 2.0,
+            "bottom": 0.0,
+            "parents": [
+              "FloorPlan6",
+              "Structure"
+            ],
+            "evidence": "Unity scene mesh bounds"
+          },
+          "closed_leaf": true,
+          "source_wall_span": [
+            -2.873454568898384,
+            0.974999925121665
+          ]
+        },
+        "source_mapped_xy": [
+          1.0744130401429406,
+          0.7428487531249999
+        ],
+        "projection_gap_m": 1.1067413755788706,
+        "is_entrance": true,
+        "object_id": "complete_002_doorway",
+        "mapped_xy": [
+          -0.025000000000000133,
+          0.8700000000000001
+        ],
+        "partition": {
+          "axis": 1,
+          "fixed": 0.8700000000000001,
+          "low": -0.9069299993105234,
+          "high": 0.5499999999999998
+        }
+      }
+    ]
+  },
+  "trial_T20190907_065522_867032": {
+    "floor_plan": "FloorPlan324",
+    "updates": {},
+    "openings": [
+      {
+        "side": "front",
+        "along": -0.8886,
+        "center_z": 1.409,
+        "width": 0.6916,
+        "height": 0.7644,
+        "object_id": "refined_001_window",
+        "source_id": "Window|+00.99|+01.41|-02.69"
+      },
+      {
+        "side": "front",
+        "along": 0.4874,
+        "center_z": 1.409,
+        "width": 0.6916,
+        "height": 0.7644,
+        "object_id": "refined_002_window",
+        "source_id": "Window|-00.49|+01.41|-02.69"
+      },
+      {
+        "side": "partition",
+        "along": -2.356207963589727,
+        "center_z": 1.0200067949295044,
+        "width": 0.91,
+        "height": 2.04,
+        "source": {
+          "name": "FP324:StandardDoorFrame1.020",
+          "game_object_id": 73,
+          "transform_id": 1409,
+          "mesh": "FP324:StandardDoorFrame1.020",
+          "center": [
+            2.5612088441848755,
+            1.0200012538469991,
+            -1.0517513230443
+          ],
+          "bounds": [
+            [
+              2.096208930015564,
+              -2.4476286057506513e-05,
+              -1.1271039545536041
+            ],
+            [
+              3.026208758354187,
+              2.0400269839800558,
+              -0.976398691534996
+            ]
+          ],
+          "normal_axis": 2,
+          "width": 0.9099998450279236,
+          "height": 2.040013589859009,
+          "bottom": -2.4476286057506513e-05,
+          "parents": [
+            "FP324:StandardDoor1.020",
+            "Structure"
+          ],
+          "evidence": "Unity scene mesh bounds",
+          "leaf": {
+            "name": "FP324:StandardDoor1.020",
+            "game_object_id": 237,
+            "transform_id": 1571,
+            "mesh": "FP324:StandardDoor1.020",
+            "center": [
+              2.5612088441848755,
+              1.000001392129775,
+              -1.0517409471794963
+            ],
+            "bounds": [
+              [
+                2.1362089216709137,
+                -5.402799729381513e-06,
+                -1.080025172792375
+              ],
+              [
+                2.9862087666988373,
+                2.0000081870592794,
+                -1.0234567215666175
+              ]
+            ],
+            "normal_axis": 2,
+            "width": 0.8499998450279236,
+            "height": 2.000013589859009,
+            "bottom": -5.402799729381513e-06,
+            "parents": [
+              "Structure"
+            ],
+            "evidence": "Unity scene mesh bounds"
+          },
+          "closed_leaf": true,
+          "source_wall_span": [
+            1.914999634027481,
+            3.657418131828308
+          ]
+        },
+        "source_mapped_xy": [
+          0.8680714659560808,
+          -2.356207963589727
+        ],
+        "projection_gap_m": 0.9349285340439192,
+        "is_entrance": true,
+        "object_id": "complete_001_doorway",
+        "mapped_xy": [
+          1.803,
+          -2.356207963589727
+        ],
+        "partition": {
+          "axis": 0,
+          "fixed": 1.803,
+          "low": -3.349,
+          "high": -1.751207963589727
+        }
+      },
+      {
+        "side": "back",
+        "along": -0.4904555228123246,
+        "center_z": 1.0200067949295044,
+        "width": 0.91,
+        "height": 2.04,
+        "source": {
+          "name": "FP324:StandardDoorFrame1 ",
+          "game_object_id": 312,
+          "transform_id": 1644,
+          "mesh": "FP324:StandardDoorFrame1 ",
+          "center": [
+            0.5612096786499023,
+            1.0200011730194092,
+            1.3482466004788876
+          ],
+          "bounds": [
+            [
+              0.09620967507362366,
+              -2.4557113647460938e-05,
+              1.2728940062224865
+            ],
+            [
+              1.026209682226181,
+              2.040026903152466,
+              1.4235991947352886
+            ]
+          ],
+          "normal_axis": 2,
+          "width": 0.9099999642372132,
+          "height": 2.040013589859009,
+          "bottom": -2.4557113647460938e-05,
+          "parents": [
+            "FP324:StandardDoor1 ",
+            "Structure"
+          ],
+          "evidence": "Unity scene mesh bounds",
+          "leaf": {
+            "name": "FP324:StandardDoor1 ",
+            "game_object_id": 197,
+            "transform_id": 1531,
+            "mesh": "FP324:StandardDoor1 ",
+            "center": [
+              0.5612097084522247,
+              1.0000014305114746,
+              1.3482569456100464
+            ],
+            "bounds": [
+              [
+                0.13620972633361816,
+                -5.364418029785156e-06,
+                1.3199726454913616
+              ],
+              [
+                0.9862096905708313,
+                2.000008225440979,
+                1.3765412457287312
+              ]
+            ],
+            "normal_axis": 2,
+            "width": 0.8499999642372131,
+            "height": 2.000013589859009,
+            "bottom": -5.364418029785156e-06,
+            "parents": [
+              "Structure"
+            ],
+            "evidence": "Unity scene mesh bounds"
+          },
+          "closed_leaf": true,
+          "source_wall_span": [
+            -1.9850000143051147,
+            1.9941975158321754
+          ]
+        },
+        "source_mapped_xy": [
+          3.1069733919358016,
+          -0.4904555228123246
+        ],
+        "projection_gap_m": 0.0,
+        "is_entrance": true,
+        "object_id": "complete_002_doorway",
+        "mapped_xy": [
+          3.1069733919358016,
+          -0.4904555228123246
+        ]
+      },
+      {
+        "side": "partition",
+        "along": 1.8949499999999997,
+        "center_z": 1.05,
+        "width": 1.4339,
+        "height": 2.1,
+        "source": {
+          "name": "wall-lintel gap",
+          "center": [
+            1.9112088941037655,
+            1.05,
+            -0.3017211502767623
+          ],
+          "normal_axis": 0,
+          "width": 1.4339199748121763,
+          "height": 2.1,
+          "bottom": 0.0,
+          "evidence": "wall cross-section (height estimated)",
+          "closed_leaf": false,
+          "source_wall_span": [
+            -2.770206419563874,
+            1.3944669188616674
+          ]
+        },
+        "source_mapped_xy": [
+          1.5677570706365296,
+          -1.749838213908042
+        ],
+        "projection_gap_m": 0.6235739109123545,
+        "is_entrance": true,
+        "mapped_xy": [
+          1.8949499999999997,
+          -1.2189999999999999
+        ],
+        "partition": {
+          "axis": 1,
+          "fixed": -1.2189999999999999,
+          "low": 1.025,
+          "high": 3.1069733919358016
+        }
+      }
+    ]
+  },
+  "trial_T20190907_111251_461099": {
+    "floor_plan": "FloorPlan423",
+    "updates": {
+      "reference_001_bathtubbasin": {
+        "position": [
+          -1.115,
+          0.4287999999999999,
+          0.28
+        ]
+      },
+      "reference_008_cloth": {
+        "position": [
+          -1.0898,
+          0.3637999999999999,
+          0.594
+        ]
+      },
+      "reference_009_soapbar": {
+        "position": [
+          -1.4260000000000002,
+          0.4287999999999999,
+          0.574
+        ]
+      },
+      "refined_015_bathtub": {
+        "position": [
+          -1.115,
+          0.4287999999999999,
+          0.28
+        ]
+      },
+      "refined_023_showercurtain": {
+        "position": [
+          -0.9133,
+          0.5037999999999999,
+          1.36
+        ]
+      },
+      "complete_001_doorway": {
+        "position": [
+          -0.18700000000000006,
+          0.375,
+          1.0250057172775269
+        ]
+      }
+    },
+    "openings": [
+      {
+        "side": "left",
+        "along": -0.3387,
+        "center_z": 1.52,
+        "width": 0.6916,
+        "height": 0.7644,
+        "object_id": "refined_001_window",
+        "source_id": "Window|-04.13|+01.52|+01.50"
+      },
+      {
+        "side": "partition",
+        "along": -0.18700000000000006,
+        "center_z": 1.0250057172775269,
+        "width": 0.896,
+        "height": 2.05,
+        "source": {
+          "name": "FP423:DoorFrame.019",
+          "game_object_id": 388,
+          "transform_id": 1718,
+          "mesh": "FP423:DoorFrame.019",
+          "center": [
+            -1.403375118970871,
+            1.0495089041651227,
+            3.3234904184937477
+          ],
+          "bounds": [
+            [
+              -1.903375118970871,
+              -0.0005049956380389631,
+              3.2831275649368763
+            ],
+            [
+              -0.903375118970871,
+              2.0995228039682843,
+              3.363853272050619
+            ]
+          ],
+          "normal_axis": 2,
+          "width": 0.8960000252723694,
+          "height": 2.0500114345550537,
+          "bottom": -0.0005049956380389631,
+          "parents": [
+            "Structure"
+          ],
+          "evidence": "Unity scene mesh bounds",
+          "leaf": {
+            "name": "FP423:Door.019",
+            "game_object_id": 208,
+            "transform_id": 1542,
+            "mesh": "FP423:Door.019",
+            "center": [
+              -1.4033749997615814,
+              1.0085024284780957,
+              3.3419094551354647
+            ],
+            "bounds": [
+              [
+                -1.8213750123977661,
+                0.003496711200568825,
+                3.324562195688486
+              ],
+              [
+                -0.9853749871253967,
+                2.0135081457556225,
+                3.3592567145824432
+              ]
+            ],
+            "normal_axis": 2,
+            "width": 0.8360000252723694,
+            "height": 2.0100114345550537,
+            "bottom": 0.003496711200568825,
+            "parents": [
+              "FP423:DoorFrame.019",
+              "Structure"
+            ],
+            "evidence": "Unity scene mesh bounds"
+          },
+          "closed_leaf": true,
+          "source_wall_span": [
+            -3.3311595916748047,
+            0.11999999731779099
+          ]
+        },
+        "source_mapped_xy": [
+          1.1225639955732076,
+          0.5703088710366164
+        ],
+        "projection_gap_m": 1.3240481160468687,
+        "is_entrance": true,
+        "object_id": "complete_001_doorway",
+        "mapped_xy": [
+          -0.18700000000000006,
+          0.375
+        ],
+        "partition": {
+          "axis": 1,
+          "fixed": 0.375,
+          "low": -0.76,
+          "high": 0.535
+        }
+      }
+    ]
+  },
+  "trial_T20190907_112652_334388": {
+    "floor_plan": "FloorPlan15",
+    "updates": {
+      "reference_003_chair": {
+        "position": [
+          1.24,
+          0.3388,
+          0.44
+        ]
+      },
+      "complete_001_doorway": {
+        "position": [
+          1.5433499999999998,
+          1.06,
+          1.0251430463790894
+        ],
+        "yaw": 90,
+        "approach_yaw": 90
+      }
+    },
+    "openings": [
+      {
+        "side": "back",
+        "along": -0.3226,
+        "center_z": 1.339,
+        "width": 0.6916,
+        "height": 0.7644,
+        "object_id": "refined_001_window",
+        "source_id": "Window|-01.43|+01.34|-00.35"
+      },
+      {
+        "side": "partition",
+        "along": 1.5433499999999998,
+        "center_z": 1.0251430463790894,
+        "width": 0.8967,
+        "height": 2.0503,
+        "source": {
+          "name": "DoorFrame.002",
+          "game_object_id": 7,
+          "transform_id": 2194,
+          "mesh": "DoorFrame.002",
+          "center": [
+            -3.0183333829045296,
+            1.0598981995135546,
+            0.37878940254449844
+          ],
+          "bounds": [
+            [
+              -3.05833338201046,
+              0.009725632146000862,
+              -0.12157335132360458
+            ],
+            [
+              -2.9783333837985992,
+              2.1100707668811083,
+              0.8791521564126015
+            ]
+          ],
+          "normal_axis": 0,
+          "width": 0.8966949558258057,
+          "height": 2.0502860927581787,
+          "bottom": 0.009725632146000862,
+          "parents": [
+            "FloorPlan15",
+            "Structure"
+          ],
+          "evidence": "Unity scene mesh bounds",
+          "leaf": {
+            "name": "Door.002",
+            "game_object_id": 244,
+            "transform_id": 2427,
+            "mesh": "Door.002",
+            "center": [
+              -2.9937833696603775,
+              1.0185479540377855,
+              0.38702762871980667
+            ],
+            "bounds": [
+              [
+                -3.0187835171818733,
+                0.013404907658696175,
+                -0.03131984919309616
+              ],
+              [
+                -2.9687832221388817,
+                2.023691000416875,
+                0.8053751066327095
+              ]
+            ],
+            "normal_axis": 0,
+            "width": 0.8366949558258057,
+            "height": 2.0102860927581787,
+            "bottom": 0.013404907658696175,
+            "parents": [
+              "DoorFrame.002",
+              "FloorPlan15",
+              "Structure"
+            ],
+            "evidence": "Unity scene mesh bounds"
+          },
+          "closed_leaf": true,
+          "source_wall_span": [
+            -0.3318225531334277,
+            1.0253629543019225
+          ]
+        },
+        "source_mapped_xy": [
+          1.5675107091094256,
+          -0.07813968401658533
+        ],
+        "projection_gap_m": 1.13839609986948,
+        "is_entrance": true,
+        "object_id": "complete_001_doorway",
+        "mapped_xy": [
+          1.5433499999999998,
+          1.06
+        ],
+        "partition": {
+          "axis": 1,
+          "fixed": 1.06,
+          "low": 0.9749999999999998,
+          "high": 2.1117
+        }
+      },
+      {
+        "side": "right",
+        "along": 1.4083500000000002,
+        "center_z": 1.0251429271697998,
+        "width": 0.8967,
+        "height": 2.0503,
+        "source": {
+          "name": "DoorFrame.003",
+          "game_object_id": 429,
+          "transform_id": 2609,
+          "mesh": "DoorFrame.003",
+          "center": [
+            0.2621166706085205,
+            1.0455466508865356,
+            2.7760415077209473
+          ],
+          "bounds": [
+            [
+              0.2221166118979454,
+              -0.004626035690307617,
+              2.275678873062134
+            ],
+            [
+              0.3021167293190956,
+              2.095719337463379,
+              3.2764041423797607
+            ]
+          ],
+          "normal_axis": 0,
+          "width": 0.8966947174072266,
+          "height": 2.0502858543395996,
+          "bottom": -0.004626035690307617,
+          "parents": [
+            "FloorPlan15",
+            "Structure"
+          ],
+          "evidence": "Unity scene mesh bounds",
+          "leaf": {
+            "name": "Door.003",
+            "game_object_id": 236,
+            "transform_id": 2419,
+            "mesh": "Door.003",
+            "center": [
+              0.23778338730335236,
+              1.0045480728149414,
+              2.7760276794433594
+            ],
+            "bounds": [
+              [
+                0.2127833366394043,
+                -0.0005948543548583984,
+                2.357680320739746
+              ],
+              [
+                0.2627834379673004,
+                2.009690999984741,
+                3.1943750381469727
+              ]
+            ],
+            "normal_axis": 0,
+            "width": 0.8366947174072266,
+            "height": 2.0102858543395996,
+            "bottom": -0.0005948543548583984,
+            "parents": [
+              "DoorFrame.003",
+              "FloorPlan15",
+              "Structure"
+            ],
+            "evidence": "Unity scene mesh bounds"
+          },
+          "closed_leaf": true,
+          "source_wall_span": [
+            1.3253628688272077,
+            4.32536270476638
+          ]
+        },
+        "source_mapped_xy": [
+          0.7284724722976685,
+          1.070017834712982
+        ],
+        "projection_gap_m": 1.2299682483020031,
+        "is_entrance": true,
+        "object_id": "complete_002_doorway",
+        "mapped_xy": [
+          1.4083500000000002,
+          2.0949999999999998
+        ]
+      }
+    ]
+  },
+  "trial_T20190907_144556_144188": {
+    "floor_plan": "FloorPlan407",
+    "updates": {
+      "complete_001_doorway": {
+        "position": [
+          -0.03200000000000025,
+          1.0800000000000003,
+          1.0250057172775269
+        ]
+      },
+      "complete_005_showercabin": {
+        "position": [
+          -0.37985,
+          0.20000000000000018,
+          0.96
+        ]
+      },
+      "complete_006_showerdoor": {
+        "position": [
+          -0.72985,
+          0.20000000000000018,
+          1.02
+        ]
+      },
+      "complete_007_showerglass": {
+        "position": [
+          -0.37985,
+          -0.1499999999999998,
+          1.02
+        ]
+      }
+    },
+    "openings": [
+      {
+        "side": "back",
+        "along": -0.1595,
+        "center_z": 1.67212427,
+        "width": 0.6916,
+        "height": 0.7644,
+        "object_id": "reference_003_window",
+        "source_id": "Window|+01.53|+01.67|-01.04"
+      },
+      {
+        "side": "partition",
+        "along": -0.03200000000000025,
+        "center_z": 1.0250057172775269,
+        "width": 0.896,
+        "height": 2.05,
+        "source": {
+          "name": "FP407:DoorFrame.004",
+          "game_object_id": 82,
+          "transform_id": 1137,
+          "mesh": "FP407:DoorFrame.004",
+          "center": [
+            -0.38626529276371,
+            1.0260892137885094,
+            0.7817318988963962
+          ],
+          "bounds": [
+            [
+              -0.8862652331590652,
+              -0.023924686014652252,
+              0.7413690453395247
+            ],
+            [
+              0.1137346476316452,
+              2.076103113591671,
+              0.8220947524532676
+            ]
+          ],
+          "normal_axis": 2,
+          "width": 0.8960000848770142,
+          "height": 2.0500114345550537,
+          "bottom": -0.023924686014652252,
+          "parents": [
+            "Structure"
+          ],
+          "evidence": "Unity scene mesh bounds",
+          "leaf": {
+            "name": "FP407:Door.004",
+            "game_object_id": 266,
+            "transform_id": 1318,
+            "mesh": "FP407:Door.004",
+            "center": [
+              -0.3862653374671936,
+              0.9850827977061272,
+              0.800151014700532
+            ],
+            "bounds": [
+              [
+                -0.8042653799057007,
+                -0.01992291957139969,
+                0.7828036788851023
+              ],
+              [
+                0.03173470497131348,
+                1.990088514983654,
+                0.8174983505159616
+              ]
+            ],
+            "normal_axis": 2,
+            "width": 0.8360000848770142,
+            "height": 2.0100114345550537,
+            "bottom": -0.01992291957139969,
+            "parents": [
+              "FP407:DoorFrame.004",
+              "Structure"
+            ],
+            "evidence": "Unity scene mesh bounds"
+          },
+          "closed_leaf": true,
+          "source_wall_span": [
+            -2.192632779479027,
+            1.6565246731042862
+          ]
+        },
+        "source_mapped_xy": [
+          0.913644146366296,
+          0.39720087148050937
+        ],
+        "projection_gap_m": 1.1663865146098944,
+        "is_entrance": true,
+        "object_id": "complete_001_doorway",
+        "mapped_xy": [
+          -0.03200000000000025,
+          1.0800000000000003
+        ],
+        "partition": {
+          "axis": 1,
+          "fixed": 1.0800000000000003,
+          "low": -0.9022631754920049,
+          "high": 0.9521656781545367
+        }
+      }
+    ]
+  },
+  "trial_T20190907_183137_838565": {
+    "floor_plan": "FloorPlan326",
+    "updates": {
+      "refined_007_shelf": {
+        "position": [
+          -2.8150000000000004,
+          -1.9889799999999995,
+          0.675
+        ]
+      },
+      "refined_011_shelf": {
+        "position": [
+          -2.755,
+          -0.49741999999999975,
+          0.675
+        ]
+      },
+      "refined_013_shelf": {
+        "position": [
+          -2.365,
+          -0.28639999999999954,
+          0.675
+        ]
+      },
+      "refined_021_cellphone": {
+        "position": [
+          -2.3611000000000004,
+          -0.28639999999999954,
+          1.299
+        ]
+      },
+      "refined_024_keychain": {
+        "position": [
+          -2.8079,
+          -0.4555199999999998,
+          1.316
+        ]
+      },
+      "refined_025_pencil": {
+        "position": [
+          -2.7569,
+          -1.9889799999999995,
+          1.0024
+        ]
+      }
+    },
+    "openings": [
+      {
+        "side": "left",
+        "along": -1.2816,
+        "center_z": 0.925,
+        "width": 0.6916,
+        "height": 0.7644,
+        "object_id": "reference_007_window",
+        "source_id": "Window|+02.28|+00.93|-03.18"
+      },
+      {
+        "side": "front",
+        "along": 1.1154,
+        "center_z": 0.925,
+        "width": 0.6916,
+        "height": 0.7644,
+        "object_id": "reference_008_window",
+        "source_id": "Window|-01.02|+00.93|-03.19"
+      },
+      {
+        "side": "partition",
+        "along": -0.2599999999999998,
+        "center_z": 1.0199998617172241,
+        "width": 0.91,
+        "height": 2.04,
+        "source": {
+          "name": "FP326:StandardDoorFrame1.019",
+          "game_object_id": 297,
+          "transform_id": 1903,
+          "mesh": "FP326:StandardDoorFrame1.019",
+          "center": [
+            0.44999998807907104,
+            1.0199998617172241,
+            0.6500002071261406
+          ],
+          "bounds": [
+            [
+              -0.014999985694885254,
+              0.0,
+              0.5750000774860382
+            ],
+            [
+              0.9149999618530273,
+              2.0399997234344482,
+              0.725000336766243
+            ]
+          ],
+          "normal_axis": 2,
+          "width": 0.9100000834465027,
+          "height": 2.0399997234344482,
+          "bottom": 0.0,
+          "parents": [
+            "FP326:StandardDoor1.019",
+            "Structure"
+          ],
+          "evidence": "Unity scene mesh bounds",
+          "leaf": {
+            "name": "FP326:StandardDoor1.019",
+            "game_object_id": 49,
+            "transform_id": 1660,
+            "mesh": "FP326:StandardDoor1.019",
+            "center": [
+              0.45000001788139343,
+              1.0,
+              0.6500001959502697
+            ],
+            "bounds": [
+              [
+                0.02499997615814209,
+                0.0,
+                0.6220000497996807
+              ],
+              [
+                0.8750000596046448,
+                2.0,
+                0.6780003421008587
+              ]
+            ],
+            "normal_axis": 2,
+            "width": 0.8500000834465027,
+            "height": 2.0,
+            "bottom": 0.0,
+            "parents": [
+              "Structure"
+            ],
+            "evidence": "Unity scene mesh bounds"
+          },
+          "closed_leaf": true,
+          "source_wall_span": [
+            -3.2250008583068848,
+            3.486363428551108
+          ]
+        },
+        "source_mapped_xy": [
+          0.41640909483482746,
+          -0.5522672485254582
+        ],
+        "projection_gap_m": 0.7552521247433245,
+        "is_entrance": true,
+        "object_id": "complete_001_doorway",
+        "mapped_xy": [
+          -0.28000000000000025,
+          -0.2599999999999998
+        ],
+        "partition": {
+          "axis": 0,
+          "fixed": -0.28000000000000025,
+          "low": -1.3056999999999999,
+          "high": 1.36732783674666
+        }
+      },
+      {
+        "side": "partition",
+        "along": -0.1881999999999997,
+        "center_z": 1.05,
+        "width": 1.2136,
+        "height": 2.1,
+        "source": {
+          "name": "wall-lintel gap",
+          "center": [
+            -1.0068182087634256,
+            1.05,
+            -2.999999649822712
+          ],
+          "normal_axis": 2,
+          "width": 1.213636226791988,
+          "height": 2.1,
+          "bottom": 0.0,
+          "evidence": "wall cross-section (height estimated)",
+          "closed_leaf": false,
+          "source_wall_span": [
+            -3.211364310733518,
+            1.6863634242499144
+          ]
+        },
+        "source_mapped_xy": [
+          -1.1998480489357428,
+          0.09282669944798716
+        ],
+        "projection_gap_m": 0.5477397766203922,
+        "is_entrance": true,
+        "mapped_xy": [
+          -1.6700000000000004,
+          -0.1881999999999997
+        ],
+        "partition": {
+          "axis": 0,
+          "fixed": -1.6700000000000004,
+          "low": -1.15076828066514,
+          "high": 0.5500741509076073
+        }
+      },
+      {
+        "side": "partition",
+        "along": -1.2731999999999997,
+        "center_z": 1.05,
+        "width": 1.2136,
+        "height": 2.1,
+        "source": {
+          "name": "wall-lintel gap",
+          "center": [
+            2.2931817896109954,
+            1.05,
+            -2.999999649822712
+          ],
+          "normal_axis": 2,
+          "width": 1.213636730722162,
+          "height": 2.1,
+          "bottom": 0.0,
+          "evidence": "wall cross-section (height estimated)",
+          "closed_leaf": false,
+          "source_wall_span": [
+            -0.40000009536743164,
+            3.4999998062849045
+          ]
+        },
+        "source_mapped_xy": [
+          -1.1998480489357428,
+          -1.3684469391417111
+        ],
+        "projection_gap_m": 1.2587606602036292,
+        "is_entrance": true,
+        "mapped_xy": [
+          -2.455,
+          -1.2731999999999997
+        ],
+        "partition": {
+          "axis": 0,
+          "fixed": -2.455,
+          "low": -1.9999999999999996,
+          "high": -0.5413999999999995
+        }
+      }
+    ]
+  },
+  "trial_T20190907_201917_045715": {
+    "floor_plan": "FloorPlan311",
+    "updates": {},
+    "openings": [
+      {
+        "side": "back",
+        "along": -0.203,
+        "center_z": 1.45,
+        "width": 0.6916,
+        "height": 0.7644,
+        "object_id": "refined_001_window",
+        "source_id": "Window|-00.45|+01.45|-02.06"
+      },
+      {
+        "side": "partition",
+        "along": -0.531999469988683,
+        "center_z": 1.02,
+        "width": 0.91,
+        "height": 2.04,
+        "source": {
+          "name": "FP311:StandardDoorFrame1.007",
+          "game_object_id": 416,
+          "transform_id": 1755,
+          "mesh": "FP311:StandardDoorFrame1.007",
+          "center": [
+            1.350000023841858,
+            1.0200001001358032,
+            6.049999713897705
+          ],
+          "bounds": [
+            [
+              0.8850000202655792,
+              0.0,
+              5.974999718368053
+            ],
+            [
+              1.8150000274181366,
+              2.0400002002716064,
+              6.124999709427357
+            ]
+          ],
+          "normal_axis": 2,
+          "width": 0.9100001430511475,
+          "height": 2.04,
+          "bottom": 0.0,
+          "parents": [
+            "FP311:StandardDoor1.007",
+            "Structure"
+          ],
+          "evidence": "Unity scene mesh bounds",
+          "leaf": {
+            "name": "FP311:StandardDoor1.007",
+            "game_object_id": 88,
+            "transform_id": 1433,
+            "mesh": "FP311:StandardDoor1.007",
+            "center": [
+              1.3500000983476639,
+              1.0,
+              6.049999713897705
+            ],
+            "bounds": [
+              [
+                0.9250000268220901,
+                0.0,
+                6.021999226883054
+              ],
+              [
+                1.7750001698732376,
+                2.0,
+                6.078000200912356
+              ]
+            ],
+            "normal_axis": 2,
+            "width": 0.8500001430511475,
+            "height": 2.0,
+            "bottom": 0.0,
+            "parents": [
+              "Structure"
+            ],
+            "evidence": "Unity scene mesh bounds"
+          },
+          "closed_leaf": true,
+          "source_wall_span": [
+            0.6999999284744263,
+            3.090864411907865
+          ]
+        },
+        "source_mapped_xy": [
+          -1.35502210819753,
+          -0.531999469988683
+        ],
+        "projection_gap_m": 0.07502210819752997,
+        "is_entrance": true,
+        "object_id": "complete_001_doorway",
+        "mapped_xy": [
+          -1.28,
+          -0.531999469988683
+        ],
+        "partition": {
+          "axis": 0,
+          "fixed": -1.28,
+          "low": -1.136999469988683,
+          "high": 0.07730306583441937
+        }
+      },
+      {
+        "side": "partition",
+        "along": -1.6157,
+        "center_z": 1.05,
+        "width": 0.8286,
+        "height": 2.1,
+        "source": {
+          "name": "wall-lintel gap",
+          "center": [
+            3.104500889778137,
+            1.05,
+            4.606270342853856
+          ],
+          "normal_axis": 0,
+          "width": 0.8285953073147763,
+          "height": 2.1,
+          "bottom": 0.0,
+          "evidence": "wall cross-section (height estimated)",
+          "closed_leaf": false,
+          "source_wall_span": [
+            -2.0999993421137333,
+            6.099998842587384
+          ]
+        },
+        "source_mapped_xy": [
+          -0.8497168283321828,
+          0.08207583308901473
+        ],
+        "projection_gap_m": 0.924648939840806,
+        "is_entrance": true,
+        "mapped_xy": [
+          -1.6157,
+          0.5999999999999996
+        ],
+        "partition": {
+          "axis": 1,
+          "fixed": 0.5999999999999996,
+          "low": -2.15,
+          "high": -1.0814
+        }
+      }
+    ]
+  },
+  "trial_T20190907_233817_198528": {
+    "floor_plan": "FloorPlan324",
+    "updates": {
+      "desk": {
+        "position": [
+          -0.02000000000000013,
+          -1.5683,
+          0.42
+        ]
+      }
+    },
+    "openings": [
+      {
+        "side": "front",
+        "along": -0.7709,
+        "center_z": 1.409,
+        "width": 0.6916,
+        "height": 0.7644,
+        "object_id": "refined_001_window",
+        "source_id": "Window|+00.99|+01.41|-02.69"
+      },
+      {
+        "side": "front",
+        "along": 0.544,
+        "center_z": 1.409,
+        "width": 0.6916,
+        "height": 0.7644,
+        "object_id": "refined_002_window",
+        "source_id": "Window|-00.49|+01.41|-02.69"
+      },
+      {
+        "side": "partition",
+        "along": -2.134,
+        "center_z": 1.0200067949295044,
+        "width": 0.91,
+        "height": 2.04,
+        "source": {
+          "name": "FP324:StandardDoorFrame1.020",
+          "game_object_id": 73,
+          "transform_id": 1409,
+          "mesh": "FP324:StandardDoorFrame1.020",
+          "center": [
+            2.5612088441848755,
+            1.0200012538469991,
+            -1.0517513230443
+          ],
+          "bounds": [
+            [
+              2.096208930015564,
+              -2.4476286057506513e-05,
+              -1.1271039545536041
+            ],
+            [
+              3.026208758354187,
+              2.0400269839800558,
+              -0.976398691534996
+            ]
+          ],
+          "normal_axis": 2,
+          "width": 0.9099998450279236,
+          "height": 2.040013589859009,
+          "bottom": -2.4476286057506513e-05,
+          "parents": [
+            "FP324:StandardDoor1.020",
+            "Structure"
+          ],
+          "evidence": "Unity scene mesh bounds",
+          "leaf": {
+            "name": "FP324:StandardDoor1.020",
+            "game_object_id": 237,
+            "transform_id": 1571,
+            "mesh": "FP324:StandardDoor1.020",
+            "center": [
+              2.5612088441848755,
+              1.000001392129775,
+              -1.0517409471794963
+            ],
+            "bounds": [
+              [
+                2.1362089216709137,
+                -5.402799729381513e-06,
+                -1.080025172792375
+              ],
+              [
+                2.9862087666988373,
+                2.0000081870592794,
+                -1.0234567215666175
+              ]
+            ],
+            "normal_axis": 2,
+            "width": 0.8499998450279236,
+            "height": 2.000013589859009,
+            "bottom": -5.402799729381513e-06,
+            "parents": [
+              "Structure"
+            ],
+            "evidence": "Unity scene mesh bounds"
+          },
+          "closed_leaf": true,
+          "source_wall_span": [
+            1.914999634027481,
+            3.657418131828308
+          ]
+        },
+        "source_mapped_xy": [
+          0.7440003204116801,
+          -2.1733233754360373
+        ],
+        "projection_gap_m": 0.7600176586572551,
+        "is_entrance": true,
+        "object_id": "complete_001_doorway",
+        "mapped_xy": [
+          1.5030000000000001,
+          -2.134
+        ],
+        "partition": {
+          "axis": 0,
+          "fixed": 1.5030000000000001,
+          "low": -3.1112298599942765,
+          "high": -1.529
+        }
+      },
+      {
+        "side": "back",
+        "along": -0.3903984116036341,
+        "center_z": 1.0200067949295044,
+        "width": 0.91,
+        "height": 2.04,
+        "source": {
+          "name": "FP324:StandardDoorFrame1 ",
+          "game_object_id": 312,
+          "transform_id": 1644,
+          "mesh": "FP324:StandardDoorFrame1 ",
+          "center": [
+            0.5612096786499023,
+            1.0200011730194092,
+            1.3482466004788876
+          ],
+          "bounds": [
+            [
+              0.09620967507362366,
+              -2.4557113647460938e-05,
+              1.2728940062224865
+            ],
+            [
+              1.026209682226181,
+              2.040026903152466,
+              1.4235991947352886
+            ]
+          ],
+          "normal_axis": 2,
+          "width": 0.9099999642372132,
+          "height": 2.040013589859009,
+          "bottom": -2.4557113647460938e-05,
+          "parents": [
+            "FP324:StandardDoor1 ",
+            "Structure"
+          ],
+          "evidence": "Unity scene mesh bounds",
+          "leaf": {
+            "name": "FP324:StandardDoor1 ",
+            "game_object_id": 197,
+            "transform_id": 1531,
+            "mesh": "FP324:StandardDoor1 ",
+            "center": [
+              0.5612097084522247,
+              1.0000014305114746,
+              1.3482569456100464
+            ],
+            "bounds": [
+              [
+                0.13620972633361816,
+                -5.364418029785156e-06,
+                1.3199726454913616
+              ],
+              [
+                0.9862096905708313,
+                2.000008225440979,
+                1.3765412457287312
+              ]
+            ],
+            "normal_axis": 2,
+            "width": 0.8499999642372131,
+            "height": 2.000013589859009,
+            "bottom": -5.364418029785156e-06,
+            "parents": [
+              "Structure"
+            ],
+            "evidence": "Unity scene mesh bounds"
+          },
+          "closed_leaf": true,
+          "source_wall_span": [
+            -1.9850000143051147,
+            1.9941975158321754
+          ]
+        },
+        "source_mapped_xy": [
+          2.883509318582108,
+          -0.3903984116036341
+        ],
+        "projection_gap_m": 0.0,
+        "is_entrance": true,
+        "object_id": "complete_002_doorway",
+        "mapped_xy": [
+          2.883509318582108,
+          -0.3903984116036341
+        ]
+      },
+      {
+        "side": "partition",
+        "along": 1.412624358710755,
+        "center_z": 1.05,
+        "width": 1.4339,
+        "height": 2.1,
+        "source": {
+          "name": "wall-lintel gap",
+          "center": [
+            1.9112088941037655,
+            1.05,
+            -0.3017211502767623
+          ],
+          "normal_axis": 0,
+          "width": 1.4339199748121763,
+          "height": 2.1,
+          "bottom": 0.0,
+          "evidence": "wall cross-section (height estimated)",
+          "closed_leaf": false,
+          "source_wall_span": [
+            -2.770206419563874,
+            1.3944669188616674
+          ]
+        },
+        "source_mapped_xy": [
+          1.412624358710755,
+          -1.5938725649256056
+        ],
+        "projection_gap_m": 0.7748725649256056,
+        "is_entrance": true,
+        "mapped_xy": [
+          1.412624358710755,
+          -0.819
+        ],
+        "partition": {
+          "axis": 1,
+          "fixed": -0.819,
+          "low": 0.1001,
+          "high": 2.778509318582108
+        }
+      }
+    ]
+  },
+  "trial_T20190908_042418_987263": {
+    "floor_plan": "FloorPlan15",
+    "updates": {
+      "cabinet": {
+        "position": [
+          0.712,
+          -1.9946,
+          0.52
+        ]
+      },
+      "bowl": {
+        "position": [
+          0.712,
+          -1.9946,
+          0.56
+        ]
+      },
+      "refined_013_cabinet": {
+        "position": [
+          0.735,
+          -1.32,
+          1.9317
+        ]
+      },
+      "refined_026_countertop": {
+        "position": [
+          0.21199999999999997,
+          -2.165,
+          0.825
+        ]
+      },
+      "refined_027_coffeemachine": {
+        "position": [
+          0.17699999999999994,
+          -2.18,
+          1.095
+        ]
+      },
+      "refined_037_fork": {
+        "position": [
+          0.15349999999999997,
+          -1.9730000000000003,
+          0.88
+        ]
+      },
+      "complete_001_doorway": {
+        "position": [
+          1.3771462091094255,
+          -1.6400000000000001,
+          1.0251430463790894
+        ],
+        "yaw": 90,
+        "approach_yaw": 90
+      }
+    },
+    "openings": [
+      {
+        "side": "back",
+        "along": -0.6932,
+        "center_z": 1.339,
+        "width": 0.6916,
+        "height": 0.7644,
+        "object_id": "refined_001_window",
+        "source_id": "Window|-01.43|+01.34|-00.35"
+      },
+      {
+        "side": "partition",
+        "along": 1.3771462091094255,
+        "center_z": 1.0251430463790894,
+        "width": 0.8967,
+        "height": 2.0503,
+        "source": {
+          "name": "DoorFrame.002",
+          "game_object_id": 7,
+          "transform_id": 2194,
+          "mesh": "DoorFrame.002",
+          "center": [
+            -3.0183333829045296,
+            1.0598981995135546,
+            0.37878940254449844
+          ],
+          "bounds": [
+            [
+              -3.05833338201046,
+              0.009725632146000862,
+              -0.12157335132360458
+            ],
+            [
+              -2.9783333837985992,
+              2.1100707668811083,
+              0.8791521564126015
+            ]
+          ],
+          "normal_axis": 0,
+          "width": 0.8966949558258057,
+          "height": 2.0502860927581787,
+          "bottom": 0.009725632146000862,
+          "parents": [
+            "FloorPlan15",
+            "Structure"
+          ],
+          "evidence": "Unity scene mesh bounds",
+          "leaf": {
+            "name": "Door.002",
+            "game_object_id": 244,
+            "transform_id": 2427,
+            "mesh": "Door.002",
+            "center": [
+              -2.9937833696603775,
+              1.0185479540377855,
+              0.38702762871980667
+            ],
+            "bounds": [
+              [
+                -3.0187835171818733,
+                0.013404907658696175,
+                -0.03131984919309616
+              ],
+              [
+                -2.9687832221388817,
+                2.023691000416875,
+                0.8053751066327095
+              ]
+            ],
+            "normal_axis": 0,
+            "width": 0.8366949558258057,
+            "height": 2.0102860927581787,
+            "bottom": 0.013404907658696175,
+            "parents": [
+              "DoorFrame.002",
+              "FloorPlan15",
+              "Structure"
+            ],
+            "evidence": "Unity scene mesh bounds"
+          },
+          "closed_leaf": true,
+          "source_wall_span": [
+            -0.3318225531334277,
+            1.0253629543019225
+          ]
+        },
+        "source_mapped_xy": [
+          1.3771462091094255,
+          -0.4487275173499186
+        ],
+        "projection_gap_m": 1.1912724826500816,
+        "is_entrance": true,
+        "object_id": "complete_001_doorway",
+        "mapped_xy": [
+          1.3771462091094255,
+          -1.6400000000000001
+        ],
+        "partition": {
+          "axis": 1,
+          "fixed": -1.6400000000000001,
+          "low": 0.8087962091094255,
+          "high": 1.9454962091094257
+        }
+      },
+      {
+        "side": "partition",
+        "along": -0.16664999999999996,
+        "center_z": 1.0251429271697998,
+        "width": 0.8967,
+        "height": 2.0503,
+        "source": {
+          "name": "DoorFrame.003",
+          "game_object_id": 429,
+          "transform_id": 2609,
+          "mesh": "DoorFrame.003",
+          "center": [
+            0.2621166706085205,
+            1.0455466508865356,
+            2.7760415077209473
+          ],
+          "bounds": [
+            [
+              0.2221166118979454,
+              -0.004626035690307617,
+              2.275678873062134
+            ],
+            [
+              0.3021167293190956,
+              2.095719337463379,
+              3.2764041423797607
+            ]
+          ],
+          "normal_axis": 0,
+          "width": 0.8966947174072266,
+          "height": 2.0502858543395996,
+          "bottom": -0.004626035690307617,
+          "parents": [
+            "FloorPlan15",
+            "Structure"
+          ],
+          "evidence": "Unity scene mesh bounds",
+          "leaf": {
+            "name": "Door.003",
+            "game_object_id": 236,
+            "transform_id": 2419,
+            "mesh": "Door.003",
+            "center": [
+              0.23778338730335236,
+              1.0045480728149414,
+              2.7760276794433594
+            ],
+            "bounds": [
+              [
+                0.2127833366394043,
+                -0.0005948543548583984,
+                2.357680320739746
+              ],
+              [
+                0.2627834379673004,
+                2.009690999984741,
+                3.1943750381469727
+              ]
+            ],
+            "normal_axis": 0,
+            "width": 0.8366947174072266,
+            "height": 2.0102858543395996,
+            "bottom": -0.0005948543548583984,
+            "parents": [
+              "DoorFrame.003",
+              "FloorPlan15",
+              "Structure"
+            ],
+            "evidence": "Unity scene mesh bounds"
+          },
+          "closed_leaf": true,
+          "source_wall_span": [
+            1.3253628688272077,
+            4.32536270476638
+          ]
+        },
+        "source_mapped_xy": [
+          0.5381079722976686,
+          0.6994300013796488
+        ],
+        "projection_gap_m": 0.8440254887730714,
+        "is_entrance": true,
+        "object_id": "complete_002_doorway",
+        "mapped_xy": [
+          -0.16664999999999996,
+          0.23499999999999988
+        ],
+        "partition": {
+          "axis": 1,
+          "fixed": 0.23499999999999988,
+          "low": -0.765,
+          "high": 0.39999999999999997
+        }
+      }
+    ]
+  },
+  "trial_T20190908_103955_680867": {
+    "floor_plan": "FloorPlan1",
+    "updates": {},
+    "openings": [
+      {
+        "side": "back",
+        "along": -1.03925,
+        "center_z": 1.43,
+        "width": 0.6916,
+        "height": 0.7644,
+        "object_id": "reference_003_window",
+        "source_id": "Window|-02.23|+01.43|-01.20"
+      },
+      {
+        "side": "right",
+        "along": 1.5174566435665549,
+        "center_z": 1.0189799070358276,
+        "width": 0.91,
+        "height": 2.038,
+        "source": {
+          "name": "DoorFrame",
+          "game_object_id": 314,
+          "transform_id": 3447,
+          "mesh": "StandardDoorFrame1",
+          "center": [
+            -0.20000001788139343,
+            1.0189799070358276,
+            2.450000274926424
+          ],
+          "bounds": [
+            [
+              -0.6603500247001648,
+              0.0,
+              2.3732002712786198
+            ],
+            [
+              0.26034998893737793,
+              2.0379598140716553,
+              2.5268002785742283
+            ]
+          ],
+          "normal_axis": 2,
+          "width": 0.9099999642372132,
+          "height": 2.0379598140716553,
+          "bottom": 0.0,
+          "parents": [
+            "FloorPlan1",
+            "Structure"
+          ],
+          "evidence": "Unity scene mesh bounds",
+          "leaf": {
+            "name": "Door",
+            "game_object_id": 754,
+            "transform_id": 3886,
+            "mesh": "StandardDoor1",
+            "center": [
+              -0.19999998807907104,
+              1.0,
+              2.5
+            ],
+            "bounds": [
+              [
+                -0.6249999701976776,
+                0.0,
+                2.4719999693334103
+              ],
+              [
+                0.22499999403953552,
+                2.0,
+                2.5280000306665897
+              ]
+            ],
+            "normal_axis": 2,
+            "width": 0.8499999642372131,
+            "height": 2.0,
+            "bottom": 0.0,
+            "parents": [
+              "FloorPlan1",
+              "Structure"
+            ],
+            "evidence": "Unity scene mesh bounds"
+          },
+          "closed_leaf": true,
+          "source_wall_span": [
+            -2.4000100877549913,
+            2.4300001114606857
+          ]
+        },
+        "source_mapped_xy": [
+          1.5174566435665549,
+          2.084887794680074
+        ],
+        "projection_gap_m": 0.3061122053199261,
+        "is_entrance": true,
+        "object_id": "complete_001_doorway",
+        "mapped_xy": [
+          1.5174566435665549,
+          2.391
+        ]
+      },
+      {
+        "side": "back",
+        "along": 0.969265393161203,
+        "center_z": 1.0097999572753906,
+        "width": 0.91,
+        "height": 2.0196,
+        "source": {
+          "name": "DoorFrame",
+          "game_object_id": 572,
+          "transform_id": 3704,
+          "mesh": "StandardDoorFrame1 (2)",
+          "center": [
+            2.3974999599158697,
+            1.0097999572753906,
+            0.400000005960479
+          ],
+          "bounds": [
+            [
+              2.320699884097204,
+              -1.88105976798164e-17,
+              -0.06035007302915352
+            ],
+            [
+              2.4743000357345353,
+              2.0195999145507812,
+              0.8603500849501116
+            ]
+          ],
+          "normal_axis": 0,
+          "width": 0.9100001455710138,
+          "height": 2.0195999145507812,
+          "bottom": -1.88105976798164e-17,
+          "parents": [
+            "FloorPlan1",
+            "Structure"
+          ],
+          "evidence": "Unity scene mesh bounds",
+          "leaf": {
+            "name": "Door",
+            "game_object_id": 623,
+            "transform_id": 3756,
+            "mesh": "StandardDoor1 (2)",
+            "center": [
+              2.400000018998976,
+              1.0,
+              0.40000002086164194
+            ],
+            "bounds": [
+              [
+                2.371999851099357,
+                -6.858068013451708e-18,
+                -0.025000051923865008
+              ],
+              [
+                2.428000186898595,
+                2.0,
+                0.8250000936471489
+              ]
+            ],
+            "normal_axis": 0,
+            "width": 0.8500001455710139,
+            "height": 2.0,
+            "bottom": -6.858068013451708e-18,
+            "parents": [
+              "FloorPlan1",
+              "Structure"
+            ],
+            "evidence": "Unity scene mesh bounds"
+          },
+          "closed_leaf": true,
+          "source_wall_span": [
+            -2.8999997079372406,
+            2.499999910593033
+          ]
+        },
+        "source_mapped_xy": [
+          2.9310316596503876,
+          0.969265393161203
+        ],
+        "projection_gap_m": 0.0,
+        "is_entrance": true,
+        "object_id": "complete_002_doorway",
+        "mapped_xy": [
+          2.9310316596503876,
+          0.969265393161203
+        ]
+      },
+      {
+        "side": "partition",
+        "along": 1.2138500000000003,
+        "center_z": 1.05,
+        "width": 1.0777,
+        "height": 2.1,
+        "source": {
+          "name": "wall-lintel gap",
+          "center": [
+            -2.200132279168229,
+            1.05,
+            1.0391209125518799
+          ],
+          "normal_axis": 0,
+          "width": 1.0777419209480286,
+          "height": 2.1,
+          "bottom": 0.0,
+          "evidence": "wall cross-section (height estimated)",
+          "closed_leaf": false,
+          "source_wall_span": [
+            -0.3999999761581421,
+            2.4994997084140778
+          ]
+        },
+        "source_mapped_xy": [
+          0.42897270994358905,
+          1.317078811269716
+        ],
+        "projection_gap_m": 1.4447199860746311,
+        "is_entrance": true,
+        "mapped_xy": [
+          1.8699999999999999,
+          1.2138500000000003
+        ],
+        "partition": {
+          "axis": 0,
+          "fixed": 1.8699999999999999,
+          "low": 0.43067180912664194,
+          "high": 1.8860000000000001
+        }
+      }
+    ]
+  },
+  "trial_T20190909_001852_804129": {
+    "floor_plan": "FloorPlan30",
+    "updates": {
+      "complete_001_doorway": {
+        "position": [
+          -0.4517499999999999,
+          0.8277101349590021,
+          1.0422116217537378
+        ]
+      }
+    },
+    "openings": [
+      {
+        "side": "back",
+        "along": -0.4946,
+        "center_z": 1.676,
+        "width": 0.6916,
+        "height": 0.7644,
+        "object_id": "refined_001_window",
+        "source_id": "Window|+03.70|+01.68|+00.05"
+      },
+      {
+        "side": "partition",
+        "along": -0.4517499999999999,
+        "center_z": 1.0422116217537378,
+        "width": 0.8565,
+        "height": 2.0844,
+        "source": {
+          "name": "DoorFrame",
+          "game_object_id": 20,
+          "transform_id": 3105,
+          "mesh": "DoorFrame",
+          "center": [
+            1.9797228271309093,
+            1.0879079731865249,
+            -1.902582528454292
+          ],
+          "bounds": [
+            [
+              1.4831270730689559,
+              0.022847997241230253,
+              -1.946950601880959
+            ],
+            [
+              2.4763185811928627,
+              2.1529679491318197,
+              -1.858214455027625
+            ]
+          ],
+          "normal_axis": 2,
+          "width": 0.8564628034605284,
+          "height": 2.0844232435074757,
+          "bottom": 0.022847997241230253,
+          "parents": [
+            "FloorPlan30",
+            "Structure"
+          ],
+          "evidence": "Unity scene mesh bounds",
+          "leaf": {
+            "name": "Door",
+            "game_object_id": 1061,
+            "transform_id": 4140,
+            "mesh": "Door",
+            "center": [
+              1.9797226304355773,
+              1.0488406481116979,
+              -1.8567934863158793
+            ],
+            "bounds": [
+              [
+                1.5814912287053131,
+                0.02662902635795983,
+                -1.9129563160633722
+              ],
+              [
+                2.3779540321658414,
+                2.0710522698654357,
+                -1.8006306565683865
+              ]
+            ],
+            "normal_axis": 2,
+            "width": 0.7964628034605283,
+            "height": 2.0444232435074756,
+            "bottom": 0.02662902635795983,
+            "parents": [
+              "DoorFrame",
+              "FloorPlan30",
+              "Structure"
+            ],
+            "evidence": "Unity scene mesh bounds"
+          },
+          "closed_leaf": true
+        },
+        "source_mapped_xy": [
+          0.6301432605041818,
+          0.8277101349590021
+        ],
+        "projection_gap_m": 1.0818932605041818,
+        "is_entrance": true,
+        "object_id": "complete_001_doorway",
+        "mapped_xy": [
+          -0.4517499999999999,
+          0.8277101349590021
+        ],
+        "partition": {
+          "axis": 1,
+          "fixed": 0.8277101349590021,
+          "low": -0.9999999999999999,
+          "high": 0.09650000000000014
+        }
+      }
+    ]
+  },
+  "trial_T20190909_002301_857761": {
+    "floor_plan": "FloorPlan311",
+    "updates": {},
+    "openings": [
+      {
+        "side": "back",
+        "along": -0.203,
+        "center_z": 1.45,
+        "width": 0.6916,
+        "height": 0.7644,
+        "object_id": "refined_001_window",
+        "source_id": "Window|-00.45|+01.45|-02.06"
+      },
+      {
+        "side": "partition",
+        "along": -0.531999469988683,
+        "center_z": 1.02,
+        "width": 0.91,
+        "height": 2.04,
+        "source": {
+          "name": "FP311:StandardDoorFrame1.007",
+          "game_object_id": 416,
+          "transform_id": 1755,
+          "mesh": "FP311:StandardDoorFrame1.007",
+          "center": [
+            1.350000023841858,
+            1.0200001001358032,
+            6.049999713897705
+          ],
+          "bounds": [
+            [
+              0.8850000202655792,
+              0.0,
+              5.974999718368053
+            ],
+            [
+              1.8150000274181366,
+              2.0400002002716064,
+              6.124999709427357
+            ]
+          ],
+          "normal_axis": 2,
+          "width": 0.9100001430511475,
+          "height": 2.04,
+          "bottom": 0.0,
+          "parents": [
+            "FP311:StandardDoor1.007",
+            "Structure"
+          ],
+          "evidence": "Unity scene mesh bounds",
+          "leaf": {
+            "name": "FP311:StandardDoor1.007",
+            "game_object_id": 88,
+            "transform_id": 1433,
+            "mesh": "FP311:StandardDoor1.007",
+            "center": [
+              1.3500000983476639,
+              1.0,
+              6.049999713897705
+            ],
+            "bounds": [
+              [
+                0.9250000268220901,
+                0.0,
+                6.021999226883054
+              ],
+              [
+                1.7750001698732376,
+                2.0,
+                6.078000200912356
+              ]
+            ],
+            "normal_axis": 2,
+            "width": 0.8500001430511475,
+            "height": 2.0,
+            "bottom": 0.0,
+            "parents": [
+              "Structure"
+            ],
+            "evidence": "Unity scene mesh bounds"
+          },
+          "closed_leaf": true,
+          "source_wall_span": [
+            0.6999999284744263,
+            3.090864411907865
+          ]
+        },
+        "source_mapped_xy": [
+          -1.35502210819753,
+          -0.531999469988683
+        ],
+        "projection_gap_m": 0.07502210819752997,
+        "is_entrance": true,
+        "object_id": "complete_001_doorway",
+        "mapped_xy": [
+          -1.28,
+          -0.531999469988683
+        ],
+        "partition": {
+          "axis": 0,
+          "fixed": -1.28,
+          "low": -1.136999469988683,
+          "high": 0.07730306583441937
+        }
+      },
+      {
+        "side": "partition",
+        "along": -1.6157,
+        "center_z": 1.05,
+        "width": 0.8286,
+        "height": 2.1,
+        "source": {
+          "name": "wall-lintel gap",
+          "center": [
+            3.104500889778137,
+            1.05,
+            4.606270342853856
+          ],
+          "normal_axis": 0,
+          "width": 0.8285953073147763,
+          "height": 2.1,
+          "bottom": 0.0,
+          "evidence": "wall cross-section (height estimated)",
+          "closed_leaf": false,
+          "source_wall_span": [
+            -2.0999993421137333,
+            6.099998842587384
+          ]
+        },
+        "source_mapped_xy": [
+          -0.8497168283321828,
+          0.08207583308901473
+        ],
+        "projection_gap_m": 0.924648939840806,
+        "is_entrance": true,
+        "mapped_xy": [
+          -1.6157,
+          0.5999999999999996
+        ],
+        "partition": {
+          "axis": 1,
+          "fixed": 0.5999999999999996,
+          "low": -2.15,
+          "high": -1.0814
+        }
+      }
+    ]
+  },
+  "trial_T20190909_044151_889150": {
+    "floor_plan": "FloorPlan15",
+    "updates": {
+      "reference_003_chair": {
+        "position": [
+          0.2300000000000001,
+          0.1985,
+          0.44
+        ]
+      },
+      "complete_001_doorway": {
+        "position": [
+          1.5433499999999998,
+          1.06,
+          1.0251430463790894
+        ],
+        "yaw": 90,
+        "approach_yaw": 90
+      }
+    },
+    "openings": [
+      {
+        "side": "back",
+        "along": -0.3226,
+        "center_z": 1.339,
+        "width": 0.6916,
+        "height": 0.7644,
+        "object_id": "refined_001_window",
+        "source_id": "Window|-01.43|+01.34|-00.35"
+      },
+      {
+        "side": "partition",
+        "along": 1.5433499999999998,
+        "center_z": 1.0251430463790894,
+        "width": 0.8967,
+        "height": 2.0503,
+        "source": {
+          "name": "DoorFrame.002",
+          "game_object_id": 7,
+          "transform_id": 2194,
+          "mesh": "DoorFrame.002",
+          "center": [
+            -3.0183333829045296,
+            1.0598981995135546,
+            0.37878940254449844
+          ],
+          "bounds": [
+            [
+              -3.05833338201046,
+              0.009725632146000862,
+              -0.12157335132360458
+            ],
+            [
+              -2.9783333837985992,
+              2.1100707668811083,
+              0.8791521564126015
+            ]
+          ],
+          "normal_axis": 0,
+          "width": 0.8966949558258057,
+          "height": 2.0502860927581787,
+          "bottom": 0.009725632146000862,
+          "parents": [
+            "FloorPlan15",
+            "Structure"
+          ],
+          "evidence": "Unity scene mesh bounds",
+          "leaf": {
+            "name": "Door.002",
+            "game_object_id": 244,
+            "transform_id": 2427,
+            "mesh": "Door.002",
+            "center": [
+              -2.9937833696603775,
+              1.0185479540377855,
+              0.38702762871980667
+            ],
+            "bounds": [
+              [
+                -3.0187835171818733,
+                0.013404907658696175,
+                -0.03131984919309616
+              ],
+              [
+                -2.9687832221388817,
+                2.023691000416875,
+                0.8053751066327095
+              ]
+            ],
+            "normal_axis": 0,
+            "width": 0.8366949558258057,
+            "height": 2.0102860927581787,
+            "bottom": 0.013404907658696175,
+            "parents": [
+              "DoorFrame.002",
+              "FloorPlan15",
+              "Structure"
+            ],
+            "evidence": "Unity scene mesh bounds"
+          },
+          "closed_leaf": true,
+          "source_wall_span": [
+            -0.3318225531334277,
+            1.0253629543019225
+          ]
+        },
+        "source_mapped_xy": [
+          1.5675107091094256,
+          -0.07813968401658533
+        ],
+        "projection_gap_m": 1.13839609986948,
+        "is_entrance": true,
+        "object_id": "complete_001_doorway",
+        "mapped_xy": [
+          1.5433499999999998,
+          1.06
+        ],
+        "partition": {
+          "axis": 1,
+          "fixed": 1.06,
+          "low": 0.9749999999999998,
+          "high": 2.1117
+        }
+      },
+      {
+        "side": "right",
+        "along": 1.4083500000000002,
+        "center_z": 1.0251429271697998,
+        "width": 0.8967,
+        "height": 2.0503,
+        "source": {
+          "name": "DoorFrame.003",
+          "game_object_id": 429,
+          "transform_id": 2609,
+          "mesh": "DoorFrame.003",
+          "center": [
+            0.2621166706085205,
+            1.0455466508865356,
+            2.7760415077209473
+          ],
+          "bounds": [
+            [
+              0.2221166118979454,
+              -0.004626035690307617,
+              2.275678873062134
+            ],
+            [
+              0.3021167293190956,
+              2.095719337463379,
+              3.2764041423797607
+            ]
+          ],
+          "normal_axis": 0,
+          "width": 0.8966947174072266,
+          "height": 2.0502858543395996,
+          "bottom": -0.004626035690307617,
+          "parents": [
+            "FloorPlan15",
+            "Structure"
+          ],
+          "evidence": "Unity scene mesh bounds",
+          "leaf": {
+            "name": "Door.003",
+            "game_object_id": 236,
+            "transform_id": 2419,
+            "mesh": "Door.003",
+            "center": [
+              0.23778338730335236,
+              1.0045480728149414,
+              2.7760276794433594
+            ],
+            "bounds": [
+              [
+                0.2127833366394043,
+                -0.0005948543548583984,
+                2.357680320739746
+              ],
+              [
+                0.2627834379673004,
+                2.009690999984741,
+                3.1943750381469727
+              ]
+            ],
+            "normal_axis": 0,
+            "width": 0.8366947174072266,
+            "height": 2.0102858543395996,
+            "bottom": -0.0005948543548583984,
+            "parents": [
+              "DoorFrame.003",
+              "FloorPlan15",
+              "Structure"
+            ],
+            "evidence": "Unity scene mesh bounds"
+          },
+          "closed_leaf": true,
+          "source_wall_span": [
+            1.3253628688272077,
+            4.32536270476638
+          ]
+        },
+        "source_mapped_xy": [
+          0.7284724722976685,
+          1.070017834712982
+        ],
+        "projection_gap_m": 1.2299682483020031,
+        "is_entrance": true,
+        "object_id": "complete_002_doorway",
+        "mapped_xy": [
+          1.4083500000000002,
+          2.0949999999999998
+        ]
+      }
+    ]
+  },
+  "trial_T20190909_101835_683416": {
+    "floor_plan": "FloorPlan15",
+    "updates": {
+      "reference_003_chair": {
+        "position": [
+          0.2300000000000001,
+          0.1985,
+          0.44
+        ]
+      },
+      "complete_001_doorway": {
+        "position": [
+          1.5433499999999998,
+          1.06,
+          1.0251430463790894
+        ],
+        "yaw": 90,
+        "approach_yaw": 90
+      }
+    },
+    "openings": [
+      {
+        "side": "back",
+        "along": -0.3226,
+        "center_z": 1.339,
+        "width": 0.6916,
+        "height": 0.7644,
+        "object_id": "refined_001_window",
+        "source_id": "Window|-01.43|+01.34|-00.35"
+      },
+      {
+        "side": "partition",
+        "along": 1.5433499999999998,
+        "center_z": 1.0251430463790894,
+        "width": 0.8967,
+        "height": 2.0503,
+        "source": {
+          "name": "DoorFrame.002",
+          "game_object_id": 7,
+          "transform_id": 2194,
+          "mesh": "DoorFrame.002",
+          "center": [
+            -3.0183333829045296,
+            1.0598981995135546,
+            0.37878940254449844
+          ],
+          "bounds": [
+            [
+              -3.05833338201046,
+              0.009725632146000862,
+              -0.12157335132360458
+            ],
+            [
+              -2.9783333837985992,
+              2.1100707668811083,
+              0.8791521564126015
+            ]
+          ],
+          "normal_axis": 0,
+          "width": 0.8966949558258057,
+          "height": 2.0502860927581787,
+          "bottom": 0.009725632146000862,
+          "parents": [
+            "FloorPlan15",
+            "Structure"
+          ],
+          "evidence": "Unity scene mesh bounds",
+          "leaf": {
+            "name": "Door.002",
+            "game_object_id": 244,
+            "transform_id": 2427,
+            "mesh": "Door.002",
+            "center": [
+              -2.9937833696603775,
+              1.0185479540377855,
+              0.38702762871980667
+            ],
+            "bounds": [
+              [
+                -3.0187835171818733,
+                0.013404907658696175,
+                -0.03131984919309616
+              ],
+              [
+                -2.9687832221388817,
+                2.023691000416875,
+                0.8053751066327095
+              ]
+            ],
+            "normal_axis": 0,
+            "width": 0.8366949558258057,
+            "height": 2.0102860927581787,
+            "bottom": 0.013404907658696175,
+            "parents": [
+              "DoorFrame.002",
+              "FloorPlan15",
+              "Structure"
+            ],
+            "evidence": "Unity scene mesh bounds"
+          },
+          "closed_leaf": true,
+          "source_wall_span": [
+            -0.3318225531334277,
+            1.0253629543019225
+          ]
+        },
+        "source_mapped_xy": [
+          1.5675107091094256,
+          -0.07813968401658533
+        ],
+        "projection_gap_m": 1.13839609986948,
+        "is_entrance": true,
+        "object_id": "complete_001_doorway",
+        "mapped_xy": [
+          1.5433499999999998,
+          1.06
+        ],
+        "partition": {
+          "axis": 1,
+          "fixed": 1.06,
+          "low": 0.9749999999999998,
+          "high": 2.1117
+        }
+      },
+      {
+        "side": "right",
+        "along": 1.4083500000000002,
+        "center_z": 1.0251429271697998,
+        "width": 0.8967,
+        "height": 2.0503,
+        "source": {
+          "name": "DoorFrame.003",
+          "game_object_id": 429,
+          "transform_id": 2609,
+          "mesh": "DoorFrame.003",
+          "center": [
+            0.2621166706085205,
+            1.0455466508865356,
+            2.7760415077209473
+          ],
+          "bounds": [
+            [
+              0.2221166118979454,
+              -0.004626035690307617,
+              2.275678873062134
+            ],
+            [
+              0.3021167293190956,
+              2.095719337463379,
+              3.2764041423797607
+            ]
+          ],
+          "normal_axis": 0,
+          "width": 0.8966947174072266,
+          "height": 2.0502858543395996,
+          "bottom": -0.004626035690307617,
+          "parents": [
+            "FloorPlan15",
+            "Structure"
+          ],
+          "evidence": "Unity scene mesh bounds",
+          "leaf": {
+            "name": "Door.003",
+            "game_object_id": 236,
+            "transform_id": 2419,
+            "mesh": "Door.003",
+            "center": [
+              0.23778338730335236,
+              1.0045480728149414,
+              2.7760276794433594
+            ],
+            "bounds": [
+              [
+                0.2127833366394043,
+                -0.0005948543548583984,
+                2.357680320739746
+              ],
+              [
+                0.2627834379673004,
+                2.009690999984741,
+                3.1943750381469727
+              ]
+            ],
+            "normal_axis": 0,
+            "width": 0.8366947174072266,
+            "height": 2.0102858543395996,
+            "bottom": -0.0005948543548583984,
+            "parents": [
+              "DoorFrame.003",
+              "FloorPlan15",
+              "Structure"
+            ],
+            "evidence": "Unity scene mesh bounds"
+          },
+          "closed_leaf": true,
+          "source_wall_span": [
+            1.3253628688272077,
+            4.32536270476638
+          ]
+        },
+        "source_mapped_xy": [
+          0.7284724722976685,
+          1.070017834712982
+        ],
+        "projection_gap_m": 1.2299682483020031,
+        "is_entrance": true,
+        "object_id": "complete_002_doorway",
+        "mapped_xy": [
+          1.4083500000000002,
+          2.0949999999999998
+        ]
+      }
+    ]
+  },
+  "trial_T20190909_111324_949106": {
+    "floor_plan": "FloorPlan224",
+    "updates": {
+      "complete_001_doorway": {
+        "position": [
+          -0.6799999999999999,
+          -0.512,
+          1.0250058364868164
+        ],
+        "yaw": 0,
+        "approach_yaw": 0
+      },
+      "complete_002_armchair": {
+        "position": [
+          -0.74875,
+          -1.69775,
+          0.3503
+        ]
+      },
+      "complete_010_cellphone": {
+        "position": [
+          -0.69305,
+          -1.64315,
+          0.7056
+        ]
+      },
+      "complete_013_laptop": {
+        "position": [
+          -0.9113500000000001,
+          -1.67005,
+          0.8106
+        ]
+      }
+    },
+    "openings": [
+      {
+        "side": "back",
+        "along": -0.9992,
+        "center_z": 1.219,
+        "width": 0.6916,
+        "height": 0.7644,
+        "object_id": "refined_001_window",
+        "source_id": "Window|+01.13|+01.22|-02.74"
+      },
+      {
+        "side": "back",
+        "along": -1.8133,
+        "center_z": 1.219,
+        "width": 0.6916,
+        "height": 0.7644,
+        "object_id": "refined_002_window",
+        "source_id": "Window|+02.01|+01.22|-02.74"
+      },
+      {
+        "side": "right",
+        "along": 0.858,
+        "center_z": 1.219,
+        "width": 0.6916,
+        "height": 0.7644,
+        "object_id": "refined_003_window",
+        "source_id": "Window|+02.90|+01.22|-02.74"
+      },
+      {
+        "side": "right",
+        "along": -0.0035,
+        "center_z": 1.158,
+        "width": 0.6916,
+        "height": 0.7644,
+        "object_id": "refined_004_window",
+        "source_id": "Window|-00.19|+01.16|-02.56"
+      },
+      {
+        "side": "left",
+        "along": 0.858,
+        "center_z": 1.158,
+        "width": 0.6916,
+        "height": 0.7644,
+        "object_id": "refined_005_window",
+        "source_id": "Window|-02.97|+01.16|-02.56"
+      },
+      {
+        "side": "left",
+        "along": 0.1177,
+        "center_z": 1.181,
+        "width": 0.6916,
+        "height": 0.7644,
+        "object_id": "refined_006_window",
+        "source_id": "Window|-03.37|+01.18|-01.54"
+      },
+      {
+        "side": "partition",
+        "along": -0.512,
+        "center_z": 1.0250058364868164,
+        "width": 0.896,
+        "height": 2.05,
+        "source": {
+          "name": "FP224:DoorFrame.009",
+          "game_object_id": 161,
+          "transform_id": 2747,
+          "mesh": "FP224:DoorFrame.009",
+          "center": [
+            -1.5834919661283493,
+            1.065354824066162,
+            2.8298000572249293
+          ],
+          "bounds": [
+            [
+              -2.0834919065237045,
+              0.01534116268157959,
+              2.7894370509311557
+            ],
+            [
+              -1.083492025732994,
+              2.1153684854507446,
+              2.870163063518703
+            ]
+          ],
+          "normal_axis": 2,
+          "width": 0.896000144481659,
+          "height": 2.050011672973633,
+          "bottom": 0.01534116268157959,
+          "parents": [
+            "FP224:Door.012",
+            "Structure"
+          ],
+          "evidence": "Unity scene mesh bounds",
+          "leaf": {
+            "name": "FP224:Door.012",
+            "game_object_id": 164,
+            "transform_id": 2748,
+            "mesh": "FP224:Door.012",
+            "center": [
+              -1.5834921300411224,
+              1.0243485569953918,
+              2.8482189644128084
+            ],
+            "bounds": [
+              [
+                -2.001492202281952,
+                0.01934272050857544,
+                2.83087170496583
+              ],
+              [
+                -1.165492057800293,
+                2.0293543934822083,
+                2.865566223859787
+              ]
+            ],
+            "normal_axis": 2,
+            "width": 0.8360001444816589,
+            "height": 2.010011672973633,
+            "bottom": 0.01934272050857544,
+            "parents": [
+              "Structure"
+            ],
+            "evidence": "Unity scene mesh bounds"
+          },
+          "closed_leaf": true,
+          "source_wall_span": [
+            -3.466469977736962,
+            3.4156309217214584
+          ]
+        },
+        "source_mapped_xy": [
+          -0.2913300200287252,
+          0.2900528118550777
+        ],
+        "projection_gap_m": 0.8912648687878973,
+        "is_entrance": true,
+        "object_id": "complete_001_doorway",
+        "mapped_xy": [
+          -0.6799999999999999,
+          -0.512
+        ],
+        "partition": {
+          "axis": 0,
+          "fixed": -0.6799999999999999,
+          "low": -1.0850000000000002,
+          "high": 0.6612
+        }
+      }
+    ]
+  },
+  "trial_T20190909_152837_739016": {
+    "floor_plan": "FloorPlan311",
+    "updates": {},
+    "openings": [
+      {
+        "side": "back",
+        "along": -0.203,
+        "center_z": 1.45,
+        "width": 0.6916,
+        "height": 0.7644,
+        "object_id": "refined_001_window",
+        "source_id": "Window|-00.45|+01.45|-02.06"
+      },
+      {
+        "side": "partition",
+        "along": -0.531999469988683,
+        "center_z": 1.02,
+        "width": 0.91,
+        "height": 2.04,
+        "source": {
+          "name": "FP311:StandardDoorFrame1.007",
+          "game_object_id": 416,
+          "transform_id": 1755,
+          "mesh": "FP311:StandardDoorFrame1.007",
+          "center": [
+            1.350000023841858,
+            1.0200001001358032,
+            6.049999713897705
+          ],
+          "bounds": [
+            [
+              0.8850000202655792,
+              0.0,
+              5.974999718368053
+            ],
+            [
+              1.8150000274181366,
+              2.0400002002716064,
+              6.124999709427357
+            ]
+          ],
+          "normal_axis": 2,
+          "width": 0.9100001430511475,
+          "height": 2.04,
+          "bottom": 0.0,
+          "parents": [
+            "FP311:StandardDoor1.007",
+            "Structure"
+          ],
+          "evidence": "Unity scene mesh bounds",
+          "leaf": {
+            "name": "FP311:StandardDoor1.007",
+            "game_object_id": 88,
+            "transform_id": 1433,
+            "mesh": "FP311:StandardDoor1.007",
+            "center": [
+              1.3500000983476639,
+              1.0,
+              6.049999713897705
+            ],
+            "bounds": [
+              [
+                0.9250000268220901,
+                0.0,
+                6.021999226883054
+              ],
+              [
+                1.7750001698732376,
+                2.0,
+                6.078000200912356
+              ]
+            ],
+            "normal_axis": 2,
+            "width": 0.8500001430511475,
+            "height": 2.0,
+            "bottom": 0.0,
+            "parents": [
+              "Structure"
+            ],
+            "evidence": "Unity scene mesh bounds"
+          },
+          "closed_leaf": true,
+          "source_wall_span": [
+            0.6999999284744263,
+            3.090864411907865
+          ]
+        },
+        "source_mapped_xy": [
+          -1.35502210819753,
+          -0.531999469988683
+        ],
+        "projection_gap_m": 0.07502210819752997,
+        "is_entrance": true,
+        "object_id": "complete_001_doorway",
+        "mapped_xy": [
+          -1.28,
+          -0.531999469988683
+        ],
+        "partition": {
+          "axis": 0,
+          "fixed": -1.28,
+          "low": -1.136999469988683,
+          "high": 0.07730306583441937
+        }
+      },
+      {
+        "side": "partition",
+        "along": -1.6157,
+        "center_z": 1.05,
+        "width": 0.8286,
+        "height": 2.1,
+        "source": {
+          "name": "wall-lintel gap",
+          "center": [
+            3.104500889778137,
+            1.05,
+            4.606270342853856
+          ],
+          "normal_axis": 0,
+          "width": 0.8285953073147763,
+          "height": 2.1,
+          "bottom": 0.0,
+          "evidence": "wall cross-section (height estimated)",
+          "closed_leaf": false,
+          "source_wall_span": [
+            -2.0999993421137333,
+            6.099998842587384
+          ]
+        },
+        "source_mapped_xy": [
+          -0.8497168283321828,
+          0.08207583308901473
+        ],
+        "projection_gap_m": 0.924648939840806,
+        "is_entrance": true,
+        "mapped_xy": [
+          -1.6157,
+          0.5999999999999996
+        ],
+        "partition": {
+          "axis": 1,
+          "fixed": 0.5999999999999996,
+          "low": -2.15,
+          "high": -1.0814
+        }
+      }
+    ]
+  },
+  "trial_T20190909_154212_097094": {
+    "floor_plan": "FloorPlan311",
+    "updates": {},
+    "openings": [
+      {
+        "side": "back",
+        "along": -0.203,
+        "center_z": 1.45,
+        "width": 0.6916,
+        "height": 0.7644,
+        "object_id": "refined_001_window",
+        "source_id": "Window|-00.45|+01.45|-02.06"
+      },
+      {
+        "side": "partition",
+        "along": -0.531999469988683,
+        "center_z": 1.02,
+        "width": 0.91,
+        "height": 2.04,
+        "source": {
+          "name": "FP311:StandardDoorFrame1.007",
+          "game_object_id": 416,
+          "transform_id": 1755,
+          "mesh": "FP311:StandardDoorFrame1.007",
+          "center": [
+            1.350000023841858,
+            1.0200001001358032,
+            6.049999713897705
+          ],
+          "bounds": [
+            [
+              0.8850000202655792,
+              0.0,
+              5.974999718368053
+            ],
+            [
+              1.8150000274181366,
+              2.0400002002716064,
+              6.124999709427357
+            ]
+          ],
+          "normal_axis": 2,
+          "width": 0.9100001430511475,
+          "height": 2.04,
+          "bottom": 0.0,
+          "parents": [
+            "FP311:StandardDoor1.007",
+            "Structure"
+          ],
+          "evidence": "Unity scene mesh bounds",
+          "leaf": {
+            "name": "FP311:StandardDoor1.007",
+            "game_object_id": 88,
+            "transform_id": 1433,
+            "mesh": "FP311:StandardDoor1.007",
+            "center": [
+              1.3500000983476639,
+              1.0,
+              6.049999713897705
+            ],
+            "bounds": [
+              [
+                0.9250000268220901,
+                0.0,
+                6.021999226883054
+              ],
+              [
+                1.7750001698732376,
+                2.0,
+                6.078000200912356
+              ]
+            ],
+            "normal_axis": 2,
+            "width": 0.8500001430511475,
+            "height": 2.0,
+            "bottom": 0.0,
+            "parents": [
+              "Structure"
+            ],
+            "evidence": "Unity scene mesh bounds"
+          },
+          "closed_leaf": true,
+          "source_wall_span": [
+            0.6999999284744263,
+            3.090864411907865
+          ]
+        },
+        "source_mapped_xy": [
+          -1.35502210819753,
+          -0.531999469988683
+        ],
+        "projection_gap_m": 0.07502210819752997,
+        "is_entrance": true,
+        "object_id": "complete_001_doorway",
+        "mapped_xy": [
+          -1.28,
+          -0.531999469988683
+        ],
+        "partition": {
+          "axis": 0,
+          "fixed": -1.28,
+          "low": -1.136999469988683,
+          "high": 0.07730306583441937
+        }
+      },
+      {
+        "side": "partition",
+        "along": -1.6157,
+        "center_z": 1.05,
+        "width": 0.8286,
+        "height": 2.1,
+        "source": {
+          "name": "wall-lintel gap",
+          "center": [
+            3.104500889778137,
+            1.05,
+            4.606270342853856
+          ],
+          "normal_axis": 0,
+          "width": 0.8285953073147763,
+          "height": 2.1,
+          "bottom": 0.0,
+          "evidence": "wall cross-section (height estimated)",
+          "closed_leaf": false,
+          "source_wall_span": [
+            -2.0999993421137333,
+            6.099998842587384
+          ]
+        },
+        "source_mapped_xy": [
+          -0.8497168283321828,
+          0.08207583308901473
+        ],
+        "projection_gap_m": 0.924648939840806,
+        "is_entrance": true,
+        "mapped_xy": [
+          -1.6157,
+          0.5999999999999996
+        ],
+        "partition": {
+          "axis": 1,
+          "fixed": 0.5999999999999996,
+          "low": -2.15,
+          "high": -1.0814
+        }
+      }
+    ]
+  },
+  "trial_T20190909_193045_208933": {
+    "floor_plan": "FloorPlan216",
+    "updates": {
+      "coffee_table": {
+        "position": [
+          -1.285,
+          0.9828,
+          0.25
+        ]
+      },
+      "complete_001_doorway": {
+        "position": [
+          -0.3800000000000001,
+          0.9199999999999999,
+          1.0175013542175293
+        ]
+      },
+      "complete_003_diningtable": {
+        "position": [
+          -1.0751,
+          -0.00029999999999996696,
+          0.05
+        ]
+      },
+      "complete_005_box": {
+        "position": [
+          -0.983,
+          -0.07409999999999994,
+          0.2577
+        ]
+      },
+      "complete_008_tissuebox": {
+        "position": [
+          -1.0456,
+          0.15270000000000006,
+          0.1791
+        ]
+      },
+      "finished_001_houseplant": {
+        "position": [
+          -1.3388499999999999,
+          0.27954999999999997,
+          0.375
+        ]
+      }
+    },
+    "openings": [
+      {
+        "side": "back",
+        "along": -0.9213,
+        "center_z": 1.501,
+        "width": 0.6916,
+        "height": 0.7644,
+        "object_id": "reference_004_window",
+        "source_id": "Window|+00.99|+01.50|+01.47"
+      },
+      {
+        "side": "back",
+        "along": 0.1378,
+        "center_z": 1.501,
+        "width": 0.6916,
+        "height": 0.7644,
+        "object_id": "reference_005_window",
+        "source_id": "Window|-02.01|+01.50|+01.47"
+      },
+      {
+        "side": "partition",
+        "along": 0.9199999999999999,
+        "center_z": 1.0175013542175293,
+        "width": 0.91,
+        "height": 2.035,
+        "source": {
+          "name": "FP216:StandardDoorFrame1 ",
+          "game_object_id": 163,
+          "transform_id": 1921,
+          "mesh": "FP216:StandardDoorFrame1 ",
+          "center": [
+            -3.25,
+            1.0175013542175293,
+            -3.3499999046325684
+          ],
+          "bounds": [
+            [
+              -3.7150000035762787,
+              0.0,
+              -3.42499990016222
+            ],
+            [
+              -2.7849999964237213,
+              2.0350027084350586,
+              -3.2749999091029167
+            ]
+          ],
+          "normal_axis": 2,
+          "width": 0.9099999642372132,
+          "height": 2.0350027084350586,
+          "bottom": 0.0,
+          "parents": [
+            "Structure"
+          ],
+          "evidence": "Unity scene mesh bounds",
+          "leaf": {
+            "name": "FP216:StandardDoor1 ",
+            "game_object_id": 165,
+            "transform_id": 1923,
+            "mesh": "FP216:StandardDoor1 ",
+            "center": [
+              -3.2500000298023224,
+              1.0,
+              -3.3499999046325684
+            ],
+            "bounds": [
+              [
+                -3.675000011920929,
+                0.0,
+                -3.3780000880360603
+              ],
+              [
+                -2.825000047683716,
+                2.0,
+                -3.3219997212290764
+              ]
+            ],
+            "normal_axis": 2,
+            "width": 0.8499999642372131,
+            "height": 2.0,
+            "bottom": 0.0,
+            "parents": [
+              "FP216:StandardDoorFrame1 ",
+              "Structure"
+            ],
+            "evidence": "Unity scene mesh bounds"
+          },
+          "closed_leaf": true,
+          "source_wall_span": [
+            -3.8863636778405803,
+            -2.5999999046325684
+          ]
+        },
+        "source_mapped_xy": [
+          -0.001028008541959835,
+          1.0272056344186806
+        ],
+        "projection_gap_m": 0.3938436470996895,
+        "is_entrance": true,
+        "object_id": "complete_001_doorway",
+        "mapped_xy": [
+          -0.3800000000000001,
+          0.9199999999999999
+        ],
+        "partition": {
+          "axis": 0,
+          "fixed": -0.3800000000000001,
+          "low": 0.3449999999999999,
+          "high": 1.495
+        }
+      },
+      {
+        "side": "right",
+        "along": 0.4569547283149837,
+        "center_z": 1.0175013542175293,
+        "width": 0.91,
+        "height": 2.035,
+        "source": {
+          "name": "FP216:StandardDoorFrame1",
+          "game_object_id": 164,
+          "transform_id": 1922,
+          "mesh": "FP216:StandardDoorFrame1",
+          "center": [
+            -3.8499999046325684,
+            1.0175013542175293,
+            -2.549999952316284
+          ],
+          "bounds": [
+            [
+              -3.92499990016222,
+              0.0,
+              -3.014999955892563
+            ],
+            [
+              -3.7749999091029167,
+              2.0350027084350586,
+              -2.0849999487400055
+            ]
+          ],
+          "normal_axis": 0,
+          "width": 0.910000023841858,
+          "height": 2.0350027084350586,
+          "bottom": 0.0,
+          "parents": [
+            "Structure"
+          ],
+          "evidence": "Unity scene mesh bounds",
+          "leaf": {
+            "name": "FP216:StandardDoor1",
+            "game_object_id": 166,
+            "transform_id": 1924,
+            "mesh": "FP216:StandardDoor1",
+            "center": [
+              -3.8499999046325684,
+              1.0,
+              -2.550000011920929
+            ],
+            "bounds": [
+              [
+                -3.8780000880360603,
+                0.0,
+                -2.975000023841858
+              ],
+              [
+                -3.8219997212290764,
+                2.0,
+                -2.125
+              ]
+            ],
+            "normal_axis": 0,
+            "width": 0.8500000238418579,
+            "height": 2.0,
+            "bottom": 0.0,
+            "parents": [
+              "FP216:StandardDoorFrame1",
+              "Structure"
+            ],
+            "evidence": "Unity scene mesh bounds"
+          },
+          "closed_leaf": true,
+          "source_wall_span": [
+            -3.399999976158142,
+            -1.9500000029802322
+          ]
+        },
+        "source_mapped_xy": [
+          0.36695472831498366,
+          1.3031926596445362
+        ],
+        "projection_gap_m": 1.0955105058620258,
+        "is_entrance": true,
+        "object_id": "complete_002_doorway",
+        "mapped_xy": [
+          0.4569547283149837,
+          2.395
+        ]
+      }
+    ]
+  }
+}

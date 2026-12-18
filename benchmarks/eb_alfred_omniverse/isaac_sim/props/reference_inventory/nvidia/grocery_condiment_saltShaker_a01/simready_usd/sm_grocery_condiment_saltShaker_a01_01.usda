@@ -1,0 +1,216 @@
+#usda 1.0
+(
+    customLayerData = {
+        dictionary SimReady_Metadata = {
+            dictionary Variants = {
+                dictionary Physics = {
+                    dictionary MuJoCo = {
+                        string activateOption = "Enabled"
+                        string prim = "/RootNode"
+                        string variantSetName = "MuJoCo"
+                    }
+                    dictionary Newton = {
+                        string activateOption = "Enabled"
+                        string prim = "/RootNode"
+                        string variantSetName = "Newton"
+                    }
+                    dictionary PhysX = {
+                        string activateOption = "Enabled"
+                        string prim = "/RootNode"
+                        string variantSetName = "PhysX"
+                    }
+                }
+            }
+            float3 asset_extents = (0.039855383, 0.03985534, 0.09255645)
+            string asset_license = "CC-BY 4.0"
+            string asset_location = "simready_content/props/grocery_condiment_saltShaker_a01/simready_usd/sm_grocery_condiment_saltShaker_a01_01.usda"
+            string asset_name = "grocery_condiment_saltShaker_a01"
+            string asset_type = "prop"
+            string author = "NVIDIA"
+            string category = "salt shaker"
+            double mass = 0.6434120088815689
+            string qcode = "Q47486870"
+            int rigid_body_count = 2
+            string source_file = "../dcc_source/working/model/blender/grocery_condiment_saltShaker_a01.blend"
+            string usd_date_generated = "2026-11-05"
+            dictionary validation = {
+                string profile = "Robotics-Prop"
+                string profile_version = "3.2.0"
+                dictionary validated_features = {
+                    dictionary "2026-11-05" = {
+                        dictionary "CAP000_Core.MuJoCo.0-1-0" = {
+                            bool blocking_failure = 0
+                            string dependencies = "['CAP000_Core.OpenUSD.0-1-0']"
+                            bool passed = 1
+                            string version = "0-1-0"
+                        }
+                        dictionary "CAP000_Core.OpenUSD.0-1-0" = {
+                            bool blocking_failure = 0
+                            string dependencies = "[]"
+                            bool passed = 1
+                            string version = "0-1-0"
+                        }
+                        dictionary "CAP000_Core.PhysX.0-1-0" = {
+                            bool blocking_failure = 0
+                            string dependencies = "['CAP000_Core.OpenUSD.0-1-0']"
+                            bool passed = 1
+                            string version = "0-1-0"
+                        }
+                        dictionary "CAP003_RigidBody.MuJoCo.0-1-0" = {
+                            bool blocking_failure = 0
+                            string dependencies = "[]"
+                            bool passed = 1
+                            string version = "0-1-0"
+                        }
+                        dictionary "CAP004_Multibody.MuJoCo.0-1-0" = {
+                            bool blocking_failure = 0
+                            string dependencies = "['CAP003_RigidBody.MuJoCo.0-1-0']"
+                            bool passed = 1
+                            string version = "0-1-0"
+                        }
+                        dictionary "CAP007_NonVisualMaterials.OpenUSD.0-2-0" = {
+                            bool blocking_failure = 0
+                            string dependencies = "[]"
+                            bool passed = 1
+                            string version = "0-2-0"
+                        }
+                        dictionary "CAP031_SelfContainedPackage.OpenUSD.0-1-0" = {
+                            bool blocking_failure = 0
+                            string dependencies = "[]"
+                            bool passed = 1
+                            string version = "0-1-0"
+                        }
+                        dictionary "CAP033_SimReadyPackage.OpenUSD.0-3-0" = {
+                            bool blocking_failure = 0
+                            string dependencies = "['CAP031_SelfContainedPackage.OpenUSD.0-1-0']"
+                            bool passed = 1
+                            string version = "0-3-0"
+                        }
+                        dictionary "CAP046_WikidataLabels.OpenUSD.0-1-0" = {
+                            bool blocking_failure = 0
+                            string dependencies = "[]"
+                            bool passed = 1
+                            string version = "0-1-0"
+                        }
+                        dictionary "CAP100_IsaacComposition.Isaac.0-4-0" = {
+                            bool blocking_failure = 0
+                            string dependencies = "[]"
+                            bool passed = 1
+                            string version = "0-4-0"
+                        }
+                        dictionary "FET001_MinimalPlaceableVisual.OpenUSD.1-0-1" = {
+                            bool blocking_failure = 0
+                            string dependencies = "[]"
+                            bool passed = 1
+                            string version = "1-0-1"
+                        }
+                        dictionary "FET003_RigidBody.OpenUSD.0-2-0" = {
+                            bool blocking_failure = 0
+                            string dependencies = "[]"
+                            bool passed = 1
+                            string version = "0-2-0"
+                        }
+                        dictionary "FET003_RigidBody.PhysX.0-4-0" = {
+                            bool blocking_failure = 0
+                            string dependencies = "[]"
+                            bool passed = 1
+                            string version = "0-4-0"
+                        }
+                        dictionary "FET004_Multibody.OpenUSD.0-2-0" = {
+                            bool blocking_failure = 0
+                            string dependencies = "['FET003_RigidBody.OpenUSD.0-2-0']"
+                            bool passed = 1
+                            string version = "0-2-0"
+                        }
+                        dictionary "FET004_Multibody.PhysX.0-4-0" = {
+                            bool blocking_failure = 0
+                            string dependencies = "['FET003_RigidBody.PhysX.0-4-0']"
+                            bool passed = 1
+                            string version = "0-4-0"
+                        }
+                        dictionary "FET005_Grasp.OpenUSD.0-1-0" = {
+                            bool blocking_failure = 0
+                            string dependencies = "[]"
+                            bool passed = 1
+                            string version = "0-1-0"
+                        }
+                        dictionary "FET006_Materials.MDL.0-1-0" = {
+                            bool blocking_failure = 0
+                            string dependencies = "[]"
+                            bool passed = 1
+                            string version = "0-1-0"
+                        }
+                        dictionary "FET006_Materials.OpenUSD.0-1-0" = {
+                            bool blocking_failure = 0
+                            string dependencies = "[]"
+                            bool passed = 1
+                            string version = "0-1-0"
+                        }
+                        dictionary "FET011_SemanticLabels.OpenUSD.0-2-0" = {
+                            bool blocking_failure = 0
+                            string dependencies = "[]"
+                            bool passed = 1
+                            string version = "0-2-0"
+                        }
+                        dictionary "FET011_SemanticLabels.RTX.0-1-0" = {
+                            bool blocking_failure = 0
+                            string dependencies = "['FET011_SemanticLabels.OpenUSD.0-2-0']"
+                            bool passed = 1
+                            string version = "0-1-0"
+                        }
+                    }
+                }
+            }
+        }
+        string asset_name = "grocery_condiment_saltShaker_a01"
+        string asset_type = "prop"
+        string source_file = "../dcc_source/working/model/blender/grocery_condiment_saltShaker_a01.blend"
+        string usd_date_generated = "2026-11-05"
+    }
+    defaultPrim = "RootNode"
+    metersPerUnit = 1
+    upAxis = "Z"
+)
+
+def Xform "RootNode" (
+    prepend references = @./payloads/base.usda@
+    variants = {
+        string MuJoCo = "Disabled"
+        string Newton = "Disabled"
+        string PhysX = "Disabled"
+    }
+    append variantSets = ["MuJoCo", "Newton", "PhysX"]
+)
+{
+    variantSet "MuJoCo" = {
+        "Disabled" {
+
+        }
+        "Enabled" (
+            prepend payload = @./runnables/physics/mujoco.usd@
+        ) {
+
+        }
+    }
+    variantSet "Newton" = {
+        "Disabled" {
+
+        }
+        "Enabled" (
+            prepend payload = @./runnables/physics/newton.usd@
+        ) {
+
+        }
+    }
+    variantSet "PhysX" = {
+        "Disabled" {
+
+        }
+        "Enabled" (
+            prepend payload = @./runnables/physics/physx.usd@
+        ) {
+
+        }
+    }
+}
+

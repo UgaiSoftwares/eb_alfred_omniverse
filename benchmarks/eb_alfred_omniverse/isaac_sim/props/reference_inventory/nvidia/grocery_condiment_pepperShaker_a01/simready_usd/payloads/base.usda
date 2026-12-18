@@ -1,0 +1,193 @@
+#usda 1.0
+(
+    customLayerData = {
+        dictionary SimReady_Metadata = {
+            dictionary Variants = {
+                dictionary Physics = {
+                    dictionary MuJoCo = {
+                        string activateOption = "Enabled"
+                        string prim = "/RootNode"
+                        string variantSetName = "MuJoCo"
+                    }
+                    dictionary Newton = {
+                        string activateOption = "Enabled"
+                        string prim = "/RootNode"
+                        string variantSetName = "Newton"
+                    }
+                    dictionary PhysX = {
+                        string activateOption = "Enabled"
+                        string prim = "/RootNode"
+                        string variantSetName = "PhysX"
+                    }
+                }
+            }
+            string asset_location = "simready_content/props/grocery_condiment_pepperShaker_a01/simready_usd/sm_grocery_condiment_pepperShaker_a01_01.usda"
+            string asset_type = "prop"
+            dictionary validation = {
+                string profile = "Robotics-Prop"
+                string profile_version = "4.0.0"
+            }
+        }
+    }
+    defaultPrim = "RootNode"
+    metersPerUnit = 1
+    subLayers = [
+        @./Physics/physics.usda@
+    ]
+    upAxis = "Z"
+)
+
+def Xform "RootNode" (
+    prepend apiSchemas = ["ColorSpaceAPI", "SemanticsLabelsAPI:wikidata_class", "SemanticsLabelsAPI:wikidata_qcode"]
+    customData = {
+        dictionary Blender = {
+            bool generated = 1
+        }
+    }
+    kind = "component"
+)
+{
+    uniform token colorSpace:name = "lin_rec709_scene"
+    custom string omni:simready:documentation = "container for dispensing ground pepper"
+    token[] semantics:labels:wikidata_class = ["pepper shaker"]
+    token[] semantics:labels:wikidata_qcode = ["Q96912557"]
+
+    def Scope "Materials"
+    {
+    }
+
+    def Scope "Geometry"
+    {
+        def Xform "base_01_obj_00" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+            instanceable = true
+            prepend references = @./instances.usda@</Instances/base_01_mesh_00>
+        )
+        {
+            custom bool _renamed = 1
+            custom string _renamed_as = "base_01_obj_00"
+            custom rel material:binding:physics = </RootNode/PhysicsMaterials/physics_mat_m_opaque__metal__condiment_a01>
+            custom double4 pxr:physics:principalAxes = (1, 0, 0, 0)
+            custom float3 pxr:usd:physics_centerofmass = (0.00019801853, -0.0001958665, 0.06874665)
+            custom double3 pxr:usd:physics_inertia = (0.0000033147537479404654, 0.000003315581250040764, 0.000001641815717623078)
+            custom double pxr:usd:physics_mass = 0.007107146152205175
+        }
+
+        def Xform "glass_01_obj_00"
+        {
+            custom bool _renamed = 1
+            custom string _renamed_as = "glass_01_obj_00"
+            custom double4 pxr:physics:principalAxes = (1, 0, 0, 0)
+            custom float3 pxr:usd:physics_centerofmass = (-0.000176392, 0.0000028883805, 0.039928623)
+            custom double3 pxr:usd:physics_inertia = (0.00030399350618353185, 0.00030404448993304455, 0.00013721858429915698)
+            custom double pxr:usd:physics_mass = 0.3511762715315605
+            float3 xformOp:rotateXYZ = (0, 0, 0)
+            float3 xformOp:scale = (1, 0.9999999, 0.9999999)
+            double3 xformOp:translate = (0, 0, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ", "xformOp:scale"]
+
+            def Xform "glass_01_mesh_00" (
+                active = true
+                prepend apiSchemas = ["MaterialBindingAPI"]
+                instanceable = true
+                prepend references = @./instances.usda@</Instances/glass_01_mesh_00>
+            )
+            {
+                custom rel material:binding:physics = </RootNode/PhysicsMaterials/physics_mat_m_trans__glass__condiment_a01>
+            }
+
+            def Xform "grasp_identifier"
+            {
+                custom int intersection_face_index = 3790
+                custom float3 intersection_location = (-0.019735847, -8.881784e-16, 0.050141957)
+                custom float3 intersection_normal = (-0.99983346, -0.010259759, -0.015092607)
+                custom string intersection_object = "glass_01_obj_00"
+                custom bool intersections_dirty = 0
+                uniform token purpose = "guide"
+                token visibility = "invisible"
+                float3 xformOp:rotateXYZ = (0, 0, 0)
+                float3 xformOp:scale = (1, 0.9999999, 0.9999999)
+                double3 xformOp:translate = (0, 0, 0)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ", "xformOp:scale"]
+
+                def BasisCurves "grasp_identifier_curve"
+                {
+                    int[] curveVertexCounts = [2]
+                    float3[] extent = [(-0.070645325, -0.005, 0.045141958), (0.06980127, 0.005, 0.055141956)]
+                    point3f[] points = [(-0.06564532, 0, 0.050141957), (0.06480127, 0, 0.050141957)]
+                    float[] primvars:tilt = [0, 0] (
+                        interpolation = "vertex"
+                    )
+                    uniform token purpose = "guide"
+                    uniform token type = "linear"
+                    float[] widths = [0.01, 0.01] (
+                        interpolation = "vertex"
+                    )
+                    uniform token wrap = "nonperiodic"
+                    float3 xformOp:rotateXYZ
+                    float3 xformOp:scale
+                    double3 xformOp:translate
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ", "xformOp:scale"]
+                }
+            }
+        }
+    }
+
+    def Scope "ReferencePrims"
+    {
+        def Xform "base_01_joint_00" (
+            prepend apiSchemas = ["CollectionAPI:base_01_joint_00"]
+        )
+        {
+            custom bool _renamed = 1
+            custom string _renamed_as = "base_01_joint_00"
+            rel collection:base_01_joint_00:includes = </RootNode/Geometry/base_01_obj_00>
+        }
+
+        def Xform "glass_01_joint_00" (
+            prepend apiSchemas = ["CollectionAPI:glass_01_joint_00"]
+        )
+        {
+            custom bool _renamed = 1
+            custom string _renamed_as = "glass_01_joint_00"
+            rel collection:glass_01_joint_00:includes = </RootNode/Geometry/glass_01_obj_00>
+            custom double pxr:usd:physics:breakForce = inf
+            custom double pxr:usd:physics:breakTorque = inf
+            custom string pxr:usd:physics:joint:body0 = "base_01_obj_00"
+            custom string pxr:usd:physics:joint:body1 = "glass_01_obj_00"
+            custom string pxr:usd:physics:joint:type = "fixed"
+            custom double3 pxr:usd:physics:localPos0 = (0, 0, 0)
+            custom double3 pxr:usd:physics:localPos1 = (0, 0, 0)
+            custom double4 pxr:usd:physics:localRot0 = (1, 0, 0, 0)
+            custom double4 pxr:usd:physics:localRot1 = (1, 0, 0, 0)
+        }
+    }
+
+    def Scope "Grasp"
+    {
+    }
+
+    def Scope "PhysicsMaterials"
+    {
+        def Material "physics_mat_m_opaque__metal__condiment_a01"
+        {
+        }
+
+        def Material "physics_mat_m_opaque__organic__condiment_a01"
+        {
+        }
+
+        def Material "physics_mat_m_trans__glass__condiment_a01"
+        {
+        }
+    }
+
+    def Scope "Joints"
+    {
+    }
+
+    def Scope "VisualMaterials"
+    {
+    }
+}
+
