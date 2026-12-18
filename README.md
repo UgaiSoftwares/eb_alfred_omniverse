@@ -1,8 +1,8 @@
 # EB-ALFRED on NVIDIA Isaac Sim
 
-EmbodiedBench の家庭内タスク評価 EB-ALFRED を NVIDIA Isaac Sim 5.1 に移植するプロジェクトです。キッチン、浴室、リビング、寝室の公式70フロアと、スモークテスト用のキッチンに対応します。高位行動とタスク状態を管理し、一人称 RGB、各行動の成否、タスク成功率（SR）、ゴール条件達成率（GC）を出力します。
+EmbodiedBench の家庭内タスク評価 EB-ALFRED を NVIDIA Isaac Sim 5.1 に移植するプロジェクトです。キッチン、浴室、リビング、寝室の公式73フロアと、スモークテスト用のキッチンに対応します。高位行動とタスク状態を管理し、一人称 RGB、各行動の成否、タスク成功率（SR）、ゴール条件達成率（GC）を出力します。
 
-![Isaac Sim で描画したキッチンの一人称 RGB](kitchen_rgb.png)
+![Isaac Sim で描画した FloorPlan28 のキッチン（768×768 RGB）](kitchen_rgb.png)
 
 ## クイックスタート
 

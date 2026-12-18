@@ -359,3 +359,7 @@
 
 - 全174出入口のうち位置誤差0.8mを超えていた33フロア・61軌跡の73箇所を再配置した。公式座標変換と測定壁面の向き・開口寸法を維持し、間仕切りと外周開口の候補探索、家具と収納物の一体移動を行った。位置誤差0.8m超73→0箇所、中央値0.621→0.352m、平均0.648→0.366m、最大1.478→0.788m。入口前・扉枠の代理形状干渉0件、窓開口193件、公式カテゴリ不足0件、追加物体の公式収納先カテゴリ189/189件の一致を維持した。初期カメラへの新たな物体の重なりは0件。475個の非出入口物体を移動し、最大移動量はFloorPlan309のベッドと収納物の2.592mであった。[位置誤差一覧](benchmarks/eb_alfred_omniverse/results/entrance-alignment/entrance-positions.csv)・[最終監査](benchmarks/eb_alfred_omniverse/results/entrance-alignment/final-clearance.json)
 - CPU固定300試行は全件公式照合一致。GPU 2で初回の修正データによる全300試行を再生し、家具の移動量を追加調整した3軌跡の9試行を最終配置で追加再生した。全300件で公式の初期GC・行動応答・途中採点・終了理由が一致し、SR=99.67%、GC=99.83%、例外0件。配置482回の成否一致、初期描画アセット21,743/21,743件割当済み、ユニットテスト58件成功。[全73フロア比較RGB](benchmarks/eb_alfred_omniverse/results/entrance-alignment/verified/all-floor-comparison.jpg)・[公式固定評価照合](benchmarks/eb_alfred_omniverse/results/entrance-alignment/verified/reference-comparison.json)。[詳細](benchmarks/eb_alfred_omniverse/docs/asset_quality_improvement_plan.md#出入口の位置誤差を08m以下に調整)
+
+## 2026-12-18 READMEのキッチンRGB更新
+
+- 最新の室内・収納配置を適用したFloorPlan28（`trial_T20190906_195919_700947`）をIsaac Sim 5.1.0、GPU 2、768×768 RGBで描画し、READMEの `kitchen_rgb.png` を更新した。撮影位置 `(-1.57, 1.83, 1.72)`、注視点 `(0.62, -0.25, 0.90)`、画角72度の室内確認用視点を使用した。
