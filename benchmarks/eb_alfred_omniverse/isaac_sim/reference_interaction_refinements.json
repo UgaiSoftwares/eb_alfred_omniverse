@@ -1,0 +1,743 @@
+{
+  "trial_T20190907_012519_974044": {
+    "objects": {
+      "stove_base": {
+        "openable": true,
+        "placement_z_offset": -0.15,
+        "receptacle": true
+      }
+    }
+  },
+  "trial_T20190907_041436_588106": {
+    "initial_view": {
+      "eye": [
+        -1.25,
+        -0.3,
+        1.57649
+      ],
+      "look": [
+        -0.25,
+        -0.3,
+        0.99914
+      ]
+    },
+    "objects": {
+      "refined_005_sink": {
+        "component_of": "sink",
+        "position": [
+          0.76,
+          1.65,
+          0.82
+        ]
+      },
+      "refined_010_faucet": {
+        "linked_receptacle": "sink",
+        "parent": "refined_005_sink",
+        "position": [
+          0.97,
+          1.65,
+          1.03
+        ]
+      },
+      "toilet": {
+        "pickup_parent_penalty": true
+      }
+    }
+  },
+  "trial_T20190907_080903_889497": {
+    "navigation": {
+      "fixture_candidates": {
+        "sink": [
+          "refined_006_sink",
+          "sink"
+        ]
+      },
+      "initial_horizon": 30.0000038,
+      "initial_position": [
+        -2.25,
+        0.9048511,
+        0.0
+      ],
+      "initial_yaw": 90.0,
+      "occluded": [
+        "refined_006_sink"
+      ],
+      "positions": {
+        "bathtub": [
+          -0.558060169,
+          0.0232211053,
+          0.811352253
+        ],
+        "bin": [
+          -3.04,
+          0.00385227427,
+          0.846
+        ],
+        "cabinet": [
+          -2.7567842,
+          0.42158556,
+          -0.7596634
+        ],
+        "cloth": [
+          -2.90487266,
+          0.108768046,
+          -0.547524452
+        ],
+        "cloth_in_basin": [
+          -0.619326949,
+          0.0333172381,
+          0.352437377
+        ],
+        "complete_001_spraybottle": [
+          -3.07266641,
+          0.05080772,
+          0.869985163
+        ],
+        "faucet": [
+          -3.31316042,
+          0.9891,
+          0.207000479
+        ],
+        "hanger": [
+          -3.10526681,
+          0.8283,
+          0.626
+        ],
+        "reference_001_towelholder": [
+          -1.615,
+          1.384,
+          1.907538
+        ],
+        "reference_002_lightswitch": [
+          -2.313336,
+          1.42653978,
+          -0.766768456
+        ],
+        "reference_003_mirror": [
+          -3.348,
+          1.477,
+          0.02042636
+        ],
+        "reference_004_plunger": [
+          -3.04350185,
+          0.00338929147,
+          1.68351543
+        ],
+        "reference_005_scrubbrush": [
+          -3.236,
+          0.00385227427,
+          1.79
+        ],
+        "reference_006_soapbar": [
+          -0.4761803,
+          0.03308299,
+          0.5818949
+        ],
+        "reference_007_soapbottle": [
+          -3.00946,
+          1.8714664,
+          1.77598691
+        ],
+        "reference_008_soapbottle": [
+          -3.09694862,
+          1.8714664,
+          1.67532885
+        ],
+        "refined_001_cabinet": [
+          -2.9002192,
+          2.05340958,
+          1.0057646
+        ],
+        "refined_002_cabinet": [
+          -2.905029,
+          2.09813929,
+          1.87864923
+        ],
+        "refined_003_cabinet": [
+          -2.76171,
+          0.44667995,
+          0.5999055
+        ],
+        "refined_004_cabinet": [
+          -2.7567842,
+          0.42158556,
+          -0.272978246
+        ],
+        "refined_005_countertop": [
+          -3.049,
+          1.0396,
+          -0.443
+        ],
+        "refined_006_sink": [
+          -3.016,
+          0.866,
+          0.207
+        ],
+        "refined_007_bathtub": [
+          -0.603960156,
+          0.2866531,
+          0.8323523
+        ],
+        "refined_008_handtowelholder": [
+          -2.96,
+          1.695,
+          -0.766703
+        ],
+        "refined_009_handtowelholder": [
+          -3.36,
+          1.566,
+          0.763
+        ],
+        "refined_010_faucet": [
+          -0.6188321,
+          0.667501748,
+          1.80500925
+        ],
+        "refined_011_showercurtain": [
+          -1.1718,
+          1.8668,
+          -0.109
+        ],
+        "refined_012_candle": [
+          -0.0481379628,
+          0.514339566,
+          0.0806918144
+        ],
+        "refined_013_candle": [
+          -3.0380702,
+          1.00371659,
+          -0.36593008
+        ],
+        "refined_014_candle": [
+          -3.23110175,
+          0.110584557,
+          -0.0220849812
+        ],
+        "refined_015_handtowel": [
+          -3.32169986,
+          1.464,
+          0.763
+        ],
+        "refined_016_soapbottle": [
+          -2.83831453,
+          0.1110664,
+          -0.0220849812
+        ],
+        "refined_017_spraybottle": [
+          -3.10041666,
+          0.109868109,
+          -0.440664947
+        ],
+        "refined_018_towel": [
+          -1.61500061,
+          1.398,
+          1.80063808
+        ],
+        "sink": [
+          -3.0168,
+          0.8747,
+          0.2175
+        ],
+        "toilet": [
+          -2.932,
+          0.00385227427,
+          1.267
+        ],
+        "toilet_paper": [
+          -3.24608088,
+          1.03981376,
+          1.14301383
+        ],
+        "toilet_paper_second": [
+          -3.053426,
+          0.66451174,
+          0.69160527
+        ]
+      },
+      "reachable": [
+        [
+          -2.0,
+          0.9048511,
+          0.0
+        ],
+        [
+          -1.75,
+          0.9048511,
+          0.0
+        ],
+        [
+          -2.0,
+          0.9048511,
+          0.25
+        ],
+        [
+          -2.25,
+          0.9048511,
+          0.0
+        ],
+        [
+          -2.0,
+          0.9048511,
+          -0.25
+        ],
+        [
+          -1.5,
+          0.9048511,
+          0.0
+        ],
+        [
+          -1.75,
+          0.9048511,
+          0.25
+        ],
+        [
+          -1.75,
+          0.9048511,
+          -0.25
+        ],
+        [
+          -2.0,
+          0.9048511,
+          0.5
+        ],
+        [
+          -2.25,
+          0.9048511,
+          0.25
+        ],
+        [
+          -2.5,
+          0.9048511,
+          0.0
+        ],
+        [
+          -2.25,
+          0.9048511,
+          -0.25
+        ],
+        [
+          -1.5,
+          0.9048511,
+          0.25
+        ],
+        [
+          -1.5,
+          0.9048511,
+          -0.25
+        ],
+        [
+          -1.75,
+          0.9048511,
+          0.5
+        ],
+        [
+          -1.75,
+          0.9048511,
+          -0.5
+        ],
+        [
+          -2.0,
+          0.9048511,
+          0.75
+        ],
+        [
+          -2.25,
+          0.9048511,
+          0.5
+        ],
+        [
+          -2.5,
+          0.9048511,
+          0.25
+        ],
+        [
+          -2.5,
+          0.9048511,
+          -0.25
+        ],
+        [
+          -2.25,
+          0.9048511,
+          -0.5
+        ],
+        [
+          -1.5,
+          0.9048511,
+          0.5
+        ],
+        [
+          -1.5,
+          0.9048511,
+          -0.5
+        ],
+        [
+          -1.75,
+          0.9048511,
+          0.75
+        ],
+        [
+          -2.0,
+          0.9048511,
+          1.0
+        ],
+        [
+          -2.25,
+          0.9048511,
+          0.75
+        ],
+        [
+          -2.5,
+          0.9048511,
+          0.5
+        ],
+        [
+          -2.5,
+          0.9048511,
+          -0.5
+        ],
+        [
+          -1.5,
+          0.9048511,
+          0.75
+        ],
+        [
+          -1.75,
+          0.9048511,
+          1.0
+        ],
+        [
+          -2.0,
+          0.9048511,
+          1.25
+        ],
+        [
+          -2.5,
+          0.9048511,
+          0.75
+        ],
+        [
+          -1.5,
+          0.9048511,
+          1.0
+        ],
+        [
+          -1.75,
+          0.9048511,
+          1.25
+        ],
+        [
+          -2.0,
+          0.9048511,
+          1.5
+        ],
+        [
+          -1.5,
+          0.9048511,
+          1.25
+        ],
+        [
+          -1.75,
+          0.9048511,
+          1.5
+        ],
+        [
+          -1.5,
+          0.9048511,
+          1.5
+        ]
+      ]
+    }
+  },
+  "trial_T20190907_112652_334388": {
+    "objects": {
+      "bowl": {
+        "parent": "refined_026_countertop",
+        "position": [
+          0.6494,
+          -1.75,
+          0.91
+        ]
+      },
+      "counter": {
+        "position": [
+          0.875,
+          -0.65,
+          0.79
+        ],
+        "size": [
+          1.1,
+          0.85,
+          0.12
+        ]
+      },
+      "refined_027_coffeemachine": {
+        "parent": "counter",
+        "position": [
+          1.2,
+          -0.65,
+          1.075
+        ]
+      }
+    },
+    "supplemental_lights": [
+      [
+        0.55,
+        1.35,
+        2.35,
+        12000
+      ]
+    ]
+  },
+  "trial_T20190907_164104_229696": {
+    "objects": {
+      "box_floor": {
+        "openable": true,
+        "receptacle": true
+      },
+      "box_side_table": {
+        "openable": true,
+        "receptacle": true
+      },
+      "box_sofa": {
+        "openable": true,
+        "receptacle": true
+      }
+    }
+  },
+  "trial_T20190909_002301_857761": {
+    "initial_view": {
+      "eye": [
+        -1.04,
+        -0.62,
+        1.58512
+      ],
+      "look": [
+        0.0,
+        -1.04,
+        1.00777
+      ]
+    }
+  },
+  "trial_T20190909_002950_338362": {
+    "objects": {
+      "counter_base_second": {
+        "openable": true,
+        "placement_z_offset": -0.15,
+        "receptacle": true
+      },
+      "counter_base_target": {
+        "openable": true,
+        "placement_z_offset": -0.15,
+        "receptacle": true
+      },
+      "counter_base_third": {
+        "openable": true,
+        "placement_z_offset": -0.15,
+        "receptacle": true
+      }
+    }
+  },
+  "trial_T20190909_031836_927615": {
+    "initial_view": {
+      "eye": [
+        0.1,
+        -1.76,
+        1.57446
+      ],
+      "look": [
+        1.1,
+        -1.76,
+        0.99711
+      ]
+    },
+    "objects": {
+      "refined_016_shelf": {
+        "pickup_clearance": 0.28
+      },
+      "refined_021_alarmclock": {
+        "pickup_height": 0.43246355652809143
+      }
+    },
+    "supplemental_lights": [
+      [
+        -2.55,
+        -0.42,
+        2.35,
+        12000
+      ],
+      [
+        0.05,
+        -1.55,
+        2.35,
+        10000
+      ]
+    ]
+  },
+  "trial_T20190909_032340_274147": {
+    "objects": {
+      "mug": {
+        "receptacle": true
+      },
+      "mug_second": {
+        "receptacle": true
+      },
+      "mug_third": {
+        "receptacle": true
+      }
+    }
+  },
+  "trial_T20190909_064046_163660": {
+    "objects": {
+      "counter": {
+        "placement_requires_clearance": true
+      },
+      "fridge": {
+        "approach_distance": 0.85,
+        "blocked_placement_categories": [
+          "Pan"
+        ]
+      },
+      "pan": {
+        "parent": "refined_031_countertop",
+        "position": [
+          -0.7428,
+          1.959,
+          0.909
+        ]
+      },
+      "pan_second": {
+        "parent": "stove",
+        "position": [
+          0.482,
+          -0.54,
+          0.961
+        ]
+      },
+      "pot": {
+        "parent": "refined_036_stoveburner",
+        "position": [
+          0.737,
+          -0.84,
+          0.982
+        ]
+      },
+      "pot_second": {
+        "parent": "refined_033_stoveburner",
+        "position": [
+          0.737,
+          -0.54,
+          0.982
+        ]
+      },
+      "refined_033_stoveburner": {
+        "component_of": "stove",
+        "parent": null,
+        "placement_capacity": 1,
+        "position": [
+          0.737,
+          -0.54,
+          0.9095
+        ],
+        "size": [
+          0.25,
+          0.25,
+          0.025
+        ]
+      },
+      "refined_036_stoveburner": {
+        "component_of": "stove",
+        "parent": null,
+        "placement_capacity": 1,
+        "position": [
+          0.737,
+          -0.84,
+          0.9095
+        ],
+        "size": [
+          0.25,
+          0.25,
+          0.025
+        ]
+      },
+      "refined_037_stoveburner": {
+        "component_of": "stove",
+        "parent": null,
+        "placement_capacity": 1,
+        "position": [
+          0.482,
+          -0.84,
+          0.9095
+        ],
+        "size": [
+          0.25,
+          0.25,
+          0.025
+        ]
+      },
+      "stove": {
+        "placement_capacity": 1,
+        "placement_xy_offset": [
+          -0.168,
+          0.15
+        ],
+        "size": [
+          0.62,
+          0.63,
+          0.06
+        ],
+        "visual_asset": "props/reference_inventory/FourBurnerCooktop.usdc"
+      }
+    },
+    "supplemental_lights": [
+      [
+        0.0,
+        1.5,
+        2.35,
+        20000
+      ]
+    ]
+  },
+  "trial_T20190909_164840_568811": {
+    "objects": {
+      "bowl": {
+        "parent": "fridge",
+        "position": [
+          0.7130000000000001,
+          1.7350000000000003,
+          1.0273
+        ]
+      },
+      "refined_020_bowl": {
+        "parent": "table",
+        "position": [
+          -0.09580000000000038,
+          1.6770000000000005,
+          0.81
+        ]
+      }
+    },
+    "supplemental_lights": [
+      [
+        -0.3,
+        1.35,
+        2.35,
+        12000
+      ]
+    ]
+  },
+  "trial_T20190918_184236_557252": {
+    "objects": {
+      "microwave": {
+        "approach_distance": 0.85
+      }
+    },
+    "supplemental_lights": [
+      [
+        0.1,
+        -2.05,
+        2.35,
+        20000
+      ]
+    ]
+  }
+}

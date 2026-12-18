@@ -475,7 +475,9 @@ class BenchmarkTests(unittest.TestCase):
                   if obj.category == "Tomato" and obj.sliced and "heated" in obj.processes]
         self.assertEqual(len(heated), 1)
         self.assertTrue(heated[0].sliced)
-        self.assertEqual(heated[0].parent, "counter")
+        # The first official countertop is distinct from the one holding Tomato_2.
+        self.assertEqual(heated[0].parent, env._state.reference_aliases["countertop"])
+        self.assertNotEqual(heated[0].parent, env._state.reference_aliases["countertop_2"])
         self.assertEqual(env.termination_reason, "success")
 
     def test_floorplan14_moves_both_pans_from_the_stove_to_the_same_counter(self):
@@ -860,6 +862,181 @@ class BenchmarkTests(unittest.TestCase):
         env.step(actions[-1])
         self.assertEqual(env._state.objects["sponge"].parent, "bathtub")
         self.assertEqual(env.score()["sr"], 1)
+
+    def test_bathroom_sponge_remains_selectable_after_basin_placement(self):
+        task = replace(smoke_task(), floor_plan="FloorPlan427", object_target="DishSponge",
+                       parent_target="BathtubBasin", trajectory_id="trial_T20190906_234735_610018")
+        env = EBAlfredEnv([task])
+        self.addCleanup(env.close)
+        env.reset(task.task_id)
+        actions = [
+            "find a DishSponge", "pick up the DishSponge", "find a Bathtub",
+            "put down the object in hand", "find a Faucet", "turn on the Faucet",
+            "turn off the Faucet", "find a DishSponge", "pick up the DishSponge",
+            "find a Sink", "put down the object in hand", "find a Faucet",
+            "turn on the Faucet", "turn off the Faucet", "find a DishSponge",
+            "pick up the DishSponge", "find a Bathtub", "put down the object in hand",
+        ]
+        for action in actions:
+            _, _, _, info = env.step(action)
+            self.assertTrue(info["last_action_success"], info)
+        self.assertEqual(env.score()["sr"], 1)
+        self.assertEqual(env._state.objects["sponge"].parent, "bathtub")
+        self.assertIn("cleaned", env._state.objects["sponge"].processes)
+
+    def test_unknown_reference_alias_does_not_drop_held_object(self):
+        task = replace(smoke_task(), floor_plan="FloorPlan3", task_type="pick_and_place_simple",
+                       object_target="Knife", parent_target="SideTable",
+                       trajectory_id="trial_T20190918_184236_557252")
+        env = EBAlfredEnv([task])
+        self.addCleanup(env.close)
+        env.reset(task.task_id)
+        self.assertNotIn("find a CounterTop_2", env.language_skill_set)
+        env.step("find a Knife")
+        env.step("pick up the Knife")
+        held = env._state.holding
+        for action in ("find a CounterTop_2", "put down the object in hand"):
+            _, _, _, info = env.step(action)
+            self.assertFalse(info["last_action_success"])
+        self.assertEqual(env._state.holding, held)
+        env.step("find a SideTable")
+        env.step("put down the object in hand")
+        self.assertEqual(env.score()["sr"], 1)
+
+    def test_floorplan24_rejects_pan_on_occupied_counter(self):
+        task = replace(smoke_task(), floor_plan="FloorPlan24",
+                       trajectory_id="trial_T20190909_064046_163660",
+                       object_target="Apple", parent_target="Fridge",
+                       movable_target="Pot", sliced=True,
+                       task_type="pick_and_place_with_movable_recep")
+        env = EBAlfredEnv([task])
+        self.addCleanup(env.close)
+        env.reset(task.task_id)
+        for action in ("find a Pan", "pick up the Pan", "find a CounterTop"):
+            _, _, _, info = env.step(action)
+            self.assertTrue(info["last_action_success"])
+        held = env._state.holding
+        _, _, _, info = env.step("put down the object in hand")
+        self.assertFalse(info["last_action_success"])
+        self.assertEqual(env._state.holding, held)
+        self.assertIsNone(env._state.objects[held].parent)
+
+    def test_floorplan405_sink_visibility_depends_on_reference_view(self):
+        task = replace(smoke_task(), floor_plan="FloorPlan405",
+                       trajectory_id="trial_T20190907_080903_889497",
+                       object_target="Cloth", parent_target="Cabinet")
+        env = EBAlfredEnv([task])
+        self.addCleanup(env.close)
+        env.reset(task.task_id)
+        for action in ("find a Cloth", "find a Cabinet", "open the Cabinet",
+                       "find a Cloth", "pick up the Cloth"):
+            env.step(action)
+        self.assertEqual(env._state.reference_navigation.agent, (-1.5, 0.9048511, -0.5))
+        self.assertEqual(env._state.reference_navigation.select_fixture("sink"), "refined_006_sink")
+        _, _, _, info = env.step("find a Sink")
+        self.assertFalse(info["last_action_success"])
+        self.assertEqual(info["env_feedback"],
+                         "Last action is invalid. Cannot move to a visible view of Sink")
+        self.assertEqual(env._state.destination, "sink")
+
+        env.reset(task.task_id)
+        for action in ("find a Bathtub", "pick up the Cloth"):
+            _, _, _, info = env.step(action)
+            self.assertTrue(info["last_action_success"])
+        self.assertEqual(env._state.reference_navigation.agent, (-1.5, 0.9048511, 0.75))
+        self.assertEqual(env._state.reference_navigation.select_fixture("sink"), "sink")
+        _, _, _, info = env.step("find a Sink")
+        self.assertTrue(info["last_action_success"])
+        self.assertEqual(env._state.destination, "sink")
+
+    def test_floorplan4_and_15_restore_bowl_receptacles(self):
+        for floor, trajectory, expected in (
+            ("FloorPlan4", "trial_T20190909_164840_568811",
+             {"bowl": "fridge", "refined_020_bowl": "table"}),
+            ("FloorPlan15", "trial_T20190907_112652_334388",
+             {"bowl": "refined_026_countertop"}),
+        ):
+            task = replace(smoke_task(), floor_plan=floor, trajectory_id=trajectory,
+                           object_target="Bowl", parent_target="DiningTable")
+            scene = load_scene(task)
+            for object_id, parent in expected.items():
+                obj = scene.objects[object_id]
+                self.assertEqual(obj.parent, parent)
+                self.assertTrue(scene.placement_is_free(obj, scene.objects[parent], obj.position))
+
+    def test_floorplan428_generic_sink_uses_the_corresponding_basin(self):
+        task = replace(smoke_task(), floor_plan="FloorPlan428",
+                       trajectory_id="trial_T20190907_041436_588106",
+                       object_target="SoapBar", parent_target="Toilet")
+        env = EBAlfredEnv([task])
+        self.addCleanup(env.close)
+        env.reset(task.task_id)
+        state = env._state
+        self.assertEqual(state.objects["refined_004_sink"].component_of, "sink_second")
+        self.assertEqual(state.objects["refined_005_sink"].component_of, "sink")
+        self.assertEqual(state.objects["refined_010_faucet"].linked_receptacle, "sink")
+        env.step("find a SoapBar")
+        _, _, _, info = env.step("pick up the SoapBar")
+        self.assertFalse(info["last_action_success"])
+        self.assertIsNone(env._state.holding)
+        for action in ("find a SoapBar_2", "pick up the SoapBar", "find a Sink",
+                       "put down the object in hand", "find a Faucet", "turn on the Faucet"):
+            _, _, _, info = env.step(action)
+            self.assertTrue(info["last_action_success"], info)
+        self.assertEqual(env._state.objects["soap_counter"].parent, "sink_second")
+        self.assertIn("cleaned", env._state.objects["soap_counter"].processes)
+        for action in ("find a Sink", "pick up the SoapBar", "find a Toilet",
+                       "put down the object in hand"):
+            _, _, _, info = env.step(action)
+            self.assertTrue(info["last_action_success"], info)
+        self.assertEqual(env.score()["sr"], 1)
+
+        env.reset(task.task_id)
+        for action in ("find a SoapBar_2", "pick up the SoapBar", "find a Sink_2",
+                       "put down the object in hand", "find a Faucet", "turn on the Faucet"):
+            _, _, _, info = env.step(action)
+            self.assertTrue(info["last_action_success"], info)
+        self.assertTrue(env._state.objects["refined_010_faucet"].toggled)
+        self.assertEqual(env._state.objects["soap_counter"].parent, "sink")
+        self.assertIn("cleaned", env._state.objects["soap_counter"].processes)
+
+    def test_floorplan326_shelf_approach_and_clock_clearance(self):
+        task = replace(smoke_task(), floor_plan="FloorPlan326",
+                       trajectory_id="trial_T20190909_031836_927615",
+                       object_target="Watch", parent_target="Shelf", movable_target="Bowl",
+                       task_type="pick_and_place_with_movable_recep")
+        env = EBAlfredEnv([task])
+        self.addCleanup(env.close)
+        env.reset(task.task_id)
+        env.step("find a AlarmClock")
+        _, _, _, info = env.step("pick up the AlarmClock")
+        self.assertFalse(info["last_action_success"])
+        self.assertIsNone(env._state.holding)
+        for action in ("find a Bowl", "pick up the Bowl", "find a Shelf",
+                       "put down the object in hand", "find a Bowl"):
+            _, _, _, info = env.step(action)
+            self.assertTrue(info["last_action_success"], info)
+        state = env._state
+        xmin, xmax, ymin, ymax = state.room_bounds
+        self.assertTrue(xmin <= state.eye[0] <= xmax and ymin <= state.eye[1] <= ymax)
+        self.assertGreater(state.eye[0], state.objects["bowl"].position[0])
+
+    def test_floorplan24_occupied_burner_rejects_another_pan(self):
+        task = replace(smoke_task(), floor_plan="FloorPlan24",
+                       trajectory_id="trial_T20190909_064046_163660",
+                       object_target="Apple", parent_target="Fridge", movable_target="Pot",
+                       sliced=True, task_type="pick_and_place_with_movable_recep")
+        env = EBAlfredEnv([task])
+        self.addCleanup(env.close)
+        env.reset(task.task_id)
+        for action in ("find a Pan", "pick up the Pan"):
+            _, _, _, info = env.step(action)
+            self.assertTrue(info["last_action_success"])
+        held = env._state.holding
+        for action in ("find a StoveBurner", "put down the object in hand"):
+            _, _, _, info = env.step(action)
+            self.assertFalse(info["last_action_success"])
+        self.assertEqual(env._state.holding, held)
 
     def test_two_soap_bars_from_separate_sinks_score_individually(self):
         task = replace(smoke_task(), floor_plan="FloorPlan412", task_type="pick_two_obj_and_place",

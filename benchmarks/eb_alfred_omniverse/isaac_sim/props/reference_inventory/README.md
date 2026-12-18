@@ -18,3 +18,7 @@ The category directories identify the published source models, their license, an
 All of the Grab3D models listed above are CC0 1.0. Source asset geometry is fitted to scene dimensions in the backend.
 
 `SinkLight.usda` retains the lamp head of the existing [Grab3D desk lamp](../fallback/grab3d_desk_lamp/README.md) (CC0 1.0). The base and arm mesh prims are deactivated, preserving the original mesh and material. The model is fitted to the measured horizontal light fixture of the two FloorLamp records in FloorPlan412.
+
+`FourBurnerCooktop.usdc` retains the upper cooktop surface of the existing Grab3D FourBurnerRange mesh, including the four burner shapes and original material/UV assignments; the oven body below the cooktop is removed. Logical burner supports share the existing cooktop mesh.
+
+[CoupeGlass](CoupeGlass/README.md) retains one transparent stemmed glass from Grab3D's CC0 champagne glass tower, removing its contents and the other glasses.

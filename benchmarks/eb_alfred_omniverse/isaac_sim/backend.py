@@ -166,6 +166,7 @@ class IsaacBackend:
             self.scene_asset = None
             self.room_bounds = None
             self.room_openings = ()
+            self.supplemental_lights = ()
             self.camera_fov = 90.0
             self.rgb_needs_settling = False
             self.capture = rep.orchestrator
@@ -594,6 +595,17 @@ class IsaacBackend:
             self.adjust_room_shell(state.room_bounds, state.openings)
             self.room_bounds = state.room_bounds
             self.room_openings = state.openings
+
+        if state.supplemental_lights != self.supplemental_lights:
+            self.stage.RemovePrim("/World/SupplementalLights")
+            for index, (x, y, z, intensity) in enumerate(state.supplemental_lights):
+                light = self.lux.SphereLight.Define(
+                    self.stage, f"/World/SupplementalLights/Light{index}")
+                light.CreateRadiusAttr(.18)
+                light.CreateIntensityAttr(intensity)
+                self.geom.Xformable(light).AddTranslateOp().Set(self.gf.Vec3d(x, y, z))
+            self.supplemental_lights = state.supplemental_lights
+            self.rgb_needs_settling = True
 
         removed = self.objects.keys() - state.objects.keys()
         room = state.scene_asset.removesuffix(".usda")

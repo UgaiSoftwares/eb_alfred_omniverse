@@ -5,6 +5,7 @@ import json
 from pathlib import Path
 
 from ..tasks.state import ObjectState, SceneState
+from ..tasks.reference_navigation import ReferenceNavigation
 
 
 SCENE_DIRECTORY = Path(__file__).parent
@@ -64,6 +65,10 @@ REFERENCE_STORAGE_REFINEMENT = (json.loads(STORAGE_REFINEMENT_PATH.read_text())
 ENTRANCE_ALIGNMENT_PATH = SCENE_DIRECTORY / "reference_entrance_alignment.json"
 REFERENCE_ENTRANCE_ALIGNMENT = (json.loads(ENTRANCE_ALIGNMENT_PATH.read_text())
                                 if ENTRANCE_ALIGNMENT_PATH.is_file() else {})
+
+REFERENCE_ALIASES = json.loads((SCENE_DIRECTORY / "reference_aliases.json").read_text())
+REFERENCE_INTERACTION_REFINEMENTS = json.loads(
+    (SCENE_DIRECTORY / "reference_interaction_refinements.json").read_text())
 
 
 def load_scene(task, *, include_reference_additions=True, include_reference_refinements=True,
@@ -216,6 +221,17 @@ def load_scene(task, *, include_reference_additions=True, include_reference_refi
             for reference in (obj.parent, obj.linked_receptacle, obj.component_of):
                 if reference is not None and reference not in state.objects:
                     raise ValueError(f"{task.floor_plan}: {obj.object_id} references missing object {reference}")
+    if include_reference_entrance_alignment and include_reference_storage_refinement and finished:
+        interaction = REFERENCE_INTERACTION_REFINEMENTS.get(task.trajectory_id, {})
+        for object_id, updates in interaction.get("objects", {}).items():
+            state.objects[object_id] = replace(state.objects[object_id], **updates)
+        state.supplemental_lights = tuple(tuple(light) for light in interaction.get("supplemental_lights", []))
+        state.reference_aliases = REFERENCE_ALIASES.get(task.trajectory_id)
+        if interaction.get("initial_view"):
+            state.eye = tuple(interaction["initial_view"]["eye"])
+            state.look = tuple(interaction["initial_view"]["look"])
+        if interaction.get("navigation"):
+            state.reference_navigation = ReferenceNavigation.from_metadata(interaction["navigation"])
     available = {obj.category for obj in state.objects.values()}
     for category in (task.object_target, task.parent_target, task.movable_target, task.toggle_target):
         if category and category not in available:

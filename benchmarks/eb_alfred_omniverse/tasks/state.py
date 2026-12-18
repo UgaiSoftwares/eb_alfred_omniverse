@@ -5,6 +5,7 @@ from dataclasses import dataclass, field, replace
 from math import atan2, cos, dist, hypot, pi, radians, sin
 
 from .actions import CATEGORIES, GLOBAL_ACTIONS
+from .reference_navigation import ReferenceNavigation
 
 
 SLICE_COUNTS = {"Apple": 3, "Bread": 6, "Lettuce": 7, "Tomato": 7, "Potato": 7}
@@ -41,8 +42,13 @@ class ObjectState:
     placement_inner_size: tuple[float, float] | None = None
     component_of: str | None = None
     approach_yaw: float | None = None
+    approach_distance: float | None = None
     placement_surfaces: tuple[float, ...] = ()
     placement_regions: tuple[tuple[float, float, float, float, float], ...] = ()
+    placement_requires_clearance: bool = False
+    pickup_parent_penalty: bool = False
+    pickup_clearance: float | None = None
+    pickup_height: float | None = None
 
     @property
     def proxy_extent(self):
@@ -73,6 +79,10 @@ class SceneState:
     room_bounds: tuple[float, float, float, float] | None = None
     openings: tuple[dict, ...] = ()
     camera_fov: float = 90.0
+    reference_aliases: dict[str, str] | None = None
+    unresolved_destination: str | None = None
+    supplemental_lights: tuple[tuple[float, float, float, float], ...] = ()
+    reference_navigation: ReferenceNavigation | None = None
 
     def ancestors(self, obj):
         parent = obj.parent
@@ -92,6 +102,10 @@ class SceneState:
         return hypot(dx, dy) <= 1.5 and abs(bearing) <= pi / 4
 
     def aliases(self):
+        if self.reference_aliases is not None:
+            return {name: self.objects[object_id]
+                    for name, object_id in self.reference_aliases.items()
+                    if name.rsplit("_", 1)[-1].isdigit()}
         groups = {}
         for obj in self.objects.values():
             if obj.receptacle or obj.pickupable:
@@ -110,14 +124,14 @@ class SceneState:
         pickups = sorted(name for name, obj in aliases.items() if not obj.receptacle)
         display = {name: f"{obj.category}_{name.rsplit('_', 1)[1]}"
                    for name, obj in aliases.items()}
-        return GLOBAL_ACTIONS + (
-            *(f"find a {display[name]}" for name in receptacles),
-            *(f"{verb} the {display[name]}" for name in receptacles
-              if aliases[name].category in CATEGORIES["alfred_open_obj"]
-              for verb in ("open", "close")),
-            *(f"find a {display[name]}" for name in pickups
-              if aliases[name].category in CATEGORIES["alfred_pick_obj"]),
-        )
+        actions = []
+        for name in sorted(receptacles, key=display.get):
+            actions.append(f"find a {display[name]}")
+            if aliases[name].category in CATEGORIES["alfred_open_obj"]:
+                actions.extend((f"open the {display[name]}", f"close the {display[name]}"))
+        actions.extend(f"find a {display[name]}" for name in sorted(pickups, key=display.get)
+                       if aliases[name].category in CATEGORIES["alfred_pick_obj"])
+        return GLOBAL_ACTIONS + tuple(actions)
 
     def targets(self, name):
         alias = self.aliases().get(name)
@@ -271,20 +285,76 @@ class SceneState:
                         break
         self.move_object(obj, position)
         obj.parent = receptacle.object_id if receptacle else None
+        if self.reference_navigation:
+            self.reference_navigation.move_object(obj.object_id, obj.parent)
         self.holding = None
 
     def find(self, obj):
+        navigation = self.reference_navigation
         for parent in self.ancestors(obj):
             if parent.openable and not parent.opened:
-                return f"{obj.category} is not visible because it is in {parent.category}. Go there to pick the object instead."
+                if navigation:
+                    navigation.advance(obj.object_id, success=False)
+                self.destination = obj.object_id
+                return (f"{obj.category} may not be visible because it is inside a receptacle "
+                        "in sight or otherwise occluded. Find or open the receptacle first.")
+        occupied_burner = (obj.category == "StoveBurner" and obj.placement_capacity == 1
+                           and any(item.parent == obj.object_id for item in self.objects.values()))
+        occluded = occupied_burner or (navigation is not None and obj.object_id in navigation.occluded)
         if obj.object_id != self.holding:
             x, y, z = obj.position
-            approach = max(0.55, obj.size[0] / 2 + 0.25)
+            approach = max(obj.approach_distance or 0.55, obj.size[0] / 2 + 0.25)
             heading = radians(obj.approach_yaw or 0)
-            self.eye = (x - approach * cos(heading), y - approach * sin(heading), 1.45)
-            self.look = (x, y, z)
-        self.destination = obj.object_id
+            preferred = (x - approach * cos(heading), y - approach * sin(heading), 1.45)
+            view = self.reachable_view(obj, preferred, approach, heading)
+            if view is None:
+                occluded = True
+            else:
+                self.eye = view
+                self.look = (x, y, z)
+            if navigation:
+                navigation.advance(obj.object_id, success=not occluded)
+        # The source's put action tries the actual basin of a sink or bath.
+        basin = self.objects.get(obj.component_of)
+        self.destination = (basin.object_id if basin and basin.category in {"SinkBasin", "BathtubBasin"}
+                            else obj.object_id)
+        if occluded:
+            return f"Cannot move to a visible view of {obj.category}"
         return ""
+
+    def reachable_view(self, obj, preferred, approach, heading):
+        """Recover a camera position when the default approach leaves the room."""
+        if self.room_bounds is None:
+            return preferred
+        xmin, xmax, ymin, ymax = self.room_bounds
+
+        def valid(point):
+            if not (xmin + .04 <= point[0] <= xmax - .04
+                    and ymin + .04 <= point[1] <= ymax - .04):
+                return False
+            return not any(
+                other.component_of is None and other.object_id != self.holding
+                and all(abs(point[i] - other.position[i]) < other.proxy_extent[i] / 2 + .04
+                        for i in range(3))
+                for other in self.objects.values()
+            )
+
+        # Preserve the authored approach where the camera is already in the room.
+        if xmin <= preferred[0] <= xmax and ymin <= preferred[1] <= ymax:
+            return preferred
+        headings = []
+        for parent in self.ancestors(obj):
+            support = self.objects.get(parent.component_of, parent)
+            if support.approach_yaw is not None:
+                headings.append(radians(support.approach_yaw))
+        headings.extend((heading + pi, heading + pi / 2, heading - pi / 2, heading))
+        x, y, _ = obj.position
+        for angle in headings:
+            for distance in (approach, approach + .2, approach + .4):
+                candidate = (x - distance * cos(angle), y - distance * sin(angle), 1.45)
+                if valid(candidate):
+                    return candidate
+        return None
 
     def slice(self, obj):
         """Keep individually movable portions in the source receptacle."""
@@ -311,10 +381,22 @@ class SceneState:
         state = deepcopy(self)
         if verb not in {"open", "put"}:
             state.destination = None
+            state.unresolved_destination = None
         if verb in {"put", "drop"}:
             return state, state.place(verb)
 
-        candidates = state.targets(name)
+        reference_id = (state.reference_aliases or {}).get(name)
+        if verb == "find" and state.reference_navigation:
+            reference_id = state.reference_navigation.select_fixture(name) or reference_id
+        if reference_id and verb in {"find", "open", "close"}:
+            candidates = [state.objects[reference_id]]
+        else:
+            candidates = state.targets(name)
+            # A room with separately linked taps can expose either basin.
+            # Resolve the generic tap from the current view and distance.
+            if name == "faucet" and verb in {"find", "turn on", "turn off"}:
+                if sum(obj.linked_receptacle is not None for obj in candidates) > 1:
+                    candidates.sort(key=lambda obj: (not state.visible(obj), dist(obj.position, state.eye)))
         capabilities = {
             "pick up": "pickupable",
             "open": "openable",
@@ -327,11 +409,20 @@ class SceneState:
             candidates = [obj for obj in candidates if getattr(obj, capabilities[verb])]
             if verb == "pick up":
                 candidates.sort(key=lambda obj: (
+                    any((parent.openable and not parent.opened) or parent.pickup_parent_penalty
+                        for parent in state.ancestors(obj)),
                     not state.visible(obj), not obj.sliced, dist(obj.position, state.eye),
                 ))
             else:
                 candidates.sort(key=lambda obj: (not state.visible(obj), not obj.sliced))
         if not candidates:
+            if verb == "find":
+                category, separator, index = name.partition("_")
+                display = next((item for item in CATEGORIES["alfred_objs"]
+                                if item.lower() == category), category)
+                state.unresolved_destination = display + separator + index
+                return state, (f"Cannot find {state.unresolved_destination}. This object may "
+                               "not exist in this scene. Try to explore other instances instead.")
             return state, f"Cannot find {name}. This object may not exist in this scene."
         obj = candidates[0]
         if verb == "find":
@@ -340,16 +431,27 @@ class SceneState:
             for parent in state.ancestors(obj):
                 if parent.openable and not parent.opened:
                     return state, f"{obj.category} is not visible because it is in {parent.category}. Go there to pick the object instead."
+            if verb == "pick up" and obj.parent:
+                parent_category = state.objects[obj.parent].category.removesuffix("Basin")
+                return state, (f"{obj.category.capitalize()} is not visible because it is in {parent_category}. "
+                               "Go there to pick the object instead.")
             return state, f"Cannot find {obj.category} to {verb}. Find the object first."
         if verb == "pick up":
             if state.holding:
                 return state, f"Robot is currently holding {state.objects[state.holding].score_category}"
+            parent = state.objects.get(obj.parent)
+            if (parent and parent.pickup_clearance is not None
+                    and (obj.pickup_height or obj.proxy_extent[2]) > parent.pickup_clearance):
+                return state, "Robot is not holding any object"
             obj.parent = None
             obj.pitch = 0.0
             state.holding = obj.object_id
         elif verb in {"open", "close"}:
             opening = verb == "open"
-            if obj.opened == opening or (obj.category == "Microwave" and obj.toggled):
+            if obj.opened == opening:
+                condition = "open" if opening else "closed"
+                return state, f"{verb.capitalize()} action failed. The {obj.category} is already {condition}"
+            if obj.category == "Microwave" and obj.toggled:
                 return state, f"Cannot {verb} {obj.category} in its current state."
             obj.opened = opening
             if obj.slide_on_open:
@@ -379,6 +481,10 @@ class SceneState:
             return "Robot is not holding any object"
         target = self.objects.get(self.destination) if verb == "put" else None
         if target is None:
+            if verb == "put" and self.unresolved_destination:
+                name = self.unresolved_destination
+                self.put_attempts[name] = self.put_attempts.get(name, 0) + 1
+                return self.reject_placement(name, name)
             self.release()
             return ""
         self.put_attempts[target.object_id] = self.put_attempts.get(target.object_id, 0) + 1
@@ -395,11 +501,26 @@ class SceneState:
                 ) < target.placement_capacity)
                 and self.visible(target) and (not target.openable or target.opened)
                 and all(parent.object_id != self.holding for parent in self.ancestors(target))):
-            self.release(target)
-            return ""
-        message = (f"Putting the object on {target.category} failed. First check whether the "
+            if not target.placement_requires_clearance:
+                self.release(target)
+                return ""
+            trial = deepcopy(self)
+            trial.release(trial.objects[target.object_id])
+            placed = trial.objects[held.object_id]
+            within_surface = all(
+                abs(placed.position[i] - target.position[i]) + placed.proxy_extent[i] / 2
+                <= target.proxy_extent[i] / 2 + 1e-6 for i in range(2)
+            )
+            if (within_surface and
+                    trial.placement_is_free(placed, trial.objects[target.object_id], placed.position)):
+                self.release(target)
+                return ""
+        return self.reject_placement(target.object_id, target.category)
+
+    def reject_placement(self, key, name):
+        message = (f"Putting the object on {name} failed. First check whether the "
                    "receptacle is open or not. Also try other instances of the receptacle")
-        if self.put_attempts[target.object_id] >= 3:
+        if self.put_attempts[key] >= 3:
             self.release()
             return f"{message}. The robot dropped the object instead."
         return message
