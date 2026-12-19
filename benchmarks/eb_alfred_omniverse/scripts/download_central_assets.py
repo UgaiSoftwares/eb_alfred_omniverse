@@ -9,7 +9,7 @@ from tempfile import NamedTemporaryFile
 from urllib.parse import quote
 from urllib.request import urlopen
 
-from ..isaac_sim.central_assets import MODELS, model_path, model_source
+from ..isaac_sim.central_assets import ALTERNATE_MODELS, MODELS, model_path, model_source
 
 
 HUB = "https://huggingface.co"
@@ -69,13 +69,14 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
+    names = list(dict.fromkeys((*MODELS.values(), *ALTERNATE_MODELS)))
     with ThreadPoolExecutor(max_workers=6) as executor:
-        manifests = list(executor.map(runtime_files, MODELS.values()))
+        manifests = list(executor.map(runtime_files, names))
         jobs = [executor.submit(download, args.output, name, path, size)
-                for name, manifest in zip(MODELS.values(), manifests) for path, size in manifest]
+                for name, manifest in zip(names, manifests) for path, size in manifest]
         for job in jobs:
             job.result()
-    print(f"Downloaded or reused {len(jobs)} files for {len(MODELS)} models in {args.output}")
+    print(f"Downloaded or reused {len(jobs)} files for {len(names)} models in {args.output}")
 
 
 if __name__ == "__main__":

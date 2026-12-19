@@ -54,6 +54,11 @@ MODELS = {
     "Toaster": "appliance_toaster_a01",
 }
 
+# Scene-specific alternatives with bundled visual fallbacks.
+ALTERNATE_MODELS = {
+    "fixture_island_a01": "props/countertop_cabinet.usdc",
+    "storage_shelf_basic_a01": "props/fallback/bookshelf.usda",
+}
 
 def model_source(name):
     if name == "desk_lamp":
@@ -70,5 +75,6 @@ def model_path(name):
         "SoapBar", "SoapBottle", "Cart", "DishSponge", "Pencil", "Box", "Candle", "Potato",
         "Egg", "Glassbottle", "PaperTowelRoll", "ScrubBrush", "Toaster",
     )
-    suffix = "usd" if name in {MODELS[key] for key in binary_categories} else "usda"
+    binary_models = {MODELS[key] for key in binary_categories} | ALTERNATE_MODELS.keys()
+    suffix = "usd" if name in binary_models else "usda"
     return Path(name, "simready_usd", f"sm_{name}_01.{suffix}")

@@ -379,8 +379,8 @@
     "handtowelholder_2": "refined_020_handtowelholder",
     "handtowelholder_3": "refined_019_handtowelholder",
     "handtowelholder_4": "refined_018_handtowelholder",
-    "sinkbasin": "sink",
-    "sinkbasin_2": "complete_002_sinkbasin",
+    "sinkbasin": "complete_002_sinkbasin",
+    "sinkbasin_2": "sink",
     "soapbar": "finished_005_soapbar",
     "soapbar_2": "soap",
     "soapbar_3": "finished_004_soapbar",
@@ -390,7 +390,8 @@
     "spraybottle": "refined_029_spraybottle",
     "spraybottle_2": "finished_008_spraybottle",
     "toiletpaper": "toilet_paper",
-    "toiletpaper_2": "toilet_paper_second"
+    "toiletpaper_2": "toilet_paper_second",
+    "sink": "complete_002_sinkbasin"
   },
   "trial_T20190906_202601_548273": {
     "book": "reference_008_book",
@@ -1187,8 +1188,8 @@
     "saltshaker_2": "reference_014_saltshaker",
     "soapbottle": "reference_015_soapbottle",
     "soapbottle_2": "refined_067_soapbottle",
-    "spoon": "spoon",
-    "spoon_2": "refined_068_spoon",
+    "spoon": "refined_068_spoon",
+    "spoon_2": "spoon",
     "stoveburner": "refined_001_stoveburner",
     "stoveburner_2": "refined_002_stoveburner",
     "stoveburner_3": "refined_003_stoveburner",
@@ -1756,10 +1757,10 @@
     "vase_4": "vase_shelf_second"
   },
   "trial_T20190907_151802_277016": {
-    "apple": "apple",
-    "apple_2": "apple_microwave",
-    "apple_3": "apple_fridge_lower",
-    "apple_4": "apple_fridge_upper",
+    "apple": "apple_microwave",
+    "apple_2": "apple_fridge_lower",
+    "apple_3": "apple_fridge_upper",
+    "apple_4": "apple",
     "cabinet": "refined_018_cabinet",
     "cabinet_10": "refined_009_cabinet",
     "cabinet_11": "refined_015_cabinet",
@@ -1990,9 +1991,9 @@
     "shelf_8": "refined_007_shelf",
     "shelf_9": "complete_002_shelf",
     "watch": "watch",
-    "watch_2": "watch_second",
-    "watch_3": "watch_table",
-    "watch_4": "watch_shelf_second"
+    "watch_2": "watch_table",
+    "watch_3": "watch_shelf_second",
+    "watch_4": "watch_second"
   },
   "trial_T20190907_201917_045715": {
     "alarmclock": "reference_014_alarmclock",
@@ -2576,7 +2577,9 @@
     "towel": "refined_019_towel",
     "towel_2": "refined_020_towel",
     "towelholder": "reference_002_towelholder",
-    "towelholder_2": "reference_001_towelholder"
+    "towelholder_2": "reference_001_towelholder",
+    "sink": "complete_002_sinkbasin",
+    "faucet": "complete_003_faucet"
   },
   "trial_T20190908_070424_700178": {
     "apple": "apple",
@@ -2624,8 +2627,8 @@
     "fork": "reference_010_fork",
     "fork_2": "reference_011_fork",
     "fork_3": "reference_009_fork",
-    "knife": "knife",
-    "knife_2": "refined_054_knife",
+    "knife": "refined_054_knife",
+    "knife_2": "knife",
     "lettuce": "lettuce",
     "lettuce_2": "lettuce_second",
     "mug": "refined_044_mug",
@@ -2981,7 +2984,9 @@
     "towel": "refined_018_towel",
     "towel_2": "refined_019_towel",
     "towelholder": "reference_002_towelholder",
-    "towelholder_2": "reference_001_towelholder"
+    "towelholder_2": "reference_001_towelholder",
+    "sink": "complete_001_sinkbasin",
+    "faucet": "refined_013_faucet"
   },
   "trial_T20190908_164236_518264": {
     "candle": "reference_011_candle",
@@ -5295,7 +5300,7 @@
     "box_2": "complete_005_box",
     "creditcard": "reference_012_creditcard",
     "creditcard_2": "refined_043_creditcard",
-    "drawer": "drawer_upper",
+    "drawer": "refined_009_drawer",
     "drawer_10": "refined_011_drawer",
     "drawer_11": "refined_032_drawer",
     "drawer_12": "refined_019_drawer",
@@ -5308,7 +5313,7 @@
     "drawer_19": "refined_018_drawer",
     "drawer_2": "drawer_lower",
     "drawer_20": "refined_016_drawer",
-    "drawer_21": "refined_009_drawer",
+    "drawer_21": "drawer_upper",
     "drawer_3": "refined_015_drawer",
     "drawer_4": "refined_020_drawer",
     "drawer_5": "refined_022_drawer",

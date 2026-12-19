@@ -22,3 +22,15 @@ All of the Grab3D models listed above are CC0 1.0. Source asset geometry is fitt
 `FourBurnerCooktop.usdc` retains the upper cooktop surface of the existing Grab3D FourBurnerRange mesh, including the four burner shapes and original material/UV assignments; the oven body below the cooktop is removed. Logical burner supports share the existing cooktop mesh.
 
 [CoupeGlass](CoupeGlass/README.md) retains one transparent stemmed glass from Grab3D's CC0 champagne glass tower, removing its contents and the other glasses.
+
+`TelevisionScreen.usdc` separates the flat-screen television and its foot from the furniture included in the existing [Grab3D television](Television/README.md) source mesh. The lower console is omitted and the screen is rotated toward the agent. The original UV coordinates and source material bindings are retained.
+
+[WireShelving](WireShelving/README.md) uses a published CC0 metal wire trolley with the stock boxes removed. In FloorPlan401, the four wall shelves use the existing countertop slab geometry as independent supports.
+
+`../tv_stand_clean.usdc` retains the cabinet and drawer meshes of the existing Grab3D television stand, removing the decorative geometry above the cabinet top. The empty bowl variant `../fallback/soup_bowl_empty.usdc` retains the bowl shell from the existing Grab3D soup bowl, removing the food, spoon and other associated geometry. This preserves the original UVs and source geometry.
+
+In FloorPlan21 the black three-tier SideTable uses NVIDIA SimReady Central's `storage_shelf_basic_a01` (CC BY 4.0, `nvidia/simready-assets@c87614185fef57102b9c9dc1d44b5fa7a2a5d844`), fitted to the measured table footprint and height. The three DiningTable instances use the existing [Grab3D dining table](../fallback/grab3d_dining_table/README.md) (CC0), fitted to their individually measured dimensions.
+
+[CardboardBox](CardboardBox/README.md) uses Kenney's CC0 Furniture Kit open and closed cardboard box models. The two variants preserve the source geometry and material colors and render the actual logical open state of the FloorPlan214 boxes.
+
+[AppearanceFurniture](AppearanceFurniture/README.md) uses the published CC0 Kenney Furniture Kit rectangular/round tables, side table, floor lamp and bookcase. [AppearanceCookware](AppearanceCookware/README.md) contains the published CC BY 4.0 ginger jar, square grill and roasting pans by vinish.dev, and the adapted NVIDIA knife albedo. The scene-specific finish fields identify the reference-matched colors and materials; the source geometry remains available with the asset provenance.

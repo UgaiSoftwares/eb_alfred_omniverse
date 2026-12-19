@@ -4,7 +4,7 @@ from math import cos, hypot, radians, sin, tan
 from pathlib import Path
 from time import monotonic
 
-from .central_assets import MODELS, model_path, model_source
+from .central_assets import ALTERNATE_MODELS, MODELS, model_path, model_source
 from .scene import SCENE_DIRECTORY, sink_fixture
 
 
@@ -176,6 +176,7 @@ class IsaacBackend:
             self.lights = {}
             self.appliance_doors = {}
             self.object_shapes = {}
+            self.visual_revision = 0
         except BaseException:
             self.app.close()
             raise
@@ -183,6 +184,13 @@ class IsaacBackend:
     def visual_reference(self, category, *, sliced=False, countertop_slab=False,
                          sink_fixture=None, cabinet_lower=False, visual_asset=None):
         if visual_asset:
+            if visual_asset.startswith("central:"):
+                name = visual_asset.removeprefix("central:")
+                relative = model_path(name)
+                if self.central_root is not None and (self.central_root / relative).is_file():
+                    dataset, revision = model_source(name)
+                    return self.central_root / relative, f"{dataset}@{revision}/{relative.as_posix()}"
+                visual_asset = ALTERNATE_MODELS[name]
             relative = Path(visual_asset)
             return SCENE_DIRECTORY / relative, relative.as_posix()
         slice_model = SLICED_PROPS.get(category) if sliced else None
@@ -245,8 +253,8 @@ class IsaacBackend:
             return SCENE_DIRECTORY / relative, relative.as_posix()
         return None
 
-    def bind_desk_lamp_material(self, fit, model, texture):
-        # Use the published albedo with a USD Preview Surface in Isaac Sim 5.1.
+    def bind_texture_material(self, fit, model, texture):
+        # Use a published or recolored albedo with a USD Preview Surface.
         prims = list(self.usd.PrimRange(model))
         uv_name = "st"
         for prim in prims:
@@ -260,7 +268,7 @@ class IsaacBackend:
         for material_prim in materials:
             material_prim.SetActive(False)
 
-        path = fit.GetPath().AppendChild("DeskLampMaterial")
+        path = fit.GetPath().AppendChild("TextureMaterial")
         material = self.shade.Material.Define(self.stage, path)
         surface = self.shade.Shader.Define(self.stage, path.AppendChild("Surface"))
         surface.CreateIdAttr("UsdPreviewSurface")
@@ -334,22 +342,51 @@ class IsaacBackend:
                     transforms.append((xform.MakeMatrixXform(), closed, closed * swing))
         self.appliance_doors[obj.object_id] = transforms
 
+    def bind_visual_color(self, fit, model, obj):
+        """Apply a reference-matched finish to the selected published geometry."""
+        material_path = fit.GetPath().AppendChild("ReferenceFinish")
+        material = self.shade.Material.Define(self.stage, material_path)
+        shader = self.shade.Shader.Define(self.stage, material_path.AppendChild("Surface"))
+        shader.CreateIdAttr("UsdPreviewSurface")
+        shader.CreateInput("diffuseColor", self.sdf.ValueTypeNames.Color3f).Set(
+            self.gf.Vec3f(*obj.visual_color))
+        shader.CreateInput("metallic", self.sdf.ValueTypeNames.Float).Set(obj.visual_metallic)
+        shader.CreateInput("roughness", self.sdf.ValueTypeNames.Float).Set(0.48)
+        material.CreateSurfaceOutput().ConnectToSource(
+            shader.CreateOutput("surface", self.sdf.ValueTypeNames.Token))
+        if not obj.visual_material_names:
+            self.shade.MaterialBindingAPI.Apply(model).Bind(
+                material, self.shade.Tokens.strongerThanDescendants)
+            return
+        for prim in self.usd.PrimRange(model):
+            if not prim.IsA(self.geom.Gprim):
+                continue
+            bound, _ = self.shade.MaterialBindingAPI(prim).ComputeBoundMaterial()
+            if bound and bound.GetPrim().GetName() in obj.visual_material_names:
+                self.shade.MaterialBindingAPI.Apply(prim).Bind(
+                    material, self.shade.Tokens.strongerThanDescendants)
+
     def attach_simready_visual(self, path, obj, countertop_slab=False, sink_fixture=None):
         reference = self.visual_reference(
             obj.category, sliced=obj.sliced, countertop_slab=countertop_slab, sink_fixture=sink_fixture,
             cabinet_lower=(obj.placement_z_offset or 0) < -obj.size[2] * 0.4,
-            visual_asset=obj.visual_asset,
+            visual_asset=obj.render_asset,
         )
         if reference is None:
             return False
         asset, provenance = reference
 
-        fit = self.geom.Xform.Define(self.stage, f"{path}/VisualFit")
+        # RTX may retain geometry transforms when a removed reference is
+        # immediately recreated at the same prim path. Give each replacement
+        # its own visual subtree while retaining the stable logical object ID.
+        self.visual_revision += 1
+        self.geom.Xform.Define(self.stage, f"{path}/VisualFit")
+        fit = self.geom.Xform.Define(self.stage, f"{path}/VisualFit/Revision_{self.visual_revision}")
         model_parent = fit
         residential = self.residential_root is not None and asset.is_relative_to(self.residential_root)
         if residential and obj.category in {"Bed", "Pillow"}:
             # The source bed runs along X and the sofa cushion is upright.
-            model_parent = self.geom.Xform.Define(self.stage, f"{path}/VisualFit/Orientation")
+            model_parent = self.geom.Xform.Define(self.stage, fit.GetPath().AppendChild("Orientation"))
             if obj.category == "Bed":
                 model_parent.AddRotateZOp().Set(-90)
             else:
@@ -420,7 +457,11 @@ class IsaacBackend:
         fit.AddRotateZOp().Set(angle)
         fit.AddScaleOp(self.geom.XformOp.PrecisionDouble).Set(scale)
         if obj.category == "DeskLamp" and (asset.parent / "textures/base_color.png").is_file():
-            self.bind_desk_lamp_material(fit, model, asset.parent / "textures/base_color.png")
+            self.bind_texture_material(fit, model, asset.parent / "textures/base_color.png")
+        if obj.visual_texture is not None:
+            self.bind_texture_material(fit, model, SCENE_DIRECTORY / obj.visual_texture)
+        if obj.visual_color is not None:
+            self.bind_visual_color(fit, model, obj)
         if obj.category in APPLIANCE_DOORS:
             self.add_appliance_doors(obj, model, asset.parent.name == "fallback")
         self.visual_assets[obj.object_id] = provenance
@@ -453,7 +494,8 @@ class IsaacBackend:
             cube.MakeInvisible()
         self.objects[obj.object_id] = pose, cube, translate, rotate, pitch, scale
         self.object_shapes[obj.object_id] = (
-            obj.score_category, obj.size, countertop_slab, sink_fixture, obj.placement_z_offset, obj.visual_asset, obj.component_of,
+            obj.score_category, obj.size, countertop_slab, sink_fixture, obj.placement_z_offset, obj.render_asset, obj.component_of,
+            obj.visual_color, obj.visual_texture, obj.visual_metallic, obj.visual_material_names,
         )
         if obj.category in {"FloorLamp", "DeskLamp"} and obj.toggleable:
             emitter = self.lux.SphereLight.Define(self.stage, f"{path}/Emitter")
@@ -464,7 +506,31 @@ class IsaacBackend:
             self.geom.Xformable(emitter.GetPrim()).AddTranslateOp().Set(
                 self.gf.Vec3d(0, 0, obj.size[2] * 0.26)
             )
-            self.lights[obj.object_id] = emitter
+            self.lights[obj.object_id] = (emitter,)
+        elif obj.category in {"Fridge", "Microwave"}:
+            # Existing appliance materials can be highly reflective. Illuminate
+            # their exterior and the actual cavity without changing the meshes.
+            fill = self.lux.SphereLight.Define(self.stage, f"{path}/FrontFill")
+            fill.CreateColorAttr((1.0, 0.98, 0.94))
+            fill.CreateRadiusAttr(0.14)
+            fill.CreateIntensityAttr(1700 if obj.category == "Fridge" else 500)
+            self.geom.Xformable(fill.GetPrim()).AddTranslateOp().Set(
+                self.gf.Vec3d(-obj.size[0] * 1.4, 0, obj.size[2] * 0.30)
+            )
+            emitters = []
+            locations = ([(-0.20, side * 0.23, level)
+                          for side in (-1, 1) for level in (-0.16, 0.25)]
+                         if obj.category == "Fridge" else [(-0.12, 0, 0.24)])
+            for index, location in enumerate(locations):
+                emitter = self.lux.SphereLight.Define(self.stage, f"{path}/InteriorLight{index}")
+                emitter.CreateColorAttr((1.0, 0.98, 0.94))
+                emitter.CreateRadiusAttr(0.025)
+                emitter.CreateIntensityAttr(0)
+                self.geom.Xformable(emitter.GetPrim()).AddTranslateOp().Set(
+                    self.gf.Vec3d(*(fraction * size for fraction, size in zip(location, obj.size)))
+                )
+                emitters.append(emitter)
+            self.lights[obj.object_id] = tuple(emitters)
 
     def countertop_has_support(self, obj, objects):
         if obj.category != "CounterTop" or obj.size[2] >= 0.2:
@@ -472,7 +538,7 @@ class IsaacBackend:
         x, y, z = obj.position
         bottom = z - obj.size[2] / 2
         return any(
-            support.category in {"Cabinet", "Dresser"}
+            support.category in {"Cabinet", "Dresser", "DrawerUnit"}
             and abs(support.position[0] - x) <= support.size[0] / 2
             and abs(support.position[1] - y) <= support.size[1] / 2
             and abs(support.position[2] + support.size[2] / 2 - bottom) <= 0.08
@@ -610,7 +676,8 @@ class IsaacBackend:
         removed = self.objects.keys() - state.objects.keys()
         room = state.scene_asset.removesuffix(".usda")
         shapes = {obj.object_id: (obj.score_category, obj.size, self.countertop_has_support(obj, state.objects),
-                                  sink_fixture(obj, room, state.objects), obj.placement_z_offset, obj.visual_asset, obj.component_of)
+                                  sink_fixture(obj, room, state.objects), obj.placement_z_offset, obj.render_asset, obj.component_of,
+                                  obj.visual_color, obj.visual_texture, obj.visual_metallic, obj.visual_material_names)
                   for obj in state.objects.values()}
         resized = {obj_id for obj_id in self.objects.keys() & state.objects.keys()
                    if self.object_shapes[obj_id] != shapes[obj_id]}
@@ -663,7 +730,8 @@ class IsaacBackend:
             for operation, closed, opened in doors:
                 operation.Set(opened if obj.opened else closed)
             rotate_as_door = (obj.category in {"Cabinet", "Drawer", "Fridge", "Microwave", "Safe", "Box"}
-                              and obj.opened and not obj.slide_on_open and not doors)
+                              and obj.opened and not obj.slide_on_open and not doors
+                              and not obj.opened_visual_asset)
             if rotate_as_door:
                 translate.Set(self.gf.Vec3d(position[0] + obj.size[0] / 2,
                                              position[1] + obj.size[1] / 2, position[2]))
@@ -685,14 +753,16 @@ class IsaacBackend:
             cube.CreateDisplayColorAttr().Set([self.gf.Vec3f(*color)])
             hidden = any(parent.openable and not parent.opened for parent in ancestors)
             pose.GetVisibilityAttr().Set(self.geom.Tokens.invisible if hidden else self.geom.Tokens.inherited)
-            if emitter := self.lights.get(obj.object_id):
-                emitter.GetIntensityAttr().Set(1900.0 if obj.toggled and not hidden else 0.0)
+            for emitter in self.lights.get(obj.object_id, ()):
+                enabled = obj.opened if obj.category in {"Fridge", "Microwave"} else obj.toggled
+                intensity = {"Fridge": 4500.0, "Microwave": 3200.0}.get(obj.category, 1900.0)
+                emitter.GetIntensityAttr().Set(intensity if enabled and not hidden else 0.0)
             prim = pose.GetPrim()
             prim.CreateAttribute("benchmark:state", self.sdf.ValueTypeNames.String).Set(
                 ",".join(sorted(obj.processes | ({"sliced"} if obj.sliced else set())))
             )
 
-        if shell_changed:
+        if self.rgb_needs_settling:
             self.context.reset_renderer_accumulation()
         frame = self.capture_rgb(self.rgb_needs_settling)
         self.rgb_needs_settling = False

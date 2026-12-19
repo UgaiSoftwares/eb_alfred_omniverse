@@ -26,7 +26,7 @@ def sink_fixture(obj, room, objects):
     x, y, z = obj.position
     rim = z + obj.size[2] / 2
     supported = any(
-        item.category in {"CounterTop", "Cabinet", "Dresser"}
+        item.category in {"CounterTop", "Cabinet", "Dresser", "DrawerUnit"}
         and abs(item.position[0] - x) <= item.size[0] / 2
         and abs(item.position[1] - y) <= item.size[1] / 2
         and abs(item.position[2] + item.size[2] / 2 - rim) <= 0.13
@@ -225,6 +225,17 @@ def load_scene(task, *, include_reference_additions=True, include_reference_refi
         interaction = REFERENCE_INTERACTION_REFINEMENTS.get(task.trajectory_id, {})
         for object_id, updates in interaction.get("objects", {}).items():
             state.objects[object_id] = replace(state.objects[object_id], **updates)
+        for object_id in interaction.get("removed_instances", []):
+            del state.objects[object_id]
+        for obj in state.objects.values():
+            for reference in (obj.parent, obj.linked_receptacle, obj.component_of,
+                              obj.failed_approach_target, obj.drop_receptacle,
+                              obj.occlusion_parent, *obj.cut_search_hidden_from,
+                              *obj.approach_yaw_on_parent,
+                              *obj.blocked_placement_pickup_parents, *obj.occluded_from,
+                              *obj.opening_blocked_by_open):
+                if reference is not None and reference not in state.objects:
+                    raise ValueError(f"{task.floor_plan}: {obj.object_id} references missing object {reference}")
         state.supplemental_lights = tuple(tuple(light) for light in interaction.get("supplemental_lights", []))
         state.reference_aliases = REFERENCE_ALIASES.get(task.trajectory_id)
         if interaction.get("initial_view"):

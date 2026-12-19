@@ -405,3 +405,120 @@
 - FloorPlan24の4口のコンロを独立の容量1の支持面に分け、既存Grab3Dレンジから抽出したCooktopメッシュを使用した。占有バーナーの探索・配置拒否を再現した。FloorPlan326の公式AlarmClock取得が接触で拒否されることを実機確認し、測定した棚間隔と時計高さに基づく取得可否を設定した。室外探索位置の代替候補を選ぶ処理を追加し、common_sense全50件の室外観測10→0件とした。
 - FloorPlan23のCupはGrab3DのCC0シャンパングラス塔から抽出した透明脚付きグラスへ変更し、内底位置を補正した。FloorPlan311・428・326の初期視点、FloorPlan24・4・15・326の照明を改善した。冷蔵庫開扉時の平均グレー値は約12→約56～59/255。[素材記録](benchmarks/eb_alfred_omniverse/isaac_sim/props/reference_inventory/CoupeGlass/README.md)
 - common_senseの失敗7件の全生成行動列の公式応答差20件を解消し、採点・終了行動数も一致した。公式固定300試行の比較が全件一致（SR99.67%、GC99.83%）、ユニットテスト66件成功。GPU 2、500×500 RGBで失敗7件の生成・固定行動列の計14件を実行し、公式と全件一致。最終調整後の追加再生も実施した。生成50行動列のSR86%、GC88.67%は維持。モデルの自由再評価は未実施。[実装と検証](benchmarks/eb_alfred_omniverse/docs/common_sense_compatibility_repair.md)・[検証ログとRGB](benchmarks/eb_alfred_omniverse/results/common-sense-compatibility-repair/)
+
+## 2026-12-18 GPT-6-luna complex_instruction 50試行の自由評価
+
+- common_senseの互換性修正後の実装（コミット `190f426`）を、`embodiedbench.main env=eb-alf-omniverse model_name=gpt-6-luna exp_name=baseline eval_sets=[complex_instruction]` で評価した。公式complex_instruction 50件・37フロア、GPU 2、Isaac Sim 5.1.0、500×500 RGB、seed 0、few-shot 10件。公式全50タスクIDと順序が一致し、重複・欠落なし。
+- SR=80.00%（40/50）、GC=84.67%、平均行動数10.50、実行例外0件、モデルAPI呼出97回（全件HTTP 200）、実行時間約15分34秒。失敗10件はcomplex_instruction[4,7,9,19,25,32,34,36,37,48]、うち7件がモデル終了、3件が30行動上限。モデル自由評価の1回の結果。[集計](benchmarks/eb_alfred_omniverse/results/embodiedbench/gpt-6-luna-complex-instruction50-XuXEer3S/summary.json)・[試行ログ](benchmarks/eb_alfred_omniverse/results/embodiedbench/gpt-6-luna-complex-instruction50-XuXEer3S/episodes.jsonl)・[モデル計画](benchmarks/eb_alfred_omniverse/results/embodiedbench/gpt-6-luna-complex-instruction50-XuXEer3S/planner.jsonl)・[観測RGB](benchmarks/eb_alfred_omniverse/results/embodiedbench/gpt-6-luna-complex-instruction50-XuXEer3S/observations/)
+
+## 2026-12-18 GPT-6-luna complex_instruction失敗10件の互換性分析
+
+- 失敗10件の生成行動列を公式AI2-THORで再生した。8件は500×500、試行34・36は500×500がタイムアウトしたため300×300で完了。全件で最終SR・GC・行動数・終了理由が一致し、公式でも全件失敗した。5件（4,7,9,19,32）の計9行動に差があり、うち1行動は応答の大文字小文字のみの差。公式固定行動列では両環境の全10件がSR・GC=1。試行36のSink探索失敗は公式と一致した。
+- 試行9・32ではCD_2・Bowl_2探索後に別個体を取得する差を確認した。公式に比べて個体間隔がそれぞれ約0.528→0.247m、1.136→0.197mに縮小していた。接近方向のみのインメモリ変更で最初の取得個体を一致させ、試行32では途中GC差も解消した。試行4のSoapBottle取得・19のTowelHolderへの配置制約・32の余分なDeskにも差があった。試行34は公式でPanが冷蔵庫内、移植版では床に放下されており、応答一致後の状態差を確認した。
+- 全50件の室外観測は0件、平均グレー値20/255未満は8枚（4試行）。試行7の2枚は冷蔵庫内部のカメラによる完全な黒画像で、GPU 2の500×500診断で接近方向を変えると平均0→約113/255に改善した。試行32はWatchの棚内照明が不足していた。試行19・25・32・37の目標関連家具の外観・姿勢、および試行48のソファ上の鍵の識別性にも改善余地を確認した。
+- 個別の原因・診断結果・優先改善項目を[失敗分析レポート](benchmarks/eb_alfred_omniverse/docs/gpt6_luna_complex_instruction_failure_analysis.md)に整理し、[公式照合ログ・個体追跡・診断RGB](benchmarks/eb_alfred_omniverse/results/embodiedbench/gpt-6-luna-complex-instruction50-XuXEer3S/failure_analysis/)を保存した。診断用変更はインメモリで行い、本番の評価実装には適用していない。
+
+## 2026-12-19 complex_instructionで判明した環境互換性・観測修正
+
+- FloorPlan422のSoapBottleの取得優先度、TowelHolderの収納種別制約、存在しないCoffeeTableの応答表記を公式に対応させた。FloorPlan304のCD間隔を0.247→0.525m、FloorPlan326のBowl間隔を0.197→1.137mに広げて探索・取得対象を一致させ、Watchの別名と余分なDeskを修正した。FloorPlan24の冷蔵庫再開扉後のPan放下は床から内部支持面（高さ0.039→1.214m、公式1.181m）に変わり、AppleもPan内に維持した。全失敗10件の生成行動列で公式との応答差9行動を解消し、Storage状態・取得個体も個別に照合した。
+- FloorPlan4の余分な食卓を統合して間仕切りとの干渉を避けた。室内位置でも家具プロキシとのカメラ衝突検査を適用し、全50件575観測の家具内カメラ4→0件、室外0件。既存のCDの虹色テクスチャを復元して机を変更し、FloorPlan326の長机・空のBowl、311のテレビとテレビ台、23のNVIDIA SimReady Centralのアイランド、401のCC0ワイヤー式ワゴン、202の鍵とソファ座面を改善した。アセットの出典を各READMEに記録。初期収納物監査は問題94→83件（新規の支持・兄弟物体干渉なし）。冷蔵庫の開扉連動内灯も追加した。
+- 公式固定300件の初期/途中GC・応答・終了理由が全件一致（SR99.67%、GC99.83%）。ユニットテスト71件成功。GPU 2、Isaac Sim 5.1.0、500×500 RGB、seed 0で失敗10件の生成・固定行動列計20件と成功2件を再生し、全22件の期待応答・採点に一致。修正前の暗い8観測（平均グレー値0.0〜9.31/255）は40.33〜127.48/255に改善した。生成済みのcomplex_instruction全50件はSR80%、GC84.67%、common_sense全50件はSR86%、GC88.67%、base全50件はSR84%、GC87%を維持した。GPT-6-lunaの自由再評価は未実施。[修正と検証](benchmarks/eb_alfred_omniverse/docs/complex_instruction_compatibility_repair.md)・[最終検証ログとRGB](benchmarks/eb_alfred_omniverse/results/complex-instruction-compatibility-repair/)
+
+## 2026-12-19 GPT-6-luna long_horizon 50試行の自由評価
+
+- complex_instructionの互換性修正後の作業ツリーを、`embodiedbench.main env=eb-alf-omniverse model_name=gpt-6-luna exp_name=baseline eval_sets=[long_horizon]` で評価した。公式long_horizon全50件・16フロア、Isaac Sim 5.1.0、GPU 2、500×500 RGB、seed 0、few-shot 10件。公式全50タスクIDと順序が一致し、重複・欠落なし。実行中のIsaac SimのワーカーとGPU 2での描画をプロセスおよび試行ログで確認した。
+- SR=84.00%（42/50）、GC=87.00%、平均行動数19.04、実行例外0件、モデルAPI呼出77回（全件HTTP 200）、実行時間約21分01秒。失敗8件はlong_horizon[0,8,10,31,37,38,41,49]、うち4件がモデル終了（2件は無行動）、4件が30行動上限。モデル自由評価の1回の結果。[集計](benchmarks/eb_alfred_omniverse/results/embodiedbench/gpt-6-luna-long-horizon50-iqBFMJZg/summary.json)・[試行ログ](benchmarks/eb_alfred_omniverse/results/embodiedbench/gpt-6-luna-long-horizon50-iqBFMJZg/episodes.jsonl)・[モデル計画](benchmarks/eb_alfred_omniverse/results/embodiedbench/gpt-6-luna-long-horizon50-iqBFMJZg/planner.jsonl)・[観測RGB](benchmarks/eb_alfred_omniverse/results/embodiedbench/gpt-6-luna-long-horizon50-iqBFMJZg/observations/)
+
+## 2026-12-19 GPT-6-luna long_horizon失敗8件の互換性分析
+
+- 失敗8件の生成行動列を公式AI2-THORで再生した。7件は500×500、試行31は500×500でのタイムアウト後300×300で完了した。最終SR・GCは全件一致し、公式でも全件失敗した。5件（10,31,37,41,49）で計16行動の応答差（成否14、メッセージのみ2）を確認した。試行31は公式が28行動目に無効行動上限で終了した。公式固定行動列は全8件で公式ログとStubBackendのSR・GC=1を確認した。
+- 試行10・49ではFloorPlan1のレタス個体間隔と切断対象選択の差、生成切断片数（公式8、移植版7）と元個体IDの差を確認した。接近方向・選択順の診断変更で両試行の第6行動を成功させた。試行41にも切断後のApple探索差があった。試行0・31では閉容器内の探索失敗後、公式は収納家具付近に移動するが移植版は元の観測を保持した。
+- 試行31の引き出し開扉と37の冷蔵庫閉扉に公式の開閉拒否との差があり、電子レンジ開扉後の庫内表示にも問題があった。全50件の室外カメラ0件、平均グレー値20/255未満16枚（5試行、全て冷蔵庫関連）。FloorPlan21の黒いSideTableの外観差と2個の食卓が低い代理形状になっている問題を確認した。
+- 詳細を[失敗分析レポート](benchmarks/eb_alfred_omniverse/docs/gpt6_luna_long_horizon_failure_analysis.md)に整理し、[公式照合ログ・診断RGB](benchmarks/eb_alfred_omniverse/results/embodiedbench/gpt-6-luna-long-horizon50-iqBFMJZg/failure_analysis/)に証跡を保存した。診断変更はインメモリで実施し、本番実装の変更・モデル自由再評価は未実施。
+
+## 2026-12-19 long_horizonで判明した環境互換性・観測修正
+
+- FloorPlan1のレタス4個の個体間隔を約0.230〜0.422mから0.288〜0.864mに改善し、作業台・接近方向・切断対象選択を修正した。公式の切断片数8と元個体の探索IDを保持する処理を導入し、試行10・49で同じ順序の個体を切断、試行41のApple探索応答も一致した。閉容器内の探索失敗後に収納家具に近い観測を返す処理を追加した。
+- 公式500×500の追加プローブで、FloorPlan13のDrawer_3はCabinet_2開扉時、Drawer_4はFridge開扉時に拒否され、単独の探索・開扉ではナイフ保持の有無にかかわらず成功することを確認した。FloorPlan2のレタス取得直後の閉扉は失敗するが、冷蔵庫を再探索してから閉扉すると成功した。以上を条件付き開閉処理に反映し、追加7組48行動が公式応答・途中GCと一致した。
+- FloorPlan13の電子レンジをコンロ上の壁付け位置に移し、庫内の位置と照明を改善した。FloorPlan21では黒いNVIDIA SimReady Centralの既存棚をSideTableとして採用し、3個の食卓を既存Grab3Dアセットに変更して支持高さと寸法を補正した。初期収納物監査は対象3軌跡で問題37→28件、増加0件。冷蔵庫関連の暗い16観測は平均グレー値9.11〜19.91/255から21.77〜55.56/255になった。
+- 失敗8件の生成行動列で公式との応答差16件を解消し、採点・終了行動数・終了理由も一致した。公式固定300試行の比較全件一致（SR99.67%、GC99.83%）、ユニットテスト74件成功。GPU 2、Isaac Sim 5.1.0、500×500 RGBで失敗8件の生成・固定行動列計16件、追加プローブと最終調整後の再生を確認した。生成済みlong_horizon全50件はSR84%、GC87%を維持。GPT-6-lunaの自由再評価は未実施。[修正と検証](benchmarks/eb_alfred_omniverse/docs/long_horizon_compatibility_repair.md)・[検証ログとRGB](benchmarks/eb_alfred_omniverse/results/long-horizon-compatibility-repair/)
+
+## 2026-12-19 GPT-6-luna spatial 50試行の自由評価
+
+- long_horizonの互換性修正後の作業ツリーを、`embodiedbench.main env=eb-alf-omniverse model_name=gpt-6-luna exp_name=baseline eval_sets=[spatial]` で評価した。公式spatial全50件・32フロア、Isaac Sim 5.1.0、GPU 2、500×500 RGB、seed 0、few-shot 10件。公式の全50タスクID・順序が一致し、重複・欠落なし。Isaac Simの起動ログでGPU 2が有効であることを確認した。
+- SR=78.00%（39/50）、GC=82.67%、平均行動数10.24、実行例外0件、モデルAPI呼出101回（全件HTTP 200）、実行時間約16分07秒。失敗11件はspatial[1,4,23,31,38,39,42,45,46,47,48]、うち8件がモデル終了、3件が30行動上限。モデル自由評価の1回の結果。[集計](benchmarks/eb_alfred_omniverse/results/embodiedbench/gpt-6-luna-spatial50-2A1uVvrB/summary.json)・[試行ログ](benchmarks/eb_alfred_omniverse/results/embodiedbench/gpt-6-luna-spatial50-2A1uVvrB/episodes.jsonl)・[モデル計画](benchmarks/eb_alfred_omniverse/results/embodiedbench/gpt-6-luna-spatial50-2A1uVvrB/planner.jsonl)・[観測RGB](benchmarks/eb_alfred_omniverse/results/embodiedbench/gpt-6-luna-spatial50-2A1uVvrB/observations/)
+
+## 2026-12-19 GPT-6-luna spatial失敗11件の互換性分析
+
+- 失敗11件の生成行動列を公式AI2-THORで再生し、全11件の500×500結果を取得した。試行38は待機制限を超えた500×500子プロセスが全15行動の結果保存まで完了したため、そのログを採用し重複300×300再生を停止した。試行38は同一行動列で公式SR/GC=1/1、移植版SR=0、GC=2/3。ほか10件は公式でも失敗した。7件で計29行動の応答差（成否28、メッセージのみ1）、途中GC・SRも含め8件47行動に差があった。公式固定行動列は全11件で公式ログとStubBackendのSR/GC=1を確認した。
+- FloorPlan410の試行38ではSoapBar_2探索後に作業台の石鹸を取得して洗い、ゴミ箱の未洗浄石鹸を配置していた。公式は同じゴミ箱由来の石鹸を2回取得して成功した。接近方向のみのインメモリ診断で元の15行動がSR/GC=1になった。試行23は閉じた便座蓋による取得優先度、31は公式にないCabinetの残存、39はBoxの初期開閉状態と外観、42はソファ近くのランプの位置関係と点灯状態の差が原因だった。
+- 試行46ではソファ上のLaptop2個が座面と背もたれに埋没していた。SideTable_2・3の配置拒否と放下後の高さにも差があり、新聞配置の診断的な拒否だけで公式全応答と終了行動数が一致した。試行47・48はFloorPlan16のCabinet別名が公式上段から移植版下段へ誤対応し、Plate収納の拒否条件が不足していた。試行48はSpoonとSpoon_2の収納先も逆転していた。2戸棚のPlate配置拒否の診断で47の全応答が一致し、48ではSpoonの別名交換も加えると応答差10→3行動となった。試行45ではテレビ台の外観差を確認した。
+- 全50件の室外カメラ0件、平均グレー値20/255未満は試行39の1枚。GPU 2の追加観測と公式実機プローブを含む[失敗分析レポート](benchmarks/eb_alfred_omniverse/docs/gpt6_luna_spatial_failure_analysis.md)・[公式照合ログと診断RGB](benchmarks/eb_alfred_omniverse/results/embodiedbench/gpt-6-luna-spatial50-2A1uVvrB/failure_analysis/)を保存した。診断変更はインメモリに限定し、本番実装の変更・モデルの自由再評価は未実施。
+
+## 2026-12-19 spatialで判明した環境互換性・観測修正
+
+- FloorPlan410のSoapBar_2接近方向を補正し、生成済みの試行38で洗浄前後とも同じ石鹸を取得して公式と同じ成功に到達した。FloorPlan423の便座周辺の取得優先度、余分なCabinet、洗面台と蛇口の個体対応を修正した。追加公式500×500再生で試行24・25の従来の成功判定2件が公式では失敗であることを確認し、修正後の応答・採点を一致させた。FloorPlan16の上段Cabinet・Spoonの別名、Plate配置拒否と保持時の閉扉条件を修正した。
+- FloorPlan214のBoxは初期開扉状態を復元し、Kenney Furniture KitのCC0開閉別段ボール箱アセットを採用、リモコンの観測位置と照明を改善した。FloorPlan216のランプ配置・初期点灯状態と支持家具、224の座面高さとLaptop間隔、新聞の配置拒否と放下位置、311の既存テレビ画面・テレビ台、309の筆記具間隔を修正した。初期支持・干渉の監査は10軌跡で67→64件、新規問題0件。
+- 失敗11件で公式応答差29行動を解消し、採点・行動数・終了理由が全件一致した。追加2件も含めて公式照合に一致。固定300試行の比較全件一致（SR99.67%、GC99.83%）、ユニットテスト77件成功。GPU 2、Isaac Sim 5.1.0、500×500 RGB、seed 0で失敗11件の生成・固定行動列22件と追加2件を再生し、24件が期待応答・途中GCと一致した。試行39の暗い観測の平均グレー値17.80→28.54/255。生成済みspatial全50件はSR76%、GC77.67%（公式と異なる成功2件・失敗1件を訂正）。base、common_sense、complex_instruction、long_horizonも従来の修正後SR・GCを維持した。GPT-6-lunaの自由再評価は未実施。[修正と検証](benchmarks/eb_alfred_omniverse/docs/spatial_compatibility_repair.md)・[検証ログとRGB](benchmarks/eb_alfred_omniverse/results/spatial-compatibility-repair/)
+
+## 2026-12-19 GPT-6-luna visual_appearance 50試行の自由評価
+
+- spatialの互換性修正後の作業ツリーを、`embodiedbench.main env=eb-alf-omniverse model_name=gpt-6-luna exp_name=baseline eval_sets=[visual_appearance]` で評価した。公式visual_appearance全50件・33フロア、Isaac Sim 5.1.0、GPU 2、500×500 RGB、seed 0、few-shot 10件。公式の全50タスクID・順序が一致し、重複・欠落なし。Isaac Simの起動ログと稼働プロセスでGPU 2の使用を確認した。
+- SR=64.00%（32/50）、GC=74.83%、平均行動数10.74、実行例外0件、モデルAPI呼出134回（全件HTTP 200）、実行時間約26分59秒。失敗18件はvisual_appearance[3,4,5,6,7,8,11,12,16,18,19,25,27,29,31,35,38,41]、うち14件がモデル終了、4件が30行動上限。モデル自由評価の1回の結果。[集計](benchmarks/eb_alfred_omniverse/results/embodiedbench/gpt-6-luna-visual-appearance50-iz3gGuvU/summary.json)・[試行ログ](benchmarks/eb_alfred_omniverse/results/embodiedbench/gpt-6-luna-visual-appearance50-iz3gGuvU/episodes.jsonl)・[モデル計画](benchmarks/eb_alfred_omniverse/results/embodiedbench/gpt-6-luna-visual-appearance50-iz3gGuvU/planner.jsonl)・[観測RGB](benchmarks/eb_alfred_omniverse/results/embodiedbench/gpt-6-luna-visual-appearance50-iz3gGuvU/observations/)
+
+## 2026-12-19 GPT-6-luna visual_appearance失敗18件の互換性分析
+
+- 失敗18件の生成行動列を公式AI2-THORで再生した。17件は500×500、38は500×500初期化停滞後300×300で完了。31・41は待機制限を超えた500×500子プロセスが結果保存まで完了したため、そのログを採用して重複300×300再生を停止した。公式でも18件全て失敗したが、5件（25,29,31,35,41）で計24行動の成否差を確認。25は公式GC0.25、移植版0.50、31は公式25行動で無効行動上限に達し移植版30行動と異なる。公式固定行動列では全18件がSR/GC=1、移植版と応答・途中採点も一致した。
+- FloorPlan28のKnife収納先、Panの配置拒否、切断後探索を診断で補正すると試行25の成否差9件とGC差が解消し、表記差1件のみとなった。16の閉じた上段Cabinet内Plate（29）、24のPan収納拒否（31）、21のKnife収納先とPotato切断片再探索（41）についてもインメモリ診断で公式の全応答・採点・終了理由に一致した。41の公式生成切断片は6個、移植版7個。405の35は浴槽側と洗面台側のFaucetの選択差があり、公式が通水後に失敗応答を返すことを確認した。蛇口関連付けを変更する診断で対象個体と通水状態を一致させた。204の18では食卓上のVase間隔が公式0.47–0.78mから移植版0.13–0.27mに縮小し、取得個体が2回異なった。
+- GPU 2の500×500追加探索と公式RGBを照合し、黄色のVaseが白い円筒形、緑のFloorLampがベージュ系、赤いPillowが白・灰色、角形Potが丸い銅鍋となる差を確認。白・黒の食卓が同じ黒い格子天板となり、FloorPlan28の黒いSideTableは茶色、212のWateringCanや402のSprayBottleは識別性が低い。21の食卓2個は天板上面0.10m、214の木目棚は黒色となっている。全50件で室外カメラ0件、平均グレー値20/255未満は1枚（試行19）。色・形状・家具の外観に起因する問題を[失敗分析レポート](benchmarks/eb_alfred_omniverse/docs/gpt6_luna_visual_appearance_failure_analysis.md)に整理した。[公式照合ログ・診断RGB](benchmarks/eb_alfred_omniverse/results/embodiedbench/gpt-6-luna-visual-appearance50-iz3gGuvU/failure_analysis/)を保存。診断変更はインメモリのみで、本番実装とモデル自由再評価は未変更・未実施。
+
+## 2026-12-19 visual_appearanceで判明した環境互換性・観測修正
+
+- FloorPlan28のKnifeの初期収納とPanのCounterTop・SideTable配置拒否、16の上段Cabinet内Plate、24のPan収納拒否、405の浴槽側Faucetの選択と通水後の失敗応答、21のKnife収納先とPotatoの6切断片・元個体再探索を修正した。FloorPlan204の食卓上Vaseの配置領域を見直し、試行18の5回の取得個体を公式に対応させた。3個収納時の水平個体間隔は約0.13–0.27m→0.41–0.63m（公式0.47–0.78m）。
+- 個体別の色・材質・テクスチャ指定に対応し、Kenney CC0の黒・白の連続天板と緑色ランプ、公開CC BY 4.0のGinger Jarおよび四角形調理器具、青灰色の角形Bowl、既存Grab3D Desk、赤色Pillow、既存Knifeの黄色柄を利用した。FloorPlan21の追加食卓の天板高さ0.10→0.80m、214の木製上段棚支持高1.45m、402のゴミ箱の余分な物体と照明、212のWateringCan支持と探索方向を改善した。対象15軌跡の初期支持・干渉監査は156→141件、新規問題0件。アセットの出典は各READMEに記録した。
+- 同一IDの外観を別軌跡で交換した際、RTXが前の外観変換を保持する現象を確認した。USDの実寸法は正しかったため、交換する外観参照に一意の子パスを与え、画像蓄積をリセットした。試行3→11の連続再生でも正しい角形Bowlが食卓上に表示されることを確認した。
+- 失敗18件の公式応答・採点・終了理由の差24行動を全て解消。公式固定300件全一致（SR99.67%、GC99.83%）、ユニットテスト81件成功。GPU 2、Isaac Sim 5.1.0、500×500 RGB、seed 0で生成・固定行動列計36件と最終調整後の追加30行動列を再生し、期待応答・途中GC・終了理由に全件一致。生成済みvisual_appearance全50件はSR64%、GC74.33%（試行25の過大採点を訂正）、他5カテゴリの従来の修正後SR・GCを維持した。GPT-6-lunaの自由再評価は未実施。[修正と検証](benchmarks/eb_alfred_omniverse/docs/visual_appearance_compatibility_repair.md)・[検証ログとRGB](benchmarks/eb_alfred_omniverse/results/visual-appearance-compatibility-repair/)
+
+## 2026-12-19 visual_appearanceの残存配置・干渉修正
+
+- 前回残った15軌跡（13フロアプラン）の141物体・17家具干渉候補を再点検した。公式AI2-THORの収納先を照合し、支持高さ・水平間隔・姿勢を調整した。FloorPlan24・28の公式にないLadle計4個を除去。冷蔵庫と食卓、戸棚とカウンター、ソファ周辺の家具間隔、204のランプと棚、207の2卓の収納物と天板奥行き、28のカウンター奥行き、402のゴミ箱内部の支持面を修正した。既存アセットを用い、軌跡別の配置変更を `reference_interaction_refinements.json` に反映した。
+- 同一の監査条件で物体候補141→5件、収納物のプロキシ重なり106→0件、家具干渉候補17→0ペア。棚・コーヒーテーブル・ベッドを含む監査でも18→0ペア、新規候補0件。残る5候補は402・405の掛けタオル4個と18のコンロ上の調理器具1個で、RGB画像で支持状態を確認した。
+- 公式固定300件全一致（SR99.67%、GC99.83%）。保存済み生成行動列全6カテゴリは修正前のSR・GCを維持した。Isaac Sim 5.1.0、GPU 2、500×500 RGB、seed 0で対象15軌跡の生成・固定計30行動列を再生し、全件の応答・途中GC・終了理由が公式照合ログと一致した。追加探索10件で配置も確認した。ユニットテスト81件成功、`git diff --check` 成功。GPT-6-lunaの自由再評価は未実施。[修正と検証](benchmarks/eb_alfred_omniverse/docs/residual_placement_repair.md)・[検証ログとRGB](benchmarks/eb_alfred_omniverse/results/residual-placement-repair/)
+
+## 2026-12-19 固定300試行の残存配置干渉修正
+
+- 以前の公式配置操作監査で残った14件について、最新の配置・行動互換性データで全300試行を再監査した。配置操作後の重なりは20件（8軌跡、7フロアプラン）。FloorPlan16・8・17・2・14のカウンター、224のドレッサー、28のサイドテーブルについて、支持面の拡張と収納物の移動・回転で運搬先の空き領域を確保した。既存USDを利用し、軌跡別の配置を `reference_interaction_refinements.json` に反映した。対象軌跡の初期配置で新規問題候補0件。
+- 公式482回の配置操作は成否全件一致。収納物の重なり20→0件、閉じた収納内高さ超過と支持面の隙間0件、横方向はみ出し6件。固定300試行の応答・採点・終了理由は全件一致（SR99.67%、GC99.83%）。保存済み生成行動列6カテゴリ300試行も直前のSR・GC・行動数・終了理由を全件維持した。
+- Isaac Sim 5.1.0、GPU 2、500×500 RGB、seed 0で対象20試行を再生し、公式との応答・途中採点・終了理由が全件一致、対象の配置操作後の重なり0件を確認した。ユニットテスト81件成功、`git diff --check` 成功。GPT-6-lunaの自由再評価は未実施。[修正と検証](benchmarks/eb_alfred_omniverse/docs/remaining_placement_overlaps.md)・[RGB一覧](benchmarks/eb_alfred_omniverse/results/remaining-placement-overlaps/repaired-placements.jpg)
+
+## 2026-12-19 固定300試行の残存水平はみ出し修正
+
+- 公式配置監査の残り6件（4軌跡、3フロアプラン）を修正した。FloorPlan17のKnife用Bowlを0.16×0.16m→0.25×0.25m、16のLadle用Plateを0.19×0.19m→0.31×0.31m、28のSpatula用・Knife用角形Bowlをそれぞれ0.27×0.24mと0.23×0.25mへ調整。既存USDを利用し、周辺収納物も再配置した。実際の容器・調理器具メッシュを正規化して接触高さを測定し、支持面を補正した。16の視認性に問題のあるSimReady皿を既存Grab3Dの皿へ変更し、収納先の戸棚も実測棚面−0.39m・0mに補正した。
+- 公式配置操作482回の成否全件一致。水平はみ出し6→0件、収納物の重なり・収納内高さ超過・支持面の隙間はすべて0件。対象4軌跡の初期配置の重なり候補ペア16→7件、水平はみ出し10→5件、新規候補0件。
+- 公式固定300件の応答・採点・終了理由全件一致（SR99.67%、GC99.83%）。保存済み生成行動列6カテゴリ300件の各試行のSR・GC・行動数・終了理由を維持した。Isaac Sim 5.1.0、GPU 2、500×500 RGB、seed 0で対象6試行を再生し、公式照合全件一致、対象の水平はみ出し0件。近接RGBでも支持状態を確認した。ユニットテスト81件成功、`git diff --check` 成功。GPT-6-lunaの自由再評価は未実施。[修正と検証](benchmarks/eb_alfred_omniverse/docs/remaining_placement_overhangs.md)・[近接RGB](benchmarks/eb_alfred_omniverse/results/remaining-placement-overhangs/repaired-supports.jpg)
+
+## 2026-12-19 GPT-6-luna 最新base成功41試行の互換性分析
+
+- 最新base自由評価の成功41件の保存行動列を比較した。公式固定行動列と同一の19件は既存ログを使用、21件は新規に公式AI2-THORで再生（20件500×500、22のみ300×300）。36は既存の公式300×300再生15行動と照合し、新規500×500部分5行動も一致したため重複300×300再生を停止した。全41タスクID・行動列・初期GC一致。公式上流9be4e980e9cd6bcb38373cd4aab7c32724bdd401、AI2-THOR 2.1.0。
+- 公式成功35/41、現在の移植版成功40/41。過大成功6件中36は修正済みで、残る5件は15（切断時の洗浄状態継承）、22（Apple別名・失敗視点・洗浄済み切断片再取得）、30（Bookの取得個体、落下支持面）、35（Dresser上CellPhoneの可視性）、47（DrawerへのNewspaper配置拒否）。20のShelf探索失敗応答と2・5の取得個体差も確認。現在の応答・途中GC・終了理由が全一致したのは35件、6件の24行動に差（成否12、GC16、重複含む）。15・30・35・47の原因切り分け診断で全行動が公式一致、22の未洗浄切断片取得で公式GC75%を再現した。20は探索失敗応答の診断で全行動一致。
+- 前回の失敗9件の公式再生結果と併合すると、base全50件の固定した生成行動列は公式SR74%、GC80.50%、現在の移植版SR84%、GC87%。成功判定の差は15・22・30・35・47の5件。対象13件をIsaac Sim 5.1.0、GPU 2、500×500 RGB、seed 0で再生し、現在のStubBackendと全件一致した。評価時の保存RGB358枚中13枚が平均グレー値20未満だったが現在は全て20以上。32の木目棚・照明、12の洗面台上FloorLamp外観、7のレタス形状によるフライ返しの遮蔽などの残存観測差も確認した。診断のみで本番実装は変更せず、モデル自由再評価は未実施。[成功分析レポート](benchmarks/eb_alfred_omniverse/docs/gpt6_luna_base_success_analysis.md)・[全比較・RGB・診断ログ](benchmarks/eb_alfred_omniverse/results/embodiedbench/gpt-6-luna-base50-latest-jV4v4pqV/success_analysis/)
+
+## 2026-12-19 base成功試行で判明した互換性の修正
+
+- base[15]の切断片への洗浄・加熱・冷却状態の継承を共通状態遷移で解除した。22のApple/Tomatoの公式別名と収納先、探索失敗後の食卓視点を修正し、洗浄済み個体の誤取得を解消した。30のBook取得順位・手放した本のBed支持、35の携帯探索失敗後の別個体の遮蔽、47の独立したDrawerへの対応と公式のNewspaper配置拒否を反映した。20のShelf探索失敗応答と配置成功、2のCabinet内ToiletPaper_3、5のSinkBasin内ButterKnifeの取得個体を公式に合わせた。
+- 412では既存FloorLampカテゴリの外観を既存の水栓に変更し、石鹸の支持・色を補正した。326は既存の木目区画棚、木製SideTable、灰色Bowl、照明に調整し、Watchの棚支持面を実測高さに合わせた。SideTable探索の平均グレー値27.3→69.8、Watch探索39.9→89.5/255。4・19ではレタスの外観を細長く調整、4の木目天板と224の暗色収納家具を既存モデルで再現した。変更11軌跡の新規初期配置問題候補0件。
+- baseの保存済み全50生成行動列は公式の応答・途中GC・終了理由と全件一致（SR74%、GC80.50%）。修正前のSR84%、GC87%に含まれた5件の過大判定を解消した。他カテゴリでも保存済み行動列の成績差を公式再生で照合し、common_sense[19]、complex_instruction[22]、long_horizon[17,33]を追加公式500×500再生した。更新後の保存済み行動列はcommon_sense84%/86.67%、complex_instruction74%/79.67%、long_horizon80%/85%、spatial76%/77.67%、visual_appearance64%/74.33%。変更された14生成行動列と公式照合済みの150件は全件一致した。
+- 公式固定300試行全一致（SR99.67%、GC99.83%）。配置操作482回は公式成否一致、水平はみ出し・収納物の重なり・収納内高さ超過・支持面の隙間はいずれも0件。回帰テスト3件追加、ユニットテスト84件成功、git diff --check成功。Isaac Sim 5.1.0、GPU 2、500×500 RGB、seed 0で対象17試行と最終外観調整後2試行を再生し、全19回の応答・途中採点・終了理由がStubBackendに一致。モデルの自由再評価は未実施。[修正と検証](benchmarks/eb_alfred_omniverse/docs/base_success_compatibility_repair.md)・[検証証跡](benchmarks/eb_alfred_omniverse/results/base-success-compatibility-repair/)
+
+## 2026-12-19 base以外5カテゴリの成功試行の互換性分析
+
+- GPT-6-lunaの元の成功196件（common_sense 43、complex_instruction 40、long_horizon 42、spatial 39、visual_appearance 32）を公式AI2-THOR 2.1.0（上流9be4e980e9cd6bcb38373cd4aab7c32724bdd401）と現在の移植版で照合。85件は同一軌跡・同一行動列の照合済みログ、111件は93種類の新規公式再生（500×500で87種類、300×300で6種類）を使用。全196件の初期GC一致、全行動・採点・終了理由一致158件。38件の158行動に差。公式成功162件、現在188件、過大成功26件（18軌跡、17フロアプラン）。
+- 過大成功はcommon_sense 23・47、complex_instruction 26・42・46・49、long_horizon 30・42、spatial 9・13・14・15・20・21・27・28・43・44、visual_appearance 0・9・14・26・33・34・42・45。主要因は取得個体の順位、失敗探索時の視点・遮蔽、収納先と家具カテゴリ、空き支持面への配置拒否、冷蔵庫前の落下物への誤った冷却状態付与。過去の失敗54件との併合で全250保存行動列の公式SR65.20%・GC73.30%、現在SR75.60%・GC80.67%。
+- Isaac Sim 5.1.0、GPU 2、500×500、seed 0で過大成功の全18軌跡を含む38試行を再生し、現在のStubBackendに全件一致。元の2159枚中暗い21枚は最新の再生で全て平均グレー値20以上、全196件のカメラ位置が室内平面境界以内。15件のインメモリ原因切り分け診断の14件が全行動一致、1件は成否・GC一致でエラー文言差。今回の本番実装変更とモデル自由再評価は未実施。[分析レポート](benchmarks/eb_alfred_omniverse/docs/gpt6_luna_other_success_analysis.md)・[比較と診断証跡](benchmarks/eb_alfred_omniverse/results/other-success-analysis/)
+
+## 2026-12-20 base以外5カテゴリの成功試行の互換性修正
+
+- 分析で特定した26件の過大成功と成功時の応答・取得個体・収納先の差を修正。31軌跡・28フロアプランに対して、収納適合性、取得候補の優先順位、閉じた収納のペナルティ、遮蔽・失敗探索視点、切断元別の取得処理、冷蔵庫外への落下と冷却、実在する家具のカテゴリ・別名を反映した。FloorPlan428の2つの洗面ボウルを0.83m間隔に配置し、既存の単槽シンクUSDとタオル掛けを利用。FloorPlan4・11・15の既存SimReady冷蔵庫のドア材質と照明を調整した。
+- 元の成功196件は公式AI2-THOR 2.1.0（上流9be4e980e9cd6bcb38373cd4aab7c32724bdd401）の成否・応答・途中GC・終了理由と全件一致。公式詳細メタデータ127件の取得個体差14候補、配置先差6候補は0件。全6カテゴリの生成行動列300件と公式固定300行動列の計600件が全件一致。base以外250件のSR75.60%→65.20%、GC80.67%→73.30%。全300生成行動列SR66.67%、GC74.50%。公式固定SR99.67%、GC99.83%。
+- 固定482配置操作は全件成否一致、水平はみ出し・収納物重なり・収納内高さ超過・支持面隙間0件。変更軌跡の新規家具干渉0件。FloorPlan428のHandTowelは壁の既存タオル掛けに垂らすため上面支持監査で1件検出。回帰テスト4件追加、計88件成功。git diff --check成功。
+- Isaac Sim 5.1.0、GPU 2、500×500 RGB、seed 0で過大成功の全18軌跡を含む代表39試行を再生し全件StubBackend一致。元の暗い21枚は全て20以上、最小58.0。全196件で室内平面境界外のカメラ位置0件。モデル自由再評価未実施。[修正と検証](benchmarks/eb_alfred_omniverse/docs/other_success_compatibility_repair.md)・[比較・RGB証跡](benchmarks/eb_alfred_omniverse/results/other-success-compatibility-repair/)

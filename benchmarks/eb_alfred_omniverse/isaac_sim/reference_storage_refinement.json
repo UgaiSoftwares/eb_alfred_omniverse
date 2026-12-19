@@ -5388,62 +5388,15 @@
   },
   "trial_T20190909_002804_564168": {
     "floor_plan": "FloorPlan4",
-    "additions": [
-      {
-        "object_id": "storage_001_diningtable",
-        "category": "DiningTable",
-        "position": [
-          -0.7649999999999999,
-          0.6650000000000005,
-          0.385
-        ],
-        "size": [
-          0.7,
-          0.85,
-          0.77
-        ],
-        "color": [
-          0.5,
-          0.5,
-          0.5
-        ],
-        "pickupable": false,
-        "receptacle": true,
-        "openable": false,
-        "toggleable": false,
-        "sliceable": false,
-        "parent": null,
-        "opened": false,
-        "toggled": false,
-        "sliced": false,
-        "linked_receptacle": null,
-        "blocked_placement_categories": [],
-        "placement_z_offset": null,
-        "slide_on_open": 0.0,
-        "reference_index": 2,
-        "placement_xy_offset": [
-          0.0,
-          0.0
-        ],
-        "visual_asset": null,
-        "yaw": 90,
-        "pitch": 0.0,
-        "placement_capacity": null,
-        "placement_inner_size": null,
-        "component_of": null,
-        "approach_yaw": null,
-        "placement_surfaces": [],
-        "placement_regions": []
-      }
-    ],
+    "additions": [],
     "updates": {
       "finished_001_coffeemachine": {
         "position": [
-          -0.5409999999999999,
-          0.4375000000000005,
+          -0.45,
+          1.4,
           0.9395
         ],
-        "parent": "storage_001_diningtable"
+        "parent": "table"
       },
       "finished_002_soapbottle": {
         "position": [
